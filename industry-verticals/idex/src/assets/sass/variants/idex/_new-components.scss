@@ -1,0 +1,246 @@
+// New components of the idex demo: MediaRows, BrandDirectory, VideoPlayer (theme variables only).
+.component.media-rows {
+  padding: 64px 0;
+  background: var(--bg-main);
+
+  .container {
+    max-width: 1120px;
+  }
+
+  .media-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding: 40px 0;
+
+    &.media-row-reverse .media-row-image {
+      order: 2;
+    }
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr;
+
+      &.media-row-reverse .media-row-image {
+        order: 0;
+      }
+    }
+  }
+
+  .media-row-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    aspect-ratio: 3 / 2;
+  }
+
+  .media-row-title {
+    font-family: var(--idex-heading-font, inherit);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-colored);
+    margin: 0 0 16px;
+  }
+
+  .media-row-title-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .media-rows-chevron {
+    flex: none;
+    color: var(--bg-accent);
+  }
+
+  .media-row-divider {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: var(--hr-color);
+    margin-bottom: 20px;
+  }
+
+  .media-row-text {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-body);
+  }
+
+  &.variant-idex {
+    .media-row-title {
+      font-size: 36px;
+      line-height: 1.2;
+    }
+    .media-row-text {
+      color: #404040;
+    }
+    .media-row-button {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 0;
+      color: #085e9b;
+      font-family: var(--idex-heading-font, inherit);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+.component.brand-directory {
+  padding: 48px 0 80px;
+  background: var(--bg-main);
+
+  .container {
+    max-width: 1120px;
+  }
+
+  .brand-directory-filter {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+
+    label {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      color: #085e9b;
+    }
+
+    select {
+      min-width: 280px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--roundness);
+      background: var(--bg-body);
+      font-size: 16px;
+    }
+  }
+
+  .brand-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+
+    @media (max-width: 991px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .brand-card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: var(--roundness);
+    background: var(--bg-body);
+    color: var(--text-body);
+    text-decoration: none;
+    transition: box-shadow 0.2s;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  .brand-card-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 140px;
+    padding: 20px;
+
+    img {
+      max-width: 100%;
+      max-height: 100px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  .brand-card-name {
+    display: block;
+    padding: 0 20px 8px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .brand-card-view {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 12px 20px;
+    border-top: 1px solid var(--border-color);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-colored);
+  }
+}
+
+.component.video-player {
+  padding: 48px 0;
+  background: var(--bg-main);
+
+  .container {
+    max-width: 1120px;
+  }
+
+  // idex: the video sits in the 640px article column, like the text around it
+  &.variant-idex {
+    .container {
+      width: min(1088px, calc(100% - 48px));
+      max-width: none;
+      padding: 0;
+    }
+    .video-player-frame {
+      max-width: 640px;
+    }
+  }
+
+  .video-player-title {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .video-player-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+
+    video,
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .video-player-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 80px;
+    height: 80px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+}

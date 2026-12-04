@@ -1,0 +1,78 @@
+client:
+  name: "IDEX Corporation"
+  sourceUrl: "https://idexcorp.com/"
+  extractedAt: "2026-12-04"
+  extractedBy: "site-scraper.mjs + header-styles.mjs + section-capture.mjs"
+
+colors:
+  primary: "#085E9B"          # IDEX blue: strips, accordion titles, links
+  primaryForeground: "#FFFFFF"
+  secondary: "#000000"        # header / eyebrow
+  secondaryForeground: "#FFFFFF"
+  accent: "#FFCC00"           # yellow buttons, active nav item, dividers
+  accentForeground: "#000000"
+  background: "#FFFFFF"
+  foreground: "#1A1A1A"
+  muted: "#EEEEEE"            # accordion panel background
+  mutedForeground: "#333333"
+  headerBackground: "#000000"
+  headerForeground: "#FFFFFF"
+  footerBackground: "#FFFFFF"
+  footerForeground: "#333333"
+  border: "#E5E5E5"
+  ring: "#FFCC00"
+  extra:
+    - { name: segment-fmt, value: "#0D3B6E", note: "Fluid & Metering column (estimated from screenshot)" }
+    - { name: segment-hst, value: "#3192C9", note: "Health & Science column (estimated from screenshot)" }
+    - { name: segment-fsdp, value: "#990000", note: "Fire & Safety column (estimated from screenshot)" }
+    - { name: hero-blue, value: "#2A8FD0", note: "inner page hero background photo tint" }
+
+typography:
+  headingFamily: "aileron (Adobe Fonts) -> substitute Archivo"
+  headingWeight: "900 (h1), 700 (h2)"
+  bodyFamily: "system-ui"
+  bodyWeight: "400"
+  monoFamily: ""
+  googleFontsUrl: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=Oswald:wght@500;700&display=swap"
+  scale: { hero: "60px", h1: "60px", h2: "26px", h3: "22px", body: "16px", small: "14px" }
+  headingTransform: "none (nav: uppercase Oswald 18px/500)"
+  letterSpacing: "0.5px on h1"
+  lineHeight: "1.5 body"
+
+spacing:
+  density: "comfortable"
+  sectionGap: "64-96px"
+  containerMaxWidth: "1120px content (1440px bands)"
+  containerPadding: "160px side margin at 1440"
+
+shape:
+  borderRadius: "0"
+  buttonRadius: "0"
+  cardRadius: "0"
+  imageRadius: "0"
+  shadowStyle: "none"
+  borderStyle: "thin grey card borders (directory), yellow 1px dividers (media rows)"
+
+tone:
+  overall: "industrial corporate, confident"
+  colorMode: "light body, black header"
+  contrast: "high"
+  imagery: "real factory, lab and fire-rescue photography"
+  heroStyle: "home: full-width dark band with big white headline and yellow button; inner pages: blue photo band with breadcrumb and title"
+  cardStyle: "flat, square, no shadow"
+  navStyle: "black bar, condensed uppercase links in boxed cells, yellow active item; utility bar above"
+
+siteThemeScss: |
+  body.site-idex, .site-idex {
+    --text-body: #1A1A1A; --text-body-inverted: #FFFFFF; --text-colored: #085E9B; --text-footer: #333333; --text-accent: #FFCC00;
+    --bg-body: #FFFFFF; --bg-footer: #FFFFFF; --bg-main: #FFFFFF; --bg-main-alt: #EEEEEE; --bg-color: #E6F0F7;
+    --bg-saturated: #085E9B; --bg-accent: #FFCC00; --border-color: #E5E5E5; --hr-color: #FFCC00; --roundness: 0px;
+  }
+  body.site-idex.dark, .dark .site-idex { /* same as light: the live site has no dark mode */ }
+
+extraction:
+  confidence: "high for header, buttons, strips and fonts (measured); medium for segment column colours (read from the screenshot)"
+  method: "site-scraper extracted styles, header-styles.json, sections*.json, inbox screenshot idexcorp.com_.png"
+  notes:
+    - "aileron is an Adobe font: Archivo is the Google substitute; Oswald (menu) is a Google font"
+    - "No dark mode on the live site"

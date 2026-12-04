@@ -1,0 +1,756 @@
+// Idex client variants (sitecore-create-demo-variants). Colours, widths and type sizes are the measured values in
+// docs/ai/demos/idex/variant-specs.yaml, held in --v-* custom properties per variant.
+
+// ---- shared pieces -------------------------------------------------------------------------------------------
+.variant-idex {
+  --v-blue: #085e9b;
+  --v-yellow: #ffcc00;
+  --v-white: #ffffff;
+
+  .idex-button {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 0;
+    font-family: var(--idex-heading-font);
+    font-size: 17.6px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: filter 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      filter: brightness(0.92);
+    }
+  }
+
+  .idex-button-yellow {
+    background: var(--v-yellow);
+    color: #000000;
+  }
+
+  .idex-text-link {
+    display: inline-block;
+    padding: 12px 0;
+    color: var(--v-yellow);
+    font-family: var(--idex-heading-font);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--v-white);
+    }
+  }
+
+  .idex-text-link-white {
+    color: var(--v-white);
+    &:hover {
+      color: var(--v-yellow);
+    }
+  }
+
+  .idex-bg-editor {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    max-width: 160px;
+    background: #ffffff;
+    padding: 4px;
+  }
+
+  .idex-article-column {
+    width: min(1088px, calc(100% - 48px));
+    margin: 0 auto;
+
+    > * {
+      max-width: 640px;
+    }
+  }
+}
+
+// ---- Heading CTA ---------------------------------------------------------------------------------------------
+.component.heading-cta.variant-idex {
+  --v-bg: var(--v-blue);
+  background: var(--v-bg);
+  color: var(--v-white);
+  margin: 0;
+
+  .idex-hcta-inner {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .idex-hcta-heading {
+    margin: 0;
+    color: var(--v-white);
+    font-family: var(--idex-heading-font);
+  }
+
+  .idex-hcta-text {
+    margin: 0;
+    color: var(--v-white);
+  }
+
+  .idex-hcta-eyebrow {
+    margin: 0 0 8px;
+    color: #7bbbdd;
+    font-style: italic;
+    font-weight: 900;
+  }
+
+  // home hero: 60px/900 heading, italic intro, yellow button on the slate gradient (measured 765px band with the header)
+  &.variant-idex-home-hero {
+    --v-bg: linear-gradient(90deg, #233a55 0%, #3a4d62 45%, #7a7a7a 100%);
+    padding: 182px 0 256px;
+
+    .idex-hcta-inner {
+      width: min(1088px, calc(100% - 48px));
+    }
+    .idex-hcta-copy {
+      max-width: 1019px;
+    }
+    .idex-hcta-heading {
+      font-size: clamp(40px, 4.2vw, 60px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.5px;
+    }
+    .idex-hcta-text {
+      margin-top: 24px;
+      font-size: 19px;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 26px;
+    }
+    .idex-button {
+      margin-top: 32px;
+    }
+  }
+
+  // one-row strip: label left, yellow link right (83px band)
+  &.variant-idex-banner {
+    padding: 22px 0;
+
+    .idex-hcta-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+    .idex-hcta-heading {
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 30px;
+    }
+  }
+
+  // centred section title (84px band, 36px/700)
+  &.variant-idex-strip {
+    padding: 22px 0;
+    text-align: center;
+
+    .idex-hcta-inner {
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    .idex-hcta-heading {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 39.6px;
+    }
+  }
+
+  // centred heading over a yellow link (264px band, 611px text)
+  &.variant-idex-cta {
+    padding: 80px 0;
+    text-align: center;
+
+    .idex-hcta-inner {
+      max-width: 611px;
+    }
+    .idex-hcta-heading {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 33.8px;
+    }
+    .idex-text-link {
+      margin-top: 16px;
+    }
+  }
+}
+
+// ---- Three Column CTA ----------------------------------------------------------------------------------------
+.component.three-column-cta.variant-idex-segments {
+  --v-seg-1: linear-gradient(180deg, #0d3b6e 0%, #1a5a92 100%);
+  --v-seg-2: linear-gradient(180deg, #2b86bf 0%, #3a9bd2 100%);
+  --v-seg-3: linear-gradient(180deg, #8a0000 0%, #a30000 100%);
+  margin: 0;
+  padding: 0;
+
+  .idex-segments-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .idex-segment {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 0 48px;
+    color: var(--v-white);
+  }
+  .idex-segment-1 {
+    background: var(--v-seg-1);
+  }
+  .idex-segment-2 {
+    background: var(--v-seg-2);
+  }
+  .idex-segment-3 {
+    background: var(--v-seg-3);
+  }
+
+  .idex-segment-title {
+    min-height: 87px;
+    margin: 0;
+    padding: 0 36px;
+    font-family: inherit;
+    font-size: 27.2px;
+    font-weight: 700;
+    line-height: 29.9px;
+    text-transform: uppercase;
+    color: var(--v-white);
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  .idex-segment-image {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+  }
+
+  .idex-segment-body {
+    padding: 56px 36px 0;
+  }
+
+  .idex-segment-text {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 27px;
+  }
+}
+
+.component.three-column-cta.variant-idex-cards {
+  position: relative;
+  margin: 0;
+  padding: 119px 24px;
+  background-color: #ffffff;
+  background-size: cover;
+  background-position: center;
+
+  .idex-cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 349px));
+    justify-content: center;
+    gap: 36px;
+
+    @media (max-width: 991px) {
+      grid-template-columns: minmax(0, 420px);
+    }
+  }
+
+  .idex-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 38px 36px;
+    border: 2px solid var(--v-white);
+    border-top: 0;
+    background: transparent;
+    color: var(--v-white);
+  }
+
+  .idex-card-image {
+    width: 100%;
+    max-width: 272px;
+    height: 218px;
+    object-fit: cover;
+  }
+
+  .idex-card-eyebrow {
+    margin: 22px 0 0;
+    color: #7bbbdd;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 900;
+    line-height: 16.5px;
+  }
+
+  .idex-card-title {
+    margin: 4px 0 24px;
+    color: var(--v-white);
+    font-family: var(--idex-heading-font);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 33.8px;
+  }
+
+  .idex-card-text {
+    flex: 1 1 auto;
+    margin: 0 0 24px;
+    font-size: 16px;
+    line-height: 27px;
+  }
+}
+
+// ---- Promo CTA -----------------------------------------------------------------------------------------------
+.component.promo-cta.variant-idex-page-hero,
+.component.promo-cta.variant-idex-statement {
+  position: relative;
+  margin: 0;
+  background-color: #ffffff;
+  background-size: cover;
+  background-position: center;
+  color: var(--v-white);
+}
+
+.component.promo-cta.variant-idex-page-hero {
+  padding: 30px 0 128px;
+  overflow: hidden;
+
+  .idex-page-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .idex-page-hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .idex-breadcrumb {
+    margin-bottom: 40px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 27px;
+
+    a,
+    span {
+      color: var(--v-white);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  }
+  .idex-breadcrumb-sep {
+    margin: 0 6px;
+  }
+
+  .idex-page-hero-title {
+    margin: 0 0 40px;
+    color: var(--v-white);
+    font-family: var(--idex-heading-font);
+    font-size: clamp(40px, 4.2vw, 60px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.5px;
+  }
+
+  .idex-page-hero-text {
+    columns: 2 520px;
+    column-gap: 24px;
+    font-size: 18px;
+    line-height: 25.2px;
+
+    p {
+      margin: 0 0 25px;
+      break-inside: avoid;
+    }
+    a {
+      color: var(--v-yellow);
+    }
+  }
+}
+
+.component.promo-cta.variant-idex-statement {
+  padding: 80px 24px;
+  text-align: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 40, 70, 0.55);
+  }
+
+  .idex-statement-inner {
+    position: relative;
+    max-width: 951px;
+    margin: 0 auto;
+  }
+  .idex-statement-title {
+    margin: 0 0 16px;
+    color: var(--v-white);
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 36px;
+  }
+  .idex-statement-text {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+.component.promo-cta.variant-idex-jobs {
+  margin: 0;
+  padding: 40px 0;
+
+  .idex-jobs-card {
+    width: min(259px, calc(100% - 48px));
+    margin: 0 auto 0 max(24px, calc((100% - 1088px) / 2 + 656px));
+    padding: 16px 8px 8px;
+    background: transparent;
+
+    @media (max-width: 991px) {
+      margin: 0 auto;
+    }
+  }
+
+  .idex-jobs-image {
+    display: block;
+    width: 210px;
+    height: auto;
+    margin: 0 auto 24px;
+  }
+
+  .idex-jobs-eyebrow {
+    margin: 0 16px;
+    color: #666666;
+    font-family: var(--idex-menu-font);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 25.2px;
+    text-transform: uppercase;
+  }
+
+  .idex-jobs-title {
+    margin: 4px 16px 24px;
+    color: var(--v-blue);
+    font-size: 22.9px;
+    font-weight: 600;
+    line-height: 32px;
+  }
+
+  .idex-jobs-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 24px;
+    border: 1px solid var(--v-blue);
+    background: var(--v-blue);
+    color: var(--v-white);
+    font-size: 14.4px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: underline;
+
+    &:hover {
+      background: #ffffff;
+      color: var(--v-blue);
+    }
+  }
+}
+
+// ---- Accordion -----------------------------------------------------------------------------------------------
+.component.accordion.variant-idex {
+  margin: 0;
+  padding: 72px 0;
+  background: #eeeeee;
+
+  .idex-acc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .idex-acc-item {
+    background: #ffffff;
+  }
+
+  .idex-acc-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 80px;
+    padding: 0 25px;
+    border: 0;
+    background: transparent;
+    color: var(--v-blue);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .idex-acc-title {
+    margin: 0;
+    color: var(--v-blue);
+    font-family: inherit;
+    font-size: 22.9px;
+    font-weight: 600;
+    line-height: 32px;
+  }
+
+  .idex-acc-panel {
+    padding: 0 25px 24px;
+    color: #222222;
+    font-size: 16px;
+    line-height: 26px;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ---- Rich Text and the text-image band (Life at IDEX article column) -----------------------------------------
+.component.rich-text.variant-idex,
+.component.cta-banner.variant-idex {
+  margin: 0;
+  padding: 24px 0;
+  background: #ffffff;
+  color: #222222;
+  font-size: 18.5px;
+  line-height: 25.9px;
+
+  h2 {
+    margin: 0 0 24px;
+    color: #124b7d;
+    font-family: var(--idex-heading-font);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 39.6px;
+  }
+  h3,
+  .idex-tib-title {
+    margin: 32px 0 20px;
+    color: #42484d;
+    font-family: var(--idex-heading-font);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 33.8px;
+  }
+  a {
+    color: var(--v-blue);
+  }
+}
+
+.component.cta-banner.variant-idex {
+  .idex-tib-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+
+    @media (max-width: 767px) {
+      grid-template-columns: 1fr;
+    }
+  }
+  .idex-tib-media img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+// ---- Footer --------------------------------------------------------------------------------------------------
+.component.footer.variant-idex {
+  margin: 0;
+  padding: 80px 24px;
+  background: #ffffff;
+  color: #000000;
+  text-align: center;
+
+  .idex-footer-inner {
+    max-width: 1034px;
+    margin: 0 auto;
+  }
+
+  .idex-footer-follow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .idex-footer-follow-title {
+    margin: 0;
+    color: #42484d;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+  }
+  .idex-footer-socials {
+    display: flex;
+    gap: 8px;
+
+    img {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  .idex-footer-copyright {
+    margin: 24px 0 8px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .idex-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 32px;
+
+    a {
+      color: #3a9bce;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 27px;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// ---- Header area: ONE 98px black band (measured): logo left; on the right the eyebrow links (38px row) over the main menu (60px row),
+// each item a cell with a thin divider. The kit renders Eyebrow and Header as two stacked components; here the eyebrow is laid
+// over the right side of the header band. The ThemeSwitcher / LanguageSwitcher slots are not shown (the live header has neither).
+.site-idex #header {
+  position: relative;
+  background: #000000;
+}
+
+.component.eyebrow.variant-idex {
+  .eyebrow-slot-left,
+  .eyebrow-slot-right {
+    display: none;
+  }
+}
+
+@media (min-width: 992px) {
+  .site-idex #header .component.eyebrow.variant-idex {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 61;
+    background: transparent;
+
+    > .container {
+      max-width: none;
+      padding: 0;
+    }
+    .eyebrow-bar {
+      min-height: 38px;
+      gap: 0;
+    }
+    .eyebrow-links {
+      gap: 4px;
+    }
+    .eyebrow-links li {
+      display: flex;
+      align-items: center;
+      height: 38px;
+      border-left: 1px solid #333333;
+      border-bottom: 1px solid #333333;
+    }
+    .eyebrow-links li a {
+      padding: 0 31px;
+    }
+  }
+
+  .site-idex .component.header.variant-idex {
+    margin: 0;
+    padding: 0;
+
+    > .container {
+      max-width: none;
+      padding: 0 0 0 40px;
+    }
+    .row {
+      height: 98px;
+      min-height: 0;
+      margin: 0;
+      align-items: stretch;
+    }
+    .col-auto {
+      display: flex;
+      align-items: center;
+      padding: 0;
+    }
+    .col {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 0;
+    }
+  }
+
+  .site-idex .component.navigation.variant-idex {
+    width: auto;
+
+    nav > ul {
+      gap: 0;
+    }
+    nav > ul > li {
+      display: flex;
+      align-items: center;
+      height: 60px;
+      padding: 0 20px;
+      border-left: 1px solid #333333;
+    }
+    margin: 0;
+    padding: 0;
+
+    .component-content {
+      margin: 0;
+      padding: 0;
+    }
+    // beats the base `.navigation.navigation-horizontal .component-content .level1 > .navigation-title > a { font-weight: bold }`
+    &.navigation-horizontal .component-content .level1 > .navigation-title > a {
+      font-weight: 500;
+      font-size: 18px;
+    }
+    .navigation-title a:hover {
+      color: #ffcc00;
+    }
+  }
+}

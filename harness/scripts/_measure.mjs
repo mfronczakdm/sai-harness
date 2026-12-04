@@ -120,7 +120,9 @@ export function measureBand(idx) {
     text: first("text") ? (({ role, x, y, w, h, text, ...s }) => s)(first("text")) : null,
     button: first("button") ? (({ role, x, y, w, h, ...s }) => s)(first("button")) : null,
     buttons: elements.filter((x) => x.role === "button").length, links: links, columns: lefts.length, imageSide,
-    cards: cards.slice(0, 6), images: elements.filter((x) => x.role === "image").map((x) => ({ src: x.src, alt: x.alt, w: x.w, h: x.h })),
+    cards: cards.slice(0, 6),
+    // every image of the band, not only those among the first 30 elements: a logo wall or card grid has more (collect-images reads this list)
+    images: items.filter((x) => x.role === "image").map((x) => { const im = x.e.tagName === "IMG" ? x.e : x.e.querySelector("img"); return { src: im ? (im.currentSrc || im.src) : null, alt: im ? im.alt : "", w: Math.round(x.r.width), h: Math.round(x.r.height) }; }),
     form: form || fields.length ? { fields: fields.length, submit: !!(el.querySelector("button[type=submit], input[type=submit]") || elements.some((x) => x.role === "button" && /submit|send|request|go/i.test(x.text))), fieldBackground: fields[0] ? ownBg(fields[0].e) || solid(fields[0].e) : null } : null,
     hasLogo: !!logoish, lowContrast: lowContrast.slice(0, 4), elements,
     adSlot: !!el.querySelector('iframe[src*="doubleclick"], iframe[id^="google_ads"], [id^="div-gpt-ad"], ins.adsbygoogle, [data-ad-slot], [class*="advert" i], [id*="advert" i]'),

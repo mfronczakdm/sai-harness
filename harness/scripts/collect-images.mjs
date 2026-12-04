@@ -64,7 +64,10 @@ for (const [src, w] of wanted) {
   if (have) { e.localPath = have; if (!e.status) e.status = "downloaded"; continue; }
   if (dry) { console.log(`would download ${src.slice(0, 100)} (${w.uses.map((u) => `${u.page} #${u.liveSection}`).join(", ")})`); continue; }
   const first = w.uses[0], key = `${slugOf(first.page)}-s${String(first.liveSection).padStart(2, "0")}`;
-  counter.set(key, (counter.get(key) ?? 0) + 1);
+  // never reuse a number another entry (or a file on disk) already has: on a merge the counter starts at 0 again, and writing the same
+  // name would overwrite an earlier image whose upload already points at that file
+  const taken = (n) => entries.some((x) => x !== e && String(x.localFileName ?? "").replace(/\.[a-z0-9]+$/i, "") === `${key}-${n}`) || readdirSync(dir).some((f) => f.replace(/\.[a-z0-9]+$/i, "") === `${key}-${n}`);
+  do counter.set(key, (counter.get(key) ?? 0) + 1); while (taken(counter.get(key)));
   try {
     const r = await fetch(src, { headers: { "User-Agent": "Mozilla/5.0 demo-harness" }, signal: AbortSignal.timeout(30000) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
