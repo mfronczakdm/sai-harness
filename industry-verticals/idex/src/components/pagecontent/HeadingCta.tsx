@@ -9,6 +9,8 @@ interface Fields {
   Heading: Field<string>;
   Text: Field<string>;
   Link: LinkField;
+  /* idex: only on the derived HeadingCtaIdex template (home hero background video) */
+  Video?: LinkField;
 }
 
 export type HeadingCtaProps = {
@@ -155,6 +157,35 @@ export const Centered = (props: HeadingCtaProps): JSX.Element => {
 /* Idex variants: one shared renderer, one look per measured band shape (idex demo, variant-specs.yaml) */
 type IdexLook = 'cta' | 'home-hero' | 'banner' | 'strip';
 
+/* Decorative, muted looping background video behind the hero copy: a Vimeo link plays in Vimeo's background mode
+   (autoplay, muted, loop, no controls); a direct file link (.mp4/.webm) plays in a <video>. */
+const IdexBackgroundVideo = ({ href }: { href: string }): JSX.Element | null => {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return null;
+  }
+  const isVimeo = /(^|\.)vimeo\.com$/i.test(url.hostname);
+  if (isVimeo) {
+    ['background', 'autoplay', 'muted', 'loop', 'dnt'].forEach((k) => url.searchParams.set(k, '1'));
+  }
+  return (
+    <div className="idex-hcta-video" aria-hidden="true">
+      {isVimeo ? (
+        <iframe
+          src={url.toString()}
+          title="Background video"
+          allow="autoplay; fullscreen; picture-in-picture"
+          tabIndex={-1}
+        />
+      ) : (
+        <video src={href} autoPlay muted loop playsInline />
+      )}
+    </div>
+  );
+};
+
 const IdexHeadingCta = ({ props, look }: { props: HeadingCtaProps; look: IdexLook }): JSX.Element => {
   const id = props.params.RenderingIdentifier;
   const { page } = useSitecore();
@@ -165,12 +196,19 @@ const IdexHeadingCta = ({ props, look }: { props: HeadingCtaProps; look: IdexLoo
   const showText = (look === 'home-hero' || look === 'cta') && (isPageEditing || !!f?.Text?.value);
   const showLink = look !== 'strip' && (isPageEditing || !!f?.Link?.value?.href);
   const HeadingTag = look === 'home-hero' ? 'h1' : look === 'banner' ? 'p' : 'h2';
+  const videoHref = look === 'home-hero' ? f?.Video?.value?.href : undefined;
 
   return (
     <div
-      className={`component heading-cta variant-idex variant-idex-${look} ${sxaStyles}`}
+      className={`component heading-cta variant-idex variant-idex-${look}${videoHref ? ' has-video' : ''} ${sxaStyles}`}
       id={id ? id : undefined}
     >
+      {videoHref && <IdexBackgroundVideo href={videoHref} />}
+      {look === 'home-hero' && isPageEditing && f?.Video && (
+        <div className="idex-bg-editor">
+          <Link field={f.Video} />
+        </div>
+      )}
       <div className="idex-hcta-inner">
         <div className="idex-hcta-copy">
           {showEyebrow && (

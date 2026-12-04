@@ -131,6 +131,44 @@
     .idex-button {
       margin-top: 32px;
     }
+
+    // background video (Video field): covers the band, the gradient stays as the fallback while it loads
+    &.has-video {
+      position: relative;
+      overflow: hidden;
+
+      .idex-hcta-inner {
+        position: relative;
+        z-index: 1;
+      }
+    }
+    .idex-hcta-video {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      container-type: size;
+      pointer-events: none;
+
+      iframe,
+      video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100cqw, 177.78cqh);
+        height: max(56.25cqw, 100cqh);
+        border: 0;
+        object-fit: cover;
+        transform: translate(-50%, -50%);
+      }
+
+      // keeps the white copy readable over bright frames
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(20, 35, 55, 0.55) 0%, rgba(20, 35, 55, 0.25) 60%, rgba(20, 35, 55, 0.1) 100%);
+      }
+    }
   }
 
   // one-row strip: label left, yellow link right (83px band)
