@@ -1,0 +1,139 @@
+// VikingPump variant of the Footer (measured: sections.json, kind footer).
+.footer.variant-viking-pump {
+  --v-bg: #292929;
+  --v-text: #ffffff;
+  --v-link: #dddddd;
+  --v-rule: rgba(255, 255, 255, 0.25);
+  --v-bar-bg: #0072cf;
+  --v-bar-text: #ffffff;
+  padding: 56px 0 64px;
+  color: var(--v-text);
+  background: var(--v-bg);
+
+  .container {
+    max-width: 1296px;
+  }
+
+  .vp-footer__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    @media (min-width: 992px) {
+      grid-template-columns: 531px 600px;
+    }
+  }
+
+  .vp-footer__logo img {
+    width: 360px;
+    max-width: 100%;
+    height: auto;
+    filter: brightness(0) invert(1);
+  }
+
+  .vp-footer__title {
+    margin: 0 0 6px;
+    font-family: var(--vp-heading-font);
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--v-text);
+  }
+
+  .vp-footer__overview-text {
+    font-size: 18px;
+    line-height: 27px;
+    text-align: justify;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .vp-footer__rule {
+    margin: 32px 0;
+    border: 0;
+    border-top: 1px solid var(--v-rule);
+    opacity: 1;
+  }
+
+  .vp-footer__columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr auto;
+    }
+  }
+
+  .vp-footer__links {
+    p {
+      margin: 0;
+      line-height: 28.8px;
+    }
+
+    a {
+      font-size: 16px;
+      color: var(--v-link);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--v-text);
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .vp-footer__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 40px;
+    padding: 22px 24px;
+    border-radius: 42px;
+    color: var(--v-bar-text);
+    background: var(--v-bar-bg);
+
+    a {
+      color: var(--v-bar-text);
+      text-decoration: none;
+    }
+  }
+
+  .vp-footer__socials {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .vp-footer__social-icon {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+
+  .vp-footer__copyright {
+    font-size: 18px;
+  }
+
+  .vp-footer__legal {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+
+    a + a {
+      margin-left: 24px;
+      padding-left: 24px;
+      border-left: 1px solid var(--v-bar-text);
+    }
+  }
+}
+
+.component.footer.variant-viking-pump .vp-footer__title strong {
+  font-weight: inherit;
+}

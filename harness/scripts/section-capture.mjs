@@ -20,7 +20,7 @@
  */
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { die, parseArgs, demoDir, safeWrite, readJson, rootRel, chromeBands, topLabels, isAdBand, verdictStamp } from "./_lib.mjs";
+import { die, parseArgs, demoDir, safeWrite, readJson, rootRel, chromeBands, topLabels, isAdBand, verdictStamp, hideConsentOverlays } from "./_lib.mjs";
 import { measureBand } from "./_measure.mjs";
 
 const { flags } = parseArgs(process.argv.slice(2));
@@ -41,6 +41,7 @@ try {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 }).catch((e) => die(`Could not open ${url}: ${e.message.split("\n")[0]}`, 1));
   await page.waitForTimeout(2500);
+  await hideConsentOverlays(page);
   // trigger lazy content
   const total = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < total; y += 700) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(120); }

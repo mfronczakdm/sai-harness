@@ -1,0 +1,64 @@
+# Client Brand Theme: Viking Pump (measured: header-styles.json, sections*.json, theme/extracted-styles.json)
+client:
+  name: "Viking Pump"
+  sourceUrl: "https://www.vikingpump.com"
+  extractedAt: "2026-12-05"
+  extractedBy: "site-scraper.mjs + header-styles.mjs + section-capture.mjs"
+
+colors:
+  primary: "#0072cf"            # logo band, links, buttons, section-title accents
+  primaryForeground: "#ffffff"
+  secondary: "#4d4d4f"          # eyebrow bar
+  secondaryForeground: "#ffffff"
+  accent: "#cb9702"             # Energy segment gold (Book a Consultation)
+  accentForeground: "#ffffff"
+  background: "#ffffff"
+  foreground: "#212529"
+  muted: "#eff0f0"              # product card / stats background
+  mutedForeground: "#89949f"
+  headerBackground: "#0072cf"
+  headerForeground: "#ffffff"
+  footerBackground: "#292929"
+  footerForeground: "#ffffff"
+  border: "#e5e5e5"
+  ring: "#0072cf"
+  extra:
+    - { name: menu-band, value: "#ffffff", note: "main menu band under the logo band, black links" }
+    - { name: segment-industrial, value: "#a73439" }
+    - { name: segment-energy, value: "#cb9702" }
+    - { name: segment-hygienic, value: "#57c4bf" }
+    - { name: segment-transport, value: "#7a9658" }
+    - { name: lookup-tab, value: "#ffdd00", note: "active Serial Number tab on the Energy page" }
+    - { name: showcase-bg, value: "#000000", note: "product showcase slider band" }
+
+typography:
+  headingFamily: "breakers-slab (Adobe Fonts, proprietary) -> Zilla Slab (Google Fonts substitute)"
+  headingWeight: "500"
+  bodyFamily: "system-ui (Bootstrap native stack); menu and footer in Helvetica Neue / Arial"
+  bodyWeight: "400"
+  monoFamily: ""
+  googleFontsUrl: "https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&display=swap"
+  scale:
+    hero: "40px uppercase italic Helvetica Neue bold, with the key word in the slab face, primary blue"
+    h1: "40px"
+    h2: "40px"
+    h3: "28px"
+    body: "16px / 24px"
+    small: "14.4px (eyebrow, uppercase, 600)"
+  headingTransform: "none (hero line uppercase)"
+  letterSpacing: "normal"
+  lineHeight: "1.5"
+
+spacing:
+  density: "comfortable"
+  sectionGap: "64px"
+  containerMaxWidth: "1320px"
+  containerPadding: "12px"
+
+shape:
+  borderRadius: "16px"
+  buttonRadius: "4px"
+  cardRadius: "16px (hero tiles, sustainability card); 0 (product and stat cards)"
+  imageRadius: "16px"
+  shadowStyle: "none"
+  borderStyle: "1px outline in the segment colour on segment cards"

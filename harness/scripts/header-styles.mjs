@@ -13,7 +13,7 @@
  * Writes <demo>/<--out, default header-styles.json> and the matching .png (the top band of the page; header-reference.png for the prospect, used for the before/after comparison).
  * Colours are #rrggbb, sizes are px numbers. A block is null when it was not found: say so in manual-tasks.md and measure it by eye from the screenshot.
  */
-import { die, parseArgs, demoDir, safeWrite, rootRel, readJson, verdictStamp } from "./_lib.mjs";
+import { die, parseArgs, demoDir, safeWrite, rootRel, readJson, verdictStamp, hideConsentOverlays } from "./_lib.mjs";
 import { join } from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -46,6 +46,7 @@ try {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 }).catch((e) => die(`Could not open ${url}: ${e.message.split("\n")[0]}`, 1));
   await page.waitForTimeout(3000);
+  await hideConsentOverlays(page);
   const res = await page.evaluate((a) => {
     const vw = window.innerWidth;
     const clean = (t) => (t || "").replace(/\s+/g, " ").trim().toLowerCase();

@@ -198,6 +198,26 @@ export function clickPathPages(plan) {
   return out;
 }
 
+/* ---- measuring the prospect's page: cookie / consent overlays ---- */
+// A consent banner with a dimming backdrop (CookieYes, OneTrust, Cookiebot, ...) sits over the page while it is measured: the header
+// bands come out the backdrop's colour and the crops are dark. Hide it before measuring. Nothing is clicked (no consent is given):
+// only fixed / sticky elements whose id or class names a consent tool are hidden, so page content is never removed. Returns the count.
+export async function hideConsentOverlays(page) {
+  return page.evaluate(() => {
+    const RX = /(^|[\s_-])(cky|cookie|cookies|consent|gdpr|onetrust|ot-sdk|optanon|cookiebot|cybotcookiebot|didomi|osano|usercentrics|truste|cmp|qc-cmp2|iubenda|termly|cookieyes|cc-window|cc-banner)([\s_-]|$)/i;
+    let n = 0;
+    for (const el of document.querySelectorAll("body *")) {
+      const pos = getComputedStyle(el).position;
+      if (pos !== "fixed" && pos !== "sticky") continue;
+      const names = `${el.id || ""} ${typeof el.className === "string" ? el.className : el.getAttribute("class") || ""}`;
+      if (!RX.test(names)) continue;
+      el.style.setProperty("display", "none", "important"); n++;
+    }
+    if (n) for (const el of [document.documentElement, document.body]) { if (getComputedStyle(el).overflow === "hidden") el.style.setProperty("overflow", "auto", "important"); }
+    return n;
+  }).catch(() => 0);
+}
+
 /* ---- section captures (section-capture.mjs output), shared by the gate, the validators and variants-verify ---- */
 export const PARTIAL_DESIGN_TEMPLATE = "{FD2059FD-6043-4DFE-8C04-E2437CE87634}";   // a real Partial Design
 export const PARTIAL_DESIGN_FOLDER = "{C3CEB23C-D66D-4EF5-99E0-D45F60C02583}";     // the Partial Designs FOLDER template: holds no layout

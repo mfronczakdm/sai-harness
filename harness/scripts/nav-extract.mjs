@@ -11,7 +11,7 @@
  * Output also: eyebrow: [{ label, href }], eyebrowExtras: [{ label, href, kind: phone|cta }]. Check all three against the homepage screenshot.
  * Mega menus and JS-only menus can come out flat or incomplete: compare with the homepage screenshot and re-run with --root "<css of the main menu>" (never edit nav.json by hand, R14).
  */
-import { die, parseArgs, demoDir, safeWrite, rootRel } from "./_lib.mjs";
+import { die, parseArgs, demoDir, safeWrite, rootRel, hideConsentOverlays } from "./_lib.mjs";
 import { join } from "node:path";
 
 const { flags } = parseArgs(process.argv.slice(2));
@@ -25,6 +25,7 @@ try {
   const page = await browser.newPage({ viewport: { width: Number(flags.width ?? 1440), height: 900 } });
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 }).catch((e) => die(`Could not open ${url}: ${e.message.split("\n")[0]}`, 1));
   await page.waitForTimeout(2500);
+  await hideConsentOverlays(page);
   const read = () => page.evaluate((rootSel) => {
     const clean = (t) => (t || "").replace(/\s+/g, " ").trim();
     const visible = (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none"; };

@@ -1,0 +1,336 @@
+﻿// Hale variants of the reused components (Carousel, HeadingCta, CtaBanner, PromoCta, ParallaxBanner, TwoColumnCta, Features, Footer).
+// Values from the measured live bands (sections*.json, viewport 1425px): content 64px from each edge, headings Manrope 36/600
+// (48/600 for intro headings), text 16/24, buttons 14/600 radius 3. Colours measured; none borrowed from the theme accent.
+
+.site-haleproducts {
+  --hale-black: #000000;
+  --hale-ink: #09090b;
+  --hale-dark-band: #18181b;
+  --hale-blue: #0073cf;
+  --hale-white: #ffffff;
+  --hale-rule: #d4d4d8;
+}
+
+$hale-gutter: 64px;
+$hale-max: 1425px;
+
+@mixin hale-heading($size: 36px, $line: 40px, $ls: -0.7px) {
+  font-family: var(--font-family);
+  font-size: $size;
+  font-weight: 600;
+  line-height: $line;
+  letter-spacing: $ls;
+  margin: 0;
+}
+
+// Shared pieces
+.hale-container {
+  max-width: $hale-max;
+  margin: 0 auto;
+  padding: 0 $hale-gutter;
+  @media (max-width: 767px) { padding: 0 24px; }
+}
+
+.hale-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  padding: 12px 24px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  &:hover { text-decoration: none; }
+}
+.hale-btn-dark { background: var(--hale-ink); color: var(--hale-white); &:hover { background: var(--hale-blue); color: var(--hale-white); } }
+.hale-btn-light { background: var(--hale-white); color: var(--hale-ink); padding: 10px 24px; &:hover { background: var(--hale-blue); color: var(--hale-white); } }
+.hale-btn-outline-light { background: transparent; color: var(--hale-white); border-color: var(--hale-white); padding: 10px 24px; &:hover { background: var(--hale-white); color: var(--hale-ink); } }
+.hale-btn-outline-dark { background: var(--hale-white); color: var(--hale-ink); border-color: var(--hale-ink); padding: 10px 24px; &:hover { background: var(--hale-ink); color: var(--hale-white); } }
+
+.hale-eyebrow {
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+// Text column + media column, used by CtaBanner, PromoCta and Features on white bands
+@mixin hale-split-row {
+  max-width: $hale-max;
+  margin: 0 auto;
+  padding: 96px $hale-gutter;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  align-items: center;
+  color: var(--hale-black);
+  @media (max-width: 991px) { grid-template-columns: 1fr; row-gap: 32px; padding: 64px 24px; }
+}
+@mixin hale-media-fill {
+  img, video { display: block; width: 100%; height: auto; }
+}
+
+// White bands own their background (the base theme paints some of these components dark)
+.component.variant-hale.cta-banner.hale-light,
+.component.variant-hale.promo-cta,
+.component.variant-hale.features,
+.component.variant-hale.heading-cta,
+.component.variant-hale.two-column-cta,
+.component.variant-hale.parallax-banner { background: var(--hale-white); }
+
+// Brand line above a product title (live: a small heading, 12px/600, no transform; 24px on the featured-nozzle band)
+.hale-kicker { font-family: var(--font-family); font-size: 12px; font-weight: 600; line-height: 24px; color: var(--hale-black); margin: 0 0 8px; }
+.component.cta-banner.variant-hale.hale-light.hale-image-right .hale-kicker { font-size: 24px; line-height: 32px; margin-bottom: 16px; }
+
+// Carousel: hero slider
+.component.carousel.hale-hero {
+  position: relative;
+  height: 696px;
+  overflow: hidden;
+  background: var(--hale-white);
+  color: var(--hale-white);
+  .hale-hero-track { position: relative; height: 100%; }
+  .hale-hero-slide {
+    position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.6s ease;
+    &.active { opacity: 1; visibility: visible; }
+  }
+  .hale-hero-media {
+    position: absolute; inset: 0;
+    img, video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hale-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+    &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 70%); }
+  }
+  .hale-hero-content { position: relative; z-index: 1; max-width: 823px + $hale-gutter; padding: 236px 0 0 $hale-gutter; }
+  .hale-hero-title {
+    font-family: var(--font-heading, var(--font-family));
+    font-size: 60px; font-weight: 700; line-height: 60px; letter-spacing: -1.2px; text-transform: uppercase;
+    color: var(--hale-white); margin: 0 0 24px;
+  }
+  .hale-hero-text { font-size: 16px; line-height: 24px; color: var(--hale-white); max-width: 650px; p { margin: 0 0 32px; } }
+  .hale-hero-controls {
+    position: absolute; z-index: 2; right: $hale-gutter; bottom: 48px; display: flex; align-items: center; gap: 16px;
+    font-size: 14px; line-height: 20px;
+  }
+  .hale-hero-arrow {
+    width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; color: var(--hale-white); border: 1px solid var(--hale-white); border-radius: 3px; cursor: pointer;
+    &:hover { background: var(--hale-white); color: var(--hale-ink); }
+  }
+  @media (max-width: 767px) {
+    height: 560px;
+    .hale-hero-content { padding: 160px 24px 0; }
+    .hale-hero-title { font-size: 40px; line-height: 42px; }
+    .hale-hero-controls { right: 24px; bottom: 24px; }
+  }
+}
+
+// HeadingCta
+.component.heading-cta.variant-hale {
+  color: var(--hale-black);
+  .hale-heading-title { @include hale-heading(); color: var(--hale-black); }
+  .hale-heading-text { font-size: 16px; line-height: 24px; margin: 24px 0 0; }
+  .hale-btn { margin-top: 32px; }
+  &.variant-hale-plain { padding: 96px 0; .hale-heading-inner { max-width: 650px; } }
+
+  &.variant-hale-split {
+    padding: 42px 0 52px;
+    .hale-heading-split { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px 64px; }
+    .hale-heading-title { @include hale-heading(48px, 48px, -1px); }
+    .hale-heading-split-left { flex: 1 1 0; min-width: 0; }
+    .hale-heading-split-right { flex: 0 1 650px; }
+    @media (max-width: 991px) { .hale-heading-split { flex-direction: column; } .hale-heading-split-right { flex-basis: auto; } }
+    .hale-heading-text { margin: 0; }
+  }
+
+  &.variant-hale-dash {
+    padding: 96px 0;
+    .hale-heading-inner { max-width: 490px; }
+    .hale-heading-title {
+      @include hale-heading(48px, 48px, -1px);
+      &::before { content: ''; display: block; width: 48px; height: 4px; background: var(--hale-blue); margin-bottom: 24px; }
+    }
+  }
+
+  &.variant-hale-centered {
+    padding: 82px 0 90px;
+    .hale-heading-inner { text-align: center; max-width: 1277px; margin: 0 auto; }
+  }
+}
+
+// CtaBanner
+.component.cta-banner.variant-hale {
+  padding: 0;
+  .hale-banner-row { @include hale-split-row; }
+  .hale-banner-title { @include hale-heading(); color: inherit; margin-bottom: 24px; }
+  .hale-banner-text { font-size: 16px; line-height: 24px; p:last-child { margin-bottom: 0; } }
+  .hale-btn { margin-top: 32px; }
+  .hale-banner-media { @include hale-media-fill; }
+  &.hale-image-left .hale-banner-media { order: -1; }
+
+  &.hale-dark {
+    background: var(--hale-dark-band);
+    color: var(--hale-white);
+    .hale-banner-title, .hale-banner-text, .hale-banner-text p, .hale-eyebrow { color: var(--hale-white); }
+    .hale-banner-row {
+      max-width: none; padding: 0; column-gap: 0; align-items: stretch;
+      grid-template-columns: minmax(0, 594fr) minmax(0, 831fr);
+    }
+    .hale-banner-content { padding: 64px; align-self: center; max-width: 594px; }
+    .hale-banner-media img { height: 100%; object-fit: cover; }
+    &.hale-image-left .hale-banner-row { grid-template-columns: minmax(0, 831fr) minmax(0, 594fr); }
+    @media (max-width: 991px) {
+      .hale-banner-row { grid-template-columns: 1fr; }
+      &.hale-image-left .hale-banner-row { grid-template-columns: 1fr; }
+      .hale-banner-content { padding: 48px 24px; }
+    }
+  }
+
+  &.variant-hale-dark-video {
+    .hale-banner-content { padding: 99px 64px 64px; }
+    .hale-banner-media { align-self: center; }
+  }
+
+  .hale-video {
+    position: relative; aspect-ratio: 831 / 468; background: #000; overflow: hidden;
+    video, img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hale-video-play {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 72px; height: 72px; border-radius: 50%; border: 0; cursor: pointer;
+      background: var(--hale-white); color: var(--hale-ink); display: inline-flex; align-items: center; justify-content: center;
+      &:hover { background: var(--hale-blue); color: var(--hale-white); }
+    }
+    &.hale-video-editing .hale-video-link { position: absolute; left: 16px; bottom: 16px; color: var(--hale-white); }
+  }
+}
+
+// PromoCta
+.component.promo-cta.variant-hale {
+  padding: 0;
+  .hale-promo-row { @include hale-split-row; }
+  .hale-promo-title { @include hale-heading(); color: inherit; margin-bottom: 24px; }
+  .hale-promo-subtitle { font-size: 20px; font-weight: 600; line-height: 28px; margin: -8px 0 16px; }
+  .hale-promo-text { font-size: 16px; line-height: 24px; p:last-child { margin-bottom: 0; } }
+  .hale-promo-buttons { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+  .hale-promo-media { @include hale-media-fill; }
+  &.variant-hale-image-left .hale-promo-media { order: -1; }
+
+  &.variant-hale-hero {
+    // the photo is the band's CSS background, as on the live hero (the editor shows the Image field instead)
+    .hale-promo-hero {
+      position: relative; height: 696px; overflow: hidden; color: var(--hale-white);
+      background-color: var(--hale-ink); background-size: cover; background-position: center;
+      &::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.1) 65%); }
+    }
+    .hale-promo-hero-media {
+      position: absolute; inset: 0;
+      img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    }
+    .hale-promo-hero-inner { position: absolute; z-index: 1; left: $hale-gutter; right: $hale-gutter; bottom: 64px; }
+    .hale-promo-content { max-width: none; }
+    .hale-eyebrow { font-family: var(--font-heading, var(--font-family)); font-weight: 400; letter-spacing: 2.4px; color: var(--hale-white); }
+    .hale-promo-title { @include hale-heading(54px, 56px, -1.2px); font-weight: 700; color: var(--hale-white); margin-bottom: 16px; }
+    .hale-promo-text, .hale-promo-text p, .hale-promo-subtitle { color: var(--hale-white); }
+    @media (max-width: 767px) {
+      .hale-promo-hero { height: 560px; }
+      .hale-promo-hero-inner { left: 24px; right: 24px; bottom: 40px; }
+      .hale-promo-title { font-size: 38px; line-height: 42px; }
+    }
+  }
+}
+
+// ParallaxBanner: photo band
+.component.parallax-banner.variant-hale {
+  padding: 0;
+  .hale-photo-band { position: relative; img { display: block; width: 100%; height: auto; } }
+  .hale-photo-band-content {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; padding: 64px; text-align: center; color: var(--hale-white); background: rgba(0, 0, 0, 0.35);
+  }
+  .hale-photo-band-title { @include hale-heading(48px, 48px, -1px); color: var(--hale-white); }
+}
+
+// TwoColumnCta: heading + intro above two cards
+.component.two-column-cta.variant-hale {
+  padding: 64px 0 32px;
+  color: var(--hale-black);
+  .hale-two-col-head { text-align: center; max-width: 900px; margin: 0 auto 48px; }
+  .hale-two-col-heading { @include hale-heading(); color: var(--hale-black); margin-bottom: 24px; }
+  .hale-two-col-intro { font-size: 16px; line-height: 24px; p:last-child { margin-bottom: 0; } }
+  .hale-two-col-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 0 25px; }
+  .hale-two-col-media { aspect-ratio: 4 / 3; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+  .hale-two-col-title { @include hale-heading(24px, 32px, 0); margin: 24px 0 12px; }
+  .hale-two-col-text { font-size: 16px; line-height: 24px; margin: 0 0 24px; }
+  @media (max-width: 767px) { .hale-two-col-cards { grid-template-columns: 1fr; padding: 0; } }
+}
+
+// Features: rich text + button left, photo right
+.component.features.variant-hale {
+  padding: 0;
+  .hale-features-row { @include hale-split-row; }
+  .hale-features-text {
+    font-size: 16px; line-height: 24px;
+    h2, h3 { @include hale-heading(); color: var(--hale-black); margin-bottom: 24px; }
+    p { margin: 0 0 16px; }
+    p:last-child { margin-bottom: 0; }
+  }
+  .hale-btn { margin-top: 32px; }
+  .hale-features-media { @include hale-media-fill; }
+}
+
+// Footer: dark panel + blue IDEX Fire & Safety panel
+.component.footer.variant-hale {
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: var(--hale-white); // the live footer element is white; the full-width dark band inside carries the colour
+  color: var(--hale-white);
+  font-family: var(--font-family);
+  a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  .hale-footer-inner { display: grid; grid-template-columns: minmax(0, 810fr) minmax(0, 615fr); background: var(--hale-ink); }
+  .hale-footer-main { padding: 96px $hale-gutter 64px; }
+  .hale-footer-logo img { width: 82px; height: auto; display: block; }
+  .hale-footer-columns { display: grid; grid-template-columns: repeat(3, 238px); margin-top: 64px; }
+  .hale-footer-title {
+    font-family: var(--font-heading, var(--font-family));
+    font-size: 12px; font-weight: 400; line-height: 15px; letter-spacing: 2.4px; text-transform: uppercase;
+    color: var(--hale-white); margin: 0 0 40px;
+  }
+  .hale-footer-links li { font-size: 14px; line-height: 28px; color: #d4d4d8; }
+  .hale-footer-rule { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.25); opacity: 1; max-width: 682px; margin: 64px 0 56px; }
+  .hale-footer-legal { display: flex; flex-wrap: wrap; gap: 4px 24px; max-width: 682px; font-size: 14px; line-height: 28px; }
+  .hale-footer-copyright { font-size: 14px; line-height: 28px; color: #a1a1aa; margin: 16px 0 0; }
+
+  .hale-footer-group { position: relative; overflow: hidden; background: var(--hale-blue); padding: 96px $hale-gutter 64px; }
+  .hale-footer-group-bg {
+    position: absolute; inset: 0;
+    img { width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: luminosity; opacity: 0.3; }
+  }
+  .hale-footer-group-head {
+    position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 40px;
+  }
+  .hale-footer-group-logo { width: 87px; height: auto; display: block; }
+  .hale-footer-group-link, .hale-footer-group-title {
+    font-size: 16px; font-weight: 600; line-height: 24px; margin: 0; padding-bottom: 16px; color: var(--hale-white);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .hale-footer-group-link { display: inline-flex; align-items: center; gap: 8px; }
+  .hale-footer-group-arrow { width: 20px; height: 20px; flex: none; }
+  .hale-footer-brands { position: relative; }
+  .hale-footer-brands ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .hale-footer-brands li a { display: block; font-size: 14px; font-weight: 600; line-height: 20px; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+
+  @media (max-width: 991px) {
+    .hale-footer-inner { grid-template-columns: 1fr; }
+    .hale-footer-columns { grid-template-columns: 1fr; row-gap: 32px; }
+    .hale-footer-main, .hale-footer-group { padding: 64px 24px; }
+  }
+}

@@ -132,7 +132,10 @@ export function measureBand(idx) {
     video: [...el.querySelectorAll("video, iframe")].filter(vis).some((v) => v.tagName === "VIDEO" || /youtu|vimeo|wistia|brightcove|vidyard|video|player/i.test(v.getAttribute("src") || v.getAttribute("data-src") || ""))
       || [...el.querySelectorAll("img, svg")].filter(vis).some((i) => /(^|[^a-z])(play([^a-z]|$)|play-?(button|btn|icon|video)|video)/i.test(`${i.getAttribute("alt") || ""} ${i.getAttribute("aria-label") || ""} ${String(i.getAttribute("src") || "").split("?")[0].split("/").pop()}`))
       || [...el.querySelectorAll("a[href], [data-src], [data-href]")].filter(vis).some((a) => /youtu\.?be|vimeo\.com|wistia|vidyard|brightcove|\.(mp4|webm|mov)(\?|$)/i.test(a.getAttribute("href") || a.getAttribute("data-src") || a.getAttribute("data-href") || ""))
-      || [...el.querySelectorAll("*")].filter(vis).some((d) => [...d.attributes].some((a) => /^data-(video|youtube|vimeo|wistia)/i.test(a.name))
+      // page-builder rows (Magento PageBuilder) carry data-video-loop / data-video-play-only-visible on EVERY row as defaults; such a
+      // row holds a video only when its data-background-type says so
+      || [...el.querySelectorAll("*")].filter(vis).some((d) => ([...d.attributes].some((a) => /^data-(video|youtube|vimeo|wistia)/i.test(a.name))
+          && !(d.hasAttribute("data-background-type") && d.getAttribute("data-background-type") !== "video"))
         || /(^|[\s_-])(play|play-?(button|btn|icon|video)|video-?(play|trigger|button|modal|popup))([\s_-]|$)/i.test(typeof d.className === "string" ? d.className : d.getAttribute("class") || "")
         || /^play\b|play video/i.test(d.getAttribute("aria-label") || d.getAttribute("title") || "")),
   };

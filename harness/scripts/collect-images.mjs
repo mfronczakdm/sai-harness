@@ -4,7 +4,8 @@
  *
  *   node harness/scripts/collect-images.mjs <customer> [--dry-run]
  *
- * For every planned section of every mirrored page (demo-plan.yaml liveSection + sectionsFile; /Home uses sections.json) and the footer band,
+ * For every planned section of every mirrored page (demo-plan.yaml liveSection, plus a list section's itemLiveSections: the live bands its
+ * items reproduce; sectionsFile; /Home uses sections.json) and the footer band,
  * takes the section's images (images[] and CSS backgroundImages from section-capture) and writes ONE manifest entry per image URL in
  * images/image-manifest.json:
  *   { src (the live URL), uses: [{ page, liveSection, sectionsFile }], localFileName (<page>-s<NN>-<k>.<ext>), localPath, alt, status: "downloaded" }
@@ -43,7 +44,11 @@ for (const p of pages) {
   const file = p.sectionsFile ? String(p.sectionsFile) : /^\/home$/i.test(String(p.path)) ? "sections.json" : null;
   if (!file) continue;
   const cap = readJson(join(demo, file)); if (!cap) { console.log(`! ${p.path}: ${file} not captured yet (section-capture.mjs --out ${file})`); continue; }
-  for (const s of p.sections ?? []) if (s?.liveSection != null) addBand(cap.sections?.find((x) => x.index === Number(s.liveSection)), p.path, file);
+  for (const s of p.sections ?? []) {
+    if (s?.liveSection != null) addBand(cap.sections?.find((x) => x.index === Number(s.liveSection)), p.path, file);
+    // a list component whose items reproduce live bands of their own (each press row its own band): itemLiveSections names those bands
+    for (const n of Array.isArray(s?.itemLiveSections) ? s.itemLiveSections : []) addBand(cap.sections?.find((x) => x.index === Number(n)), p.path, file);
+  }
 }
 { const home = readJson(join(demo, "sections.json")); if (home) addBand(chromeBands(home).footer, "(footer)", "sections.json"); }
 

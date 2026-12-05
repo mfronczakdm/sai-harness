@@ -1,0 +1,345 @@
+// ProductCards: Default (grid) and the client looks (Grid / Slider / Showcase).
+.product-cards {
+  padding: 48px 0;
+
+  .product-cards__title {
+    margin-bottom: 24px;
+    color: var(--text-colored);
+  }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-main-alt);
+    border-radius: var(--roundness, 8px);
+    overflow: hidden;
+
+    &__image {
+      padding: 20px 20px 0;
+
+      img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        background: #fff;
+      }
+    }
+
+    &__body {
+      flex: 1;
+      padding: 16px 20px;
+    }
+
+    &__title {
+      font-size: 1.6rem;
+      color: var(--text-colored);
+      margin-bottom: 12px;
+    }
+
+    &__material,
+    &__text {
+      white-space: pre-line;
+      margin: 0 0 8px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    &__actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 20px 20px;
+
+      a {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 3px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+    }
+
+    &__view {
+      background: var(--bg-saturated);
+      color: #fff;
+    }
+
+    &__download {
+      border: 1px solid var(--text-body);
+      color: var(--text-body);
+    }
+  }
+
+  .product-cards__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .product-cards__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+
+    button {
+      border: 0;
+      border-radius: 3px;
+      padding: 8px 13px;
+      background: var(--bg-main-alt);
+      color: var(--text-body);
+      font-size: 0.95rem;
+
+      &.active {
+        background: var(--bg-saturated);
+        color: #fff;
+      }
+    }
+  }
+
+  .product-cards__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 36px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--bg-saturated);
+    border-radius: 3px;
+    color: var(--bg-saturated);
+
+    &.prev {
+      left: -12px;
+    }
+
+    &.next {
+      right: -12px;
+    }
+  }
+
+  .product-card__specs {
+    margin: 0 0 12px;
+    line-height: 1.5;
+    white-space: pre-line;
+
+    &::first-line {
+      font-weight: 600;
+    }
+  }
+
+  .product-card__title-link {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .product-cards__slider {
+    position: relative;
+  }
+
+  .product-cards__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 3 * 24px) / 4);
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > * {
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 991px) {
+      grid-auto-columns: calc((100% - 24px) / 2);
+    }
+
+    @media (max-width: 575px) {
+      grid-auto-columns: 85%;
+    }
+  }
+
+  .product-cards__showcase {
+    position: relative;
+  }
+
+  // a sliding track: every slide is laid out, the active one is moved into view
+  .product-cards__slides {
+    display: flex;
+    overflow: hidden;
+
+    &.is-editing {
+      flex-direction: column;
+    }
+  }
+
+  .product-cards__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    transform: translateX(calc(-100% * var(--slide, 0)));
+    transition: transform 0.45s ease;
+  }
+
+  .product-cards__dots {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+
+    button {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-saturated);
+      background: transparent;
+      padding: 0;
+
+      &.active {
+        background: var(--bg-saturated);
+      }
+    }
+  }
+}
+
+// Client look: Viking Pump
+.product-cards.product-cards--viking-pump {
+  .product-cards__title,
+  .product-card__title {
+    font-family: var(--vp-heading-font, inherit);
+    font-weight: 500;
+  }
+
+  .product-cards__title {
+    text-align: center;
+    font-size: 2.6rem;
+    color: #000; // measured: section headings are black (sections-energy.json #3-#5)
+  }
+
+  .product-card__title {
+    font-size: 1.75rem;
+    color: #000;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 96px;
+      height: 4px;
+      margin-top: 12px;
+      background: var(--bg-saturated);
+    }
+  }
+
+  &.product-cards--grid {
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 0;
+    }
+
+    .product-card__image {
+      padding: 16px 16px 0;
+    }
+
+    .product-card__body {
+      padding: 32px 32px 24px;
+    }
+
+    .product-card__actions {
+      justify-content: space-between;
+      background: var(--bg-main-alt);
+      padding: 16px;
+    }
+
+    .product-card__download {
+      border: 0;
+      color: var(--text-colored);
+      font-weight: 400;
+      padding: 0;
+    }
+  }
+
+  &.product-cards--slider .product-card {
+    border-radius: 3px;
+  }
+
+  &.product-cards--showcase {
+    background: #000;
+    color: #fff;
+    padding: 0 0 64px;
+
+    .product-card {
+      background: transparent;
+      text-align: center;
+      border-radius: 0;
+    }
+
+    .product-card__image img {
+      background: transparent;
+      max-height: 420px;
+      width: auto;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .product-card__title {
+      color: #fff;
+      font-size: 2.75rem;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    .product-card__text {
+      max-width: 1220px;
+      margin: 0 auto 12px;
+      font-size: 1.1rem;
+    }
+
+    // room for the slide dots between the photo and the title (measured: dots ~70px above the heading)
+    .product-card__body {
+      padding-top: 56px;
+    }
+
+    .product-card__actions {
+      justify-content: center;
+
+      a {
+        background: transparent;
+        border: 1px solid var(--bg-saturated);
+        color: var(--bg-saturated);
+      }
+    }
+
+    .product-cards__dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 440px;
+    }
+
+    .product-cards__arrow {
+      top: 240px;
+
+      &.prev {
+        left: 0;
+      }
+
+      &.next {
+        right: 0;
+      }
+    }
+  }
+}

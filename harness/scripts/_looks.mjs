@@ -44,6 +44,10 @@ export function looksState(customer, planObj, { tooLarge = new Set() } = {}) {
   const dropped = new Set((planObj?.site?.droppedLiveSections ?? []).map(Number));
   const plannedBands = (file) => new Set(planPages.filter((p) => (p?.sectionsFile ? String(p.sectionsFile) === file : file === "sections.json" && /^\/home$/i.test(String(p?.path ?? ""))))
     .flatMap((p) => (Array.isArray(p.sections) ? p.sections : [])).map((x) => Number(x?.liveSection)).filter((n) => n > 0));
+  // a section the story fills from a datasource SHARED with another page (content at scale) shows the other page's text by design, so its
+  // live band can be "not found": that one result is for the SE to see and accept (visible), not a build gap. Marked sharedDatasource: true.
+  const sharedBands = (file) => new Set(planPages.filter((p) => (p?.sectionsFile ? String(p.sectionsFile) === file : file === "sections.json" && /^\/home$/i.test(String(p?.path ?? ""))))
+    .flatMap((p) => (Array.isArray(p.sections) ? p.sections : [])).filter((x) => x?.sharedDatasource === true).map((x) => Number(x?.liveSection)).filter((n) => n > 0));
   const pageFiles = [...new Set(planPages.map((p) => p?.sectionsFile).filter(Boolean).map(String))];
   const verdicts = [["header-styles", "header-styles.json"], ["sections", "sections.json"], ...pageFiles.map((f) => [f.replace(/\.json$/, ""), f])];
   const acceptedAll = readJson(join(demo, ACCEPTED_FILE), { accepted: [] }).accepted ?? [];
@@ -63,8 +67,10 @@ export function looksState(customer, planObj, { tooLarge = new Set() } = {}) {
     if (r.refHash !== refHashes.get(ref)) { problems.push({ what: `${label} verdict is stale: ${ref} changed after the compare (measurements are never edited by hand; re-measure with the script if it was wrong)`, next: rerun }); continue; }
     if (fp && r.buildFingerprint !== fp) { problems.push({ what: `${label} verdict is stale: the app's code changed after the compare`, next: rerun }); continue; }
 
+    const shared = sharedBands(ref);
     const add = (diff, n, liveCrop, builtCrop) => {
-      const id = diffId(what, diff), cls = tierOf(diff);
+      const id = diffId(what, diff);
+      const cls = n != null && shared.has(n) && /not found in the demo/i.test(String(diff)) ? "visible" : tierOf(diff);
       findings.push({ id, what, label, ref, n, diff, cls, attempts: r.attempts ?? 1, accepted: cls === "visible" && isAccepted.has(id), liveCrop, builtCrop, url: r.url });
     };
     if (what === "header-styles") { for (const d of r.diffs ?? []) add(d, null, "header-reference.png", "header-styles.demo.png"); continue; }

@@ -1,0 +1,70 @@
+// StatsGrid: three-column grid of stat cards.
+.stats-grid {
+  padding: 48px 0;
+  background: var(--bg-main-alt);
+
+  .stats-grid__title {
+    margin-bottom: 32px;
+    color: var(--text-colored);
+  }
+
+  .stats-grid__items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+
+    @media (max-width: 991px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 575px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stats-grid__item {
+    background: var(--bg-main);
+    padding: 12px 12px 24px;
+    min-height: 200px;
+  }
+
+  .stats-grid__number {
+    color: var(--text-colored);
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .stats-grid__text {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .stats-grid__link {
+    color: var(--text-colored);
+    text-decoration: none;
+  }
+}
+
+.stats-grid.stats-grid--viking-pump {
+  background: #ececec;
+
+  // measured: the live stat tiles have no background of their own (sections.json #5)
+  .stats-grid__item {
+    background: transparent;
+  }
+
+  .stats-grid__title {
+    font-family: var(--vp-heading-font, inherit);
+    font-weight: 500;
+    font-size: 2.6rem;
+  }
+
+  .stats-grid__number {
+    font-family: var(--vp-heading-font, inherit);
+    font-weight: 700;
+  }
+}

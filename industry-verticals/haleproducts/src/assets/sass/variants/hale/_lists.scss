@@ -1,0 +1,130 @@
+﻿// Hale list components (CategoryTiles, ProductCarousel, PressList). Values from the measured live bands (sections*.json).
+
+// Base layout every variant shares.
+.component.category-tiles {
+  padding: 96px 0;
+  .category-tiles-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 64px; margin-bottom: 32px; }
+  .category-tiles-title { margin: 0; }
+  .category-tiles-text { max-width: 650px; p:last-child { margin-bottom: 0; } }
+  .category-tiles-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .category-tile-media { aspect-ratio: 411 / 228; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+  .category-tile-label { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 24px 0 32px; text-decoration: none; }
+  @media (max-width: 991px) { .category-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 575px) { .category-tiles-grid { grid-template-columns: 1fr; } }
+}
+
+.component.category-tiles.variant-hale {
+  font-family: var(--font-family);
+  .container { max-width: 1297px + 2 * 64px; padding: 0 64px; }
+  .category-tiles-title { font-size: 36px; font-weight: 600; line-height: 40px; letter-spacing: -0.7px; color: #000; }
+  .category-tiles-text { font-size: 16px; line-height: 24px; color: #000; }
+  .category-tiles-grid { row-gap: 0; }
+  .category-tile-label { color: #0073cf; font-size: 16px; line-height: 24px; &:hover { text-decoration: underline; } }
+}
+
+.component.category-tiles.variant-hale-cards {
+  background: #f4f4f5;
+  padding: 128px 0 96px;
+  .category-tiles-head { align-items: flex-start; margin-bottom: 32px; }
+  .category-tiles-grid { row-gap: 32px; }
+  .category-tile-body { padding-top: 12px; }
+  .category-tile-title { font-size: 24px; font-weight: 500; line-height: 32px; margin: 0 0 16px; color: #000; }
+  .category-tile-text { font-size: 16px; line-height: 24px; color: #000; margin: 0 0 20px; min-height: 96px; }
+  // "Read more" is a plain text link with an arrow on the live tiles (measured as a link, no background or border)
+  .category-tile-more {
+    display: inline-flex; align-items: center; gap: 8px; color: #000;
+    font-size: 14px; font-weight: 600; line-height: 20px; text-decoration: none;
+    &:hover { color: #0073cf; text-decoration: underline; }
+  }
+}
+
+.component.product-carousel {
+  padding: 0 0 16px;
+  overflow: hidden;
+  .product-carousel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+  .product-carousel-title { margin: 0; }
+  .product-carousel-controls { display: flex; align-items: center; gap: 8px; }
+  .product-carousel-arrow {
+    width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; border: 1px solid #000; color: #000; border-radius: 0;
+    &:disabled { border-color: #e4e4e7; color: #a1a1aa; }
+  }
+  .product-carousel-track { padding-left: 80px; }
+  .product-card-media { position: relative; background: #f3f3f3; aspect-ratio: 1 / 1.41; display: flex; align-items: center; justify-content: center;
+    > img { width: 100%; height: 100%; object-fit: contain; } }
+  .product-card-logo { position: absolute; right: 32px; bottom: 32px; width: 75px; img { width: 100%; height: auto; display: block; } }
+  .product-card-name { margin: 12px 0 4px; }
+  .product-card-part { margin: 0; }
+}
+
+.component.product-carousel.variant-hale {
+  font-family: var(--font-family);
+  .container { max-width: 1297px + 2 * 64px; padding: 0 64px; }
+  .product-carousel-title { font-size: 36px; font-weight: 600; line-height: 40px; letter-spacing: -0.7px; color: #000; }
+  // "Discover more": a label (measured 14/400 #09090b) before two bordered arrow buttons (44px, 1px #09090b, radius 3)
+  .product-carousel-discover { order: -1; font-size: 14px; line-height: 17.5px; color: #09090b; margin-right: 8px; }
+  .product-carousel-arrow { background: transparent; border: 1px solid #09090b; border-radius: 3px; color: #000; cursor: pointer; }
+  .product-card-media > img { height: auto; aspect-ratio: 1 / 1; }
+  .product-card-name { display: block; font-size: 16px; font-weight: 500; line-height: 24px; color: #000; text-decoration: none; &:hover { text-decoration: underline; } }
+  .product-card-part { font-size: 16px; line-height: 24px; color: #52525b; letter-spacing: 0.5px; }
+
+  &.with-intro {
+    padding: 96px 0;
+    .product-carousel-layout { display: grid; grid-template-columns: minmax(0, 457px) minmax(0, 1fr); gap: 0; align-items: center; }
+    .product-carousel-intro { padding: 0 48px 0 64px; }
+    .product-carousel-title {
+      font-family: var(--font-heading, var(--font-family)); font-size: 48px; line-height: 48px; letter-spacing: -1px; font-weight: 500;
+      &::before { content: ''; display: inline-block; width: 30px; height: 4px; background: #0073cf; vertical-align: middle; margin: 0 10px 8px 0; }
+    }
+    .product-carousel-text { margin-top: 24px; font-size: 16px; line-height: 24px; }
+    .product-carousel-track { padding-left: 0; }
+    .product-card-media { aspect-ratio: 1 / 0.84; }
+    .product-carousel-controls { margin-top: 16px; }
+    .product-card-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .product-card-button {
+      display: inline-flex; align-items: center; gap: 8px; background: #000; color: #fff; padding: 12px 24px;
+      font-size: 14px; font-weight: 600; line-height: 20px; text-decoration: none; &:hover { background: #0073cf; }
+    }
+    .product-card-icon { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #000; }
+    @media (max-width: 991px) {
+      .product-carousel-layout { grid-template-columns: 1fr; }
+      .product-carousel-intro { padding: 0 24px 32px; }
+    }
+  }
+}
+
+// PressList: a heading band (live: padding 96/96, title at x 74) and one band per press row (live: content 84-1341, padding 10/69)
+@mixin press-row-base {
+  .press-row {
+    display: grid; grid-template-columns: 200px minmax(0, 1fr) 200px; grid-template-areas: "meta headline media";
+    gap: 10px 12px; padding: 10px 0 69px; border-bottom: 1px solid #d4d4d8;
+  }
+  .press-row-meta { grid-area: meta; display: flex; flex-direction: column; padding-top: 24px; }
+  .press-row-headline { grid-area: headline; padding: 6px 0 0; }
+  .press-row-media { grid-area: media; img { width: 200px; height: 133px; object-fit: cover; display: block; } }
+  @media (max-width: 767px) { .press-row { grid-template-columns: 1fr; grid-template-areas: "meta" "headline" "media"; } }
+}
+@mixin press-row-hale {
+  font-family: var(--font-family);
+  .press-row-outlet { font-size: 14px; font-weight: 600; color: #000; }
+  .press-row-date { font-size: 16px; line-height: 24px; color: #000; }
+  .press-row-headline a { font-size: 28px; font-weight: 700; line-height: 30px; letter-spacing: -0.3px; color: #0073cf; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+
+.component.press-list {
+  padding: 96px 0;
+  .press-list-title { margin: 0; }
+  @include press-row-base;
+}
+.component.press-list-row { padding: 0; width: 100%; flex: 0 0 100%; max-width: 100%; @include press-row-base; }
+
+.component.press-list.variant-hale {
+  font-family: var(--font-family);
+  .container { max-width: 1425px; padding: 0 84px 0 74px; }
+  .press-list-title { width: 475px; max-width: 100%; font-size: 48px; font-weight: 600; line-height: 48px; letter-spacing: -1px; color: #000; }
+  @include press-row-hale;
+}
+.component.press-list-row.variant-hale {
+  .container { max-width: 1425px; padding: 0 84px; }
+  @include press-row-hale;
+}

@@ -1,0 +1,20 @@
+/* stylelint-disable value-keyword-case */
+@import 'https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Manrope:wght@400;500;600;700&family=Saira:wght@500;600;700&display=swap';
+
+.site-basic {
+  --font-family: 'Open Sans', Helvetica, Verdana, Tahoma, sans-serif;
+}
+
+.site-financial {
+  --font-family: 'Source Sans 3', Helvetica, Arial, sans-serif;
+}
+
+/* Hale: Manrope (as live); headings use Saira as the free substitute for the licensed Industry font (see manual-tasks Assumptions) */
+.site-haleproducts {
+  --font-family: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: 'Saira', 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.site-services {
+  --font-family: 'Epilogue', Helvetica, Arial, sans-serif;
+}

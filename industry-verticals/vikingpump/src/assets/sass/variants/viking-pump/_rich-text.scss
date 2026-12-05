@@ -1,0 +1,33 @@
+// VikingPump variant of Rich Text (Energy #6, measured: sections-energy.json).
+.rich-text.variant-viking-pump {
+  --v-heading: #000000;
+  --v-text: #212529;
+  padding: 12px 0 66px;
+
+  .container {
+    max-width: 1296px;
+  }
+
+  .vp-rich-text {
+    font-size: 17.1px;
+    line-height: 25.7px;
+    color: var(--v-text);
+
+    h2 {
+      margin: 48px 0 16px;
+      font-family: var(--vp-heading-font);
+      font-size: 43px;
+      line-height: 52.9px;
+      font-weight: 400;
+      color: var(--v-heading);
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+  }
+}

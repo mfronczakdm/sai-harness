@@ -1,0 +1,64 @@
+# Client Brand Theme: Hale Products (proposal; applied after gate 2)
+client:
+  name: "Hale Products"
+  sourceUrl: "https://www.haleproducts.com"
+  extractedAt: "2026-12-04"
+  extractedBy: "site-scraper.mjs + header-styles.mjs + section-capture.mjs"
+
+colors:
+  primary: "#0073cf"          # Hale blue: links, Brand Family tab, title dash, footer brand panel
+  primaryForeground: "#ffffff"
+  secondary: "#09090b"        # header / eyebrow / footer black
+  secondaryForeground: "#ffffff"
+  accent: "#0073cf"
+  accentForeground: "#ffffff"
+  background: "#ffffff"
+  foreground: "#000000"
+  muted: "#f4f4f5"            # product card grey
+  mutedForeground: "#52525b"
+  headerBackground: "#09090b"
+  headerForeground: "#ffffff"
+  footerBackground: "#09090b"
+  footerForeground: "#ffffff"
+  border: "#e4e4e7"
+  ring: "#0073cf"
+  extra:
+    - { name: dark-band, value: "#18181b", use: "Join Us / SAM / Why Hale bands" }
+
+typography:
+  headingFamily: "Industry (proprietary) → substitute Saira"
+  headingWeight: "700"
+  bodyFamily: "Manrope"
+  bodyWeight: "400"
+  monoFamily: ""
+  googleFontsUrl: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Saira:wght@600;700&display=swap"
+  scale: { hero: "72px", h1: "60px", h2: "60px", h3: "24px", body: "16px", small: "12px" }
+  headingTransform: "none (hero headline uppercase)"
+  letterSpacing: "normal"
+  lineHeight: "1.5 body"
+
+spacing: { density: "airy", sectionGap: "96-120px", containerMaxWidth: "1440px", containerPadding: "64px" }
+
+shape: { borderRadius: "0", buttonRadius: "0", cardRadius: "0", imageRadius: "0", shadowStyle: "none", borderStyle: "1px solid, outlined buttons" }
+
+tone:
+  overall: "industrial, technical, high contrast"
+  colorMode: "light body with black header/footer and dark feature bands"
+  contrast: "high"
+  imagery: "product renders on black or grey, fireground photography"
+  heroStyle: "black full-width slider, large uppercase headline, product render right"
+  cardStyle: "flat tiles, image on grey, no shadow"
+  navStyle: "black bar, white 14px/600 labels with chevrons, outlined button right"
+
+siteThemeScss: |
+  body.site-haleproducts, .site-haleproducts {
+    --text-body: #000000; --text-body-inverted: #ffffff; --text-colored: #0073cf; --text-footer: #ffffff; --text-accent: #0073cf;
+    --bg-body: #ffffff; --bg-footer: #09090b; --bg-main: #ffffff; --bg-main-alt: #18181b; --bg-color: #f4f4f5;
+    --bg-saturated: #0073cf; --bg-accent: #0073cf; --border-color: #e4e4e7; --hr-color: #e4e4e7; --roundness: 0;
+  }
+
+extraction:
+  confidence: "high for colours (measured), medium for fonts (Industry is an Adobe font; Saira is the closest free substitute)"
+  method: "computed styles + measured header and sections"
+  notes:
+    - "Crops in sections*/ show the site's cookie banner over some bands; colours and sizes are measured from the DOM and are not affected"

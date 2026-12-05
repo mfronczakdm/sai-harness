@@ -1,0 +1,13 @@
+// VikingPump header corrections on top of the generated header kit (variants/header/_viking-pump.scss is overwritten by
+// header-kit.mjs, so nothing is changed there). Measured: header-styles.json (band 104px, menu links 400).
+.component.header.variant-viking-pump {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+@media (min-width: 992px) {
+  .component.navigation.variant-viking-pump .navigation-title a,
+  .component.header.variant-viking-pump .component.navigation .navigation-title a {
+    font-weight: 400;
+  }
+}

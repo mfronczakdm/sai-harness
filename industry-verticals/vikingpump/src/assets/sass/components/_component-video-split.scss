@@ -1,0 +1,172 @@
+// VideoSplit: a video (poster + drawn play button, plays inline) beside a text column, optional serial / kit lookup.
+.video-split {
+  padding: 24px 0 48px;
+
+  .video-split__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 88px;
+    align-items: start;
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  .video-split__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+
+    iframe,
+    video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  }
+
+  .video-split__poster {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: #000;
+    cursor: pointer;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .video-split__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #f00;
+  }
+
+  .video-split__video-link {
+    font-size: 0.85rem;
+    margin-top: 8px;
+  }
+
+  .video-split__content.has-image {
+    display: grid;
+    grid-template-columns: 256px 1fr;
+    gap: 16px;
+  }
+
+  .video-split__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-split__title {
+    color: var(--text-colored);
+    margin-bottom: 12px;
+  }
+
+  .video-split__body {
+    line-height: 1.6;
+  }
+
+  .video-split__link {
+    display: inline-block;
+    margin-top: 16px;
+    font-weight: 700;
+    color: var(--text-colored);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .video-split__lookup {
+    margin-top: 56px;
+  }
+
+  .video-split__tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+
+    button {
+      border: 2px solid var(--border-color);
+      border-radius: 999px;
+      background: #fff;
+      padding: 14px 28px;
+      font-weight: 500;
+
+      &.active {
+        background: #ffd700;
+        border-color: #ffd700;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .video-split__lookup-panel {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 40px 15%;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+      margin-bottom: 22px;
+    }
+
+    button {
+      display: block;
+      border: 0;
+      border-radius: 4px;
+      padding: 6px 12px;
+      background: var(--bg-saturated);
+      color: #fff;
+    }
+  }
+}
+
+.video-split.video-split--viking-pump {
+  .video-split__title {
+    font-family: var(--vp-heading-font, inherit);
+    font-weight: 500;
+    font-size: 2.4rem;
+  }
+
+  &.video-split--left .video-split__content {
+    background: #ececec;
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  &.video-split--right .video-split__title {
+    color: var(--text-body);
+  }
+
+  &.video-split--right .video-split__link {
+    background: var(--vp-energy, #cb9702);
+    color: #fff;
+    text-transform: none;
+    font-weight: 400;
+    padding: 8px 14px;
+    border-radius: 3px;
+  }
+}
