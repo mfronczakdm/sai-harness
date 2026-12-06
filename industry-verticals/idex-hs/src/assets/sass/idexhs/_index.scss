@@ -1,0 +1,1169 @@
+// IDEX Health & Science demo: client variants (IdexHs*) of the components this demo uses.
+// Values measured on the prospect's pages (sections*.json, theme/theme.yaml); colours come from the site theme where they match it.
+
+$idexhs-blue: #007dc3;
+$idexhs-light-blue: #00aeef;
+$idexhs-green: #77bc1f;
+$idexhs-teal: #26cad3;
+$idexhs-teal-dark: #00a4ad;
+$idexhs-grey-text: #566162;
+$idexhs-grey-bg: #f2f2f2;
+$idexhs-border: #dfe3e3;
+
+@mixin idexhs-button($bg, $fg: #fff) {
+  display: inline-block;
+  background: $bg;
+  color: $fg;
+  border: 0;
+  border-radius: 0;
+  padding: 10px 15px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  box-shadow: none;
+  &:hover,
+  &:focus {
+    background: darken($bg, 6%);
+    color: $fg;
+  }
+}
+
+@mixin idexhs-band($bg, $fg: #fff) {
+  background: $bg;
+  color: $fg;
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  a:not(.button) {
+    color: $fg;
+  }
+}
+
+.site-idex-hs {
+  font-family: var(--font-family);
+  color: $idexhs-grey-text;
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-family);
+  }
+
+  .button.button-main {
+    @include idexhs-button($idexhs-green);
+  }
+
+  // ---------- Hero Slider ----------
+  .component.hero-slider {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 0 0;
+    .hero-slider-track {
+      position: relative;
+    }
+    .hero-slide {
+      display: none;
+      &.active {
+        display: block;
+      }
+    }
+    .hero-slide-media img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+    }
+    .hero-slide-title {
+      font-size: 52px;
+      font-weight: 300;
+      line-height: 1.15;
+      color: $idexhs-blue;
+      margin-bottom: 14px;
+    }
+    .hero-slide-tagline {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: $idexhs-blue;
+      margin-bottom: 10px;
+    }
+    .hero-slide-text {
+      font-size: 20px;
+      line-height: 1.5;
+      color: $idexhs-grey-text;
+      margin-bottom: 24px;
+      p {
+        margin-bottom: 0;
+      }
+    }
+    .hero-slide-button {
+      @include idexhs-button($idexhs-green);
+      padding: 12px 52px;
+    }
+    .hero-slider-dots {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      button {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 0;
+        padding: 0;
+        background: #c8cccd;
+        &.active {
+          background: #8a8c8c;
+        }
+      }
+    }
+    &.variant-idex-hs .hero-slider-chevron {
+      height: 100px;
+      margin-top: -60px;
+      background: $idexhs-blue;
+      clip-path: polygon(0 0, 50% 100%, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  // ---------- Text Columns ----------
+  .component.text-columns {
+    padding: 60px 0;
+    text-align: center;
+    .text-columns-heading {
+      font-size: 50px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: $idexhs-grey-text;
+      margin-bottom: 24px;
+    }
+    .text-columns-intro {
+      font-size: 20px;
+      line-height: 1.5;
+      max-width: 1170px;
+      margin: 0 auto 30px;
+    }
+    .text-columns-image {
+      margin-bottom: 30px;
+    }
+    .text-columns-row {
+      display: grid;
+      gap: 40px 60px;
+      grid-template-columns: 1fr;
+      @media (min-width: 992px) {
+        &.cols-2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        &.cols-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        &.cols-4 {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+    }
+    .text-columns-block-title {
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: $idexhs-grey-text;
+      margin-bottom: 20px;
+    }
+    .text-columns-block-text {
+      font-size: 20px;
+      line-height: 1.5;
+      ul,
+      ol {
+        text-align: left;
+        display: inline-block;
+      }
+      a {
+        color: $idexhs-blue;
+      }
+    }
+    .text-columns-block-button {
+      @include idexhs-button($idexhs-light-blue);
+      margin-top: 10px;
+    }
+    .text-columns-subheading {
+      margin: 30px 0 0;
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: $idexhs-blue;
+    }
+    // a banner over two columns: the intro on the left, the blocks (text above an image) on the right
+    &.look-split {
+      text-align: left;
+      padding: 0 0 40px;
+      .container {
+        max-width: 1080px;
+      }
+      .text-columns-image {
+        margin-bottom: 20px;
+      }
+      .text-columns-split {
+        display: grid;
+        gap: 0 30px;
+        grid-template-columns: 1fr;
+        @media (min-width: 992px) {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .text-columns-intro,
+      .text-columns-block-text {
+        max-width: none;
+        margin: 0;
+        p {
+          margin-bottom: 20px;
+        }
+      }
+      .text-columns-block-image {
+        margin: 0 0 20px;
+      }
+      a {
+        color: $idexhs-green;
+        text-decoration: none;
+      }
+    }
+    // one narrow column, each title directly above its text (FAQs, a testimonial)
+    &.look-stacked {
+      text-align: left;
+      .container {
+        max-width: 1080px;
+      }
+      .text-columns-heading {
+        font-size: 35px;
+        font-weight: 700;
+      }
+      .text-columns-row,
+      .text-columns-row[class*='cols-'] {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .text-columns-block-title {
+        font-size: 30px;
+        font-weight: 400;
+        color: $idexhs-blue;
+        margin-bottom: 10px;
+      }
+    }
+    &.look-blue {
+      @include idexhs-band($idexhs-blue);
+      .text-columns-heading {
+        font-size: 60px;
+        color: #fff;
+      }
+      .text-columns-row {
+        grid-template-columns: 1fr;
+        max-width: 1170px;
+        margin: 0 auto;
+        gap: 10px;
+      }
+      .text-columns-block-title {
+        font-size: 50px;
+        font-weight: 300;
+        color: #fff;
+      }
+      .text-columns-block-text a {
+        color: #fff;
+        text-decoration: underline;
+      }
+    }
+    &.look-green {
+      @include idexhs-band($idexhs-green);
+      .text-columns-heading,
+      .text-columns-block-title {
+        color: #fff;
+      }
+      .text-columns-block-button {
+        @include idexhs-button(#fff, $idexhs-grey-text);
+      }
+    }
+  }
+
+  // ---------- Card Grid ----------
+  .component.card-grid {
+    padding: 60px 0;
+    text-align: center;
+    .card-grid-heading {
+      font-size: 50px;
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: $idexhs-grey-text;
+    }
+    .card-grid-intro {
+      font-size: 20px;
+      line-height: 1.5;
+      max-width: 1170px;
+      margin: 0 auto 30px;
+    }
+    .card-grid-image,
+    .card-grid-video {
+      max-width: 1010px;
+      margin: 0 auto 40px;
+    }
+    .card-grid-heading2 {
+      font-size: 30px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: $idexhs-blue;
+      margin: 40px 0 30px;
+    }
+    .card-grid-row {
+      display: grid;
+      gap: 30px;
+      grid-template-columns: 1fr;
+      @media (min-width: 768px) {
+        &.cols-2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        &.cols-3,
+        &.cols-4,
+        &.cols-5,
+        &.cols-6 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (min-width: 1200px) {
+        &.cols-4 {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        &.cols-5 {
+          grid-template-columns: repeat(5, 1fr);
+        }
+        &.cols-6 {
+          grid-template-columns: repeat(6, 1fr);
+        }
+      }
+    }
+    .card-grid-card-image img {
+      max-width: 100%;
+      height: auto;
+    }
+    .card-grid-card-title {
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 20px 0 15px;
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+    .card-grid-card-text {
+      font-size: 20px;
+      line-height: 1.5;
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+    .card-grid-card-button {
+      margin-top: 20px;
+    }
+    div.card-grid-footer-link {
+      margin-top: 40px;
+      text-align: center;
+    }
+    h3.card-grid-footer-link {
+      margin: 0;
+      font-size: inherit;
+    }
+    h3.card-grid-footer-link a {
+      display: inline-block;
+      margin-top: 40px;
+      font-size: 30px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: $idexhs-blue;
+      text-decoration: none;
+    }
+    .card-grid-outro {
+      max-width: 930px;
+      margin: 30px auto 0;
+      font-size: 20px;
+      line-height: 1.5;
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    // White band: boxed image cards first, then centred feature cards (green)
+    // Grey horizontal tiles on a white band: the image beside the title and text
+    &.look-tiles {
+      .is-detailed {
+        max-width: 960px;
+        margin: 0 auto;
+        gap: 25px 10px;
+        .card-grid-card {
+          display: flex;
+          align-items: flex-start;
+          gap: 30px;
+          background: #f3f2f1;
+          padding: 20px;
+          text-align: left;
+          .card-grid-card-image {
+            flex: 0 0 130px;
+          }
+          .card-grid-card-title {
+            margin-top: 0;
+            font-size: 24px;
+            text-transform: uppercase;
+            color: $idexhs-blue;
+          }
+        }
+      }
+    }
+
+    &.variant-idex-hs:not(.look-blue):not(.look-teal):not(.look-tiles) {
+      .is-first .card-grid-row {
+        max-width: 930px;
+        margin: 0 auto;
+      }
+      .is-first .card-grid-card {
+        border: 1px solid #eef0f0;
+        padding: 15px 0 20px;
+        text-align: left;
+        .card-grid-card-image {
+          text-align: center;
+          padding: 0 15px;
+        }
+        .card-grid-card-title {
+          font-size: 30px;
+          text-transform: uppercase;
+          color: $idexhs-blue;
+        }
+        .card-grid-card-body {
+          padding: 0;
+        }
+      }
+      .is-first .card-grid-card-button {
+        @include idexhs-button($idexhs-light-blue);
+      }
+      .is-second .card-grid-row {
+        max-width: 950px;
+        margin: 0 auto;
+      }
+      .is-second .card-grid-card {
+        text-align: center;
+        .card-grid-card-image img {
+          max-width: 125px;
+        }
+        .card-grid-card-title {
+          color: $idexhs-green;
+        }
+      }
+    }
+
+    // Coloured bands: white boxes with the image beside the text; icon tiles in white
+    &.look-blue,
+    &.look-teal {
+      @include idexhs-band($idexhs-blue);
+      .card-grid-heading {
+        color: #fff;
+      }
+      .card-grid-heading2,
+      .card-grid-footer-link a {
+        color: #fff;
+      }
+      .is-detailed {
+        max-width: 970px;
+        margin: 0 auto;
+        gap: 25px 10px;
+        .card-grid-card {
+          display: flex;
+          gap: 30px;
+          background: #fff;
+          padding: 20px;
+          text-align: left;
+          .card-grid-card-image {
+            flex: 0 0 130px;
+          }
+          .card-grid-card-title {
+            margin-top: 0;
+            font-size: 24px;
+            text-transform: uppercase;
+            color: $idexhs-blue;
+            // the band makes every link white: the title link on a white card keeps the title's blue
+            a:not(.button) {
+              color: $idexhs-blue;
+            }
+          }
+          .card-grid-card-text,
+          .card-grid-card-text p {
+            color: $idexhs-grey-text;
+          }
+        }
+      }
+      .is-icons .card-grid-card {
+        .card-grid-card-image img {
+          max-width: 150px;
+        }
+        .card-grid-card-title {
+          font-size: 20px;
+          font-weight: 600;
+          margin-top: 15px;
+        }
+      }
+    }
+    &.look-teal {
+      background: $idexhs-teal;
+      .is-second {
+        background: $idexhs-teal-dark;
+        padding: 30px;
+        margin: 30px auto 0;
+        max-width: 1170px;
+        .card-grid-heading2 {
+          text-align: left;
+          font-size: 20px;
+          text-transform: none;
+          margin: 0 0 20px;
+        }
+        .card-grid-card-image img {
+          max-width: 80px;
+        }
+      }
+    }
+  }
+
+  // ---------- Video Feature ----------
+  .component.video-feature {
+    padding: 80px 0;
+    .video-feature-title {
+      font-size: 50px;
+      font-weight: 300;
+      color: $idexhs-grey-text;
+      margin-bottom: 15px;
+    }
+    .video-feature-text {
+      font-size: 20px;
+      line-height: 1.5;
+      margin-bottom: 25px;
+    }
+    .video-feature-button {
+      @include idexhs-button(#fff, $idexhs-grey-text);
+    }
+    .video-feature-poster {
+      position: relative;
+      background: #fff;
+      border: 1px solid #c8cccd;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    .video-feature-play {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 96px;
+      height: 96px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      circle {
+        fill: rgba(60, 60, 60, 0.7);
+      }
+      path {
+        fill: #fff;
+      }
+    }
+    &.look-blue {
+      @include idexhs-band($idexhs-blue);
+      .video-feature-title {
+        color: #fff;
+      }
+    }
+    &.look-hero {
+      position: relative;
+      padding: 0;
+      min-height: 550px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      .video-feature-hero-bg {
+        position: absolute;
+        inset: 0;
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+      .video-feature-hero-content {
+        position: relative;
+        z-index: 1;
+        padding-left: 350px;
+        @media (max-width: 991px) {
+          padding-left: 15px;
+        }
+      }
+      .video-feature-title {
+        font-size: 60px;
+        color: #fff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+      }
+      .video-feature-text,
+      .video-feature-text p {
+        color: #fff;
+        font-size: 20px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+      }
+      .video-feature-hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .video-feature-play {
+        position: static;
+        width: 64px;
+        height: 64px;
+        margin: 0;
+      }
+    }
+    .video-feature-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      .video-feature-modal-inner {
+        width: min(960px, 92vw);
+      }
+      .video-feature-modal-close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 40px;
+        color: #fff;
+        background: none;
+        border: 0;
+      }
+    }
+  }
+
+  // ---------- Heading CTA ----------
+  .component.heading-cta.variant-idex-hs {
+    padding: 40px 0 20px;
+    text-align: center;
+    .heading-content-wrapper {
+      max-width: 1170px;
+      margin: 0 auto;
+    }
+    .heading-cta-eyebrow {
+      font-size: 15px;
+      text-transform: uppercase;
+      color: $idexhs-blue;
+    }
+    .heading-cta-title {
+      font-size: 50px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: $idexhs-grey-text;
+      margin: 0;
+    }
+    .heading-cta-text {
+      font-size: 20px;
+      margin: 15px 0 0;
+    }
+    .heading-cta-action {
+      margin-top: 20px;
+    }
+    &.look-green {
+      @include idexhs-band($idexhs-green);
+      padding: 80px 0 70px;
+      .heading-cta-title {
+        font-size: 50px;
+        font-weight: 300;
+        color: #fff;
+      }
+      .heading-cta-text {
+        color: #fff;
+      }
+      .heading-cta-link-title {
+        margin: 40px 0 0;
+        font-size: 30px;
+        font-weight: 800;
+        text-transform: uppercase;
+        a {
+          color: #fff;
+          text-decoration: none;
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+    // a brand statement in a green box inside a white section
+    &.look-statement {
+      padding: 30px 0 0;
+      .heading-cta-box {
+        background: $idexhs-green;
+        padding: 60px 0;
+      }
+      .heading-content-wrapper {
+        max-width: 930px;
+      }
+      .heading-cta-statement {
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #fff;
+      }
+    }
+    &.look-grey {
+      @include idexhs-band($idexhs-grey-text);
+      padding: 50px 0;
+      .heading-content-wrapper {
+        max-width: 1080px;
+      }
+      .heading-cta-title {
+        font-size: 24px;
+        font-weight: 400;
+        text-transform: uppercase;
+        color: #fff;
+      }
+    }
+    &.look-quote-request {
+      text-align: left;
+      padding: 30px 0;
+      .container {
+        max-width: 970px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        border-top: 1px solid $idexhs-border;
+        border-bottom: 1px solid $idexhs-border;
+        padding-top: 30px;
+        padding-bottom: 30px;
+      }
+      .heading-content-wrapper {
+        margin: 0;
+        flex: 1 1 480px;
+      }
+      .heading-cta-title {
+        font-size: 30px;
+        font-weight: 500;
+        color: $idexhs-blue;
+      }
+      .heading-cta-action {
+        margin: 0;
+      }
+    }
+  }
+
+  // ---------- Parallax Banner (static bands) ----------
+  .component.parallax-banner.variant-idex-hs {
+    position: relative;
+    overflow: hidden;
+    .idexhs-band-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    &.look-page-title {
+      min-height: 215px;
+      display: flex;
+      align-items: center;
+      .idexhs-band-image {
+        position: absolute;
+        inset: 0;
+        img {
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+      .idexhs-band-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+      .idexhs-band-title {
+        font-size: 60px;
+        font-weight: 300;
+        color: #fff;
+        margin: 0;
+      }
+    }
+  }
+
+  // ---------- Two / Three / Four Column CTA ----------
+  .component.two-column-cta.variant-idex-hs {
+    padding: 30px 0;
+    .container {
+      max-width: 960px;
+    }
+    h2 {
+      font-size: 30px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: $idexhs-blue;
+      margin: 20px 0 15px;
+    }
+    p {
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    .button.button-main {
+      @include idexhs-button($idexhs-light-blue);
+    }
+  }
+  .component.three-column-cta.variant-idex-hs {
+    padding: 0 0 20px;
+    text-align: center;
+    .container {
+      max-width: 980px;
+    }
+    .image-wrapper img {
+      max-width: 125px;
+      height: auto;
+    }
+    p {
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    h2,
+    p.three-column-cta-title {
+      font-size: 26px;
+      font-weight: 500;
+      color: $idexhs-blue;
+      margin: 20px 0 15px;
+    }
+    .three-column-title-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    &.look-icons h2,
+    &.look-icons p.three-column-cta-title {
+      color: $idexhs-green;
+    }
+  }
+  .component.four-column-cta.variant-idex-hs {
+    background: $idexhs-grey-bg;
+    padding: 48px 0 119px;
+    p.four-column-cta-title {
+      font-size: 24px;
+      font-weight: 300;
+      line-height: 1.35;
+      color: $idexhs-grey-text;
+      margin: 20px 0 10px;
+    }
+    p {
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    .image-wrapper img {
+      width: 100%;
+      height: auto;
+    }
+    .idexhs-text-link {
+      color: $idexhs-blue;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  }
+
+  // ---------- CTA Banner ----------
+  .component.cta-banner.variant-idex-hs {
+    padding: 40px 0 90px;
+    .cta-banner-title {
+      font-size: 30px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: $idexhs-blue;
+    }
+    .cta-banner-text {
+      font-size: 20px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    // a light-blue box inside a white section
+    &.look-blue {
+      background: #fff;
+      padding: 20px 0 60px;
+      > .container {
+        background: #00aeef;
+        max-width: 1410px;
+        padding: 30px 60px;
+        color: #fff;
+      }
+      .cta-banner-title,
+      .cta-banner-text {
+        color: #fff;
+      }
+      .button.button-main {
+        @include idexhs-button(#fff, $idexhs-grey-text);
+      }
+    }
+  }
+
+  // ---------- App Promo, Rich Text, Quote, Questions ----------
+  .variant-idex-hs.app-promo-idexhs .component.app-promo {
+    padding: 0 0 20px;
+    h1 {
+      font-size: 50px;
+      font-weight: 300 !important;
+      color: $idexhs-grey-text;
+    }
+  }
+  .variant-idex-hs.rich-text-idexhs {
+    padding: 50px 0 100px;
+    .container {
+      max-width: 980px;
+    }
+    h1,
+    h2 {
+      font-size: 50px;
+      font-weight: 300;
+      color: $idexhs-grey-text;
+    }
+    p,
+    li {
+      font-size: 20px;
+      line-height: 1.5;
+    }
+  }
+  .variant-idex-hs.quote-idexhs {
+    padding: 20px 0;
+    .container {
+      max-width: 1080px;
+    }
+    blockquote {
+      font-size: 20px;
+      line-height: 1.5;
+      font-style: italic;
+      color: $idexhs-grey-text;
+    }
+    .author-name {
+      font-weight: 700;
+    }
+  }
+  .variant-idex-hs.questions-idexhs .component.questions {
+    padding: 30px 0 50px;
+    .container {
+      max-width: 1080px;
+    }
+    h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: $idexhs-grey-text;
+    }
+  }
+
+  // ---------- Footer ----------
+  .component.footer.variant-idex-hs {
+    background: #fff;
+    color: #8a8c8c;
+    padding: 0;
+    .footer-top {
+      border-top: 1px solid #2f3b3c;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #c8cccd;
+      .footer-logo img {
+        width: 116px;
+        height: auto;
+      }
+      .footer-tagline img {
+        width: 355px;
+        max-width: 100%;
+        height: auto;
+      }
+    }
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 0 30px;
+      padding: 50px 0 45px;
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (min-width: 1200px) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .footer-links {
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 21px;
+      }
+      a {
+        font-size: 20px;
+        font-weight: 300;
+        color: $idexhs-grey-text;
+        text-decoration: none;
+        &:hover {
+          color: $idexhs-blue;
+        }
+      }
+    }
+    .footer-bottom {
+      background: $idexhs-grey-bg;
+      padding: 60px 0;
+    }
+    .footer-bottom-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 30px;
+    }
+    .footer-legal {
+      flex: 1 1 400px;
+      font-size: 15px;
+      line-height: 1.5;
+      p {
+        margin: 0;
+      }
+      a {
+        color: #8a8c8c;
+        font-weight: 700;
+        text-decoration: underline;
+      }
+    }
+    .footer-newsletter-title {
+      margin: 0;
+      font-size: inherit;
+      line-height: 1;
+    }
+    .footer-newsletter a {
+      display: inline-block;
+      max-width: 230px;
+      text-align: right;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+      color: $idexhs-blue;
+      text-decoration: underline;
+    }
+    .footer-socials {
+      text-align: right;
+      .footer-socials-title {
+        font-family: inherit;
+        line-height: 1.2;
+        font-size: 24px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: $idexhs-blue;
+        margin-bottom: 8px;
+      }
+      .footer-socials-icons {
+        display: flex;
+        gap: 30px;
+        img {
+          width: 30px;
+          height: 30px;
+        }
+      }
+    }
+  }
+}
+
+// ---------- Added looks: Text Columns Intro, CTA Banner Quote Request, hero background video ----------
+.site-idex-hs {
+  .component.text-columns.look-intro {
+    padding: 40px 0 30px;
+    .text-columns-heading {
+      font-size: 60px;
+      font-weight: 300;
+      color: $idexhs-blue;
+    }
+    .text-columns-intro {
+      max-width: 1170px;
+    }
+    .text-columns-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px 40px;
+    }
+    .text-columns-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .text-columns-inline-icon {
+      width: 50px;
+      height: auto;
+    }
+    .text-columns-inline-link {
+      font-size: 20px;
+      font-weight: 700;
+      color: $idexhs-teal;
+      text-decoration: none;
+    }
+  }
+  .component.cta-banner.variant-idex-hs.look-quote-request {
+    padding: 30px 0;
+    .container {
+      max-width: 970px;
+    }
+    .row {
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      border-top: 1px solid $idexhs-border;
+      border-bottom: 1px solid $idexhs-border;
+      padding: 30px 0;
+      margin: 0;
+    }
+    .cta-banner-image {
+      flex: 0 0 auto;
+      width: auto;
+      img {
+        width: 100px;
+        height: auto;
+      }
+    }
+    .col-lg-7 {
+      flex: 1 1 0;
+      width: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 30px;
+    }
+    .cta-banner-title {
+      width: 100%;
+      font-size: 30px;
+      font-weight: 500;
+      text-transform: none;
+      color: $idexhs-blue;
+      margin-bottom: 5px;
+    }
+    .cta-banner-text {
+      flex: 1 1 300px;
+      font-size: 20px;
+      margin: 0;
+      p {
+        margin: 0;
+      }
+    }
+  }
+  .component.video-feature.look-hero .video-feature-hero-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

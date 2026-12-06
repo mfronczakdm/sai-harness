@@ -16,7 +16,10 @@ export function measureBand(idx) {
   const solid = (e) => { for (let n = e; n; n = n.parentElement) { const c = parse(getComputedStyle(n).backgroundColor); if (c && c.a > 0.05) return hex(c); } return "#ffffff"; };
   const ownBg = (e) => { const c = parse(getComputedStyle(e).backgroundColor); return c && c.a > 0.05 ? hex(c) : null; };
   const urlOf = (v) => { const m = String(v).match(/url\(\s*(["']?)(.*?)\1\s*\)/); if (!m) return null; try { return new URL(m[2], location.href).href; } catch { return m[2]; } };
-  const sr = el.getBoundingClientRect(), secBg = solid(el);
+  const sr = el.getBoundingClientRect();
+  // a band painted by one inner box that covers it (98% wide, 90% tall) has that box's colour as its background
+  const cover = [...el.querySelectorAll("*")].find((d) => { const b = ownBg(d), r = d.getBoundingClientRect(); return b && r.width >= sr.width * 0.98 && r.height >= sr.height * 0.9; });
+  const secBg = ownBg(el) ?? (cover ? ownBg(cover) : solid(el));
   const all = [...el.querySelectorAll("*")].filter(vis);
   // background image: on the section or on a big descendant
   let bgImage = urlOf(getComputedStyle(el).backgroundImage), bgImages = bgImage ? [bgImage] : [];

@@ -4,7 +4,8 @@
  * from numbers and crops instead of from a guess at one full-page screenshot.
  *
  *   node harness/scripts/section-capture.mjs --customer <customer> --url <prospect page> [--width 1440] [--selector "main > section"] [--out sections.json]
- *   node harness/scripts/section-capture.mjs --customer <customer> --url <DEMO page> --out sections.demo.json --compare sections.json     (gate, exit 4 on differences)
+ *   node harness/scripts/section-capture.mjs --customer <customer> --url <DEMO page> --out sections.demo.json --compare sections.json [--skip 1,16]    (gate, exit 4 on differences;
+ *     --skip: the live bands the plan drops, passed by looks-gates.mjs; they are not paired with a built band)
  *   other mirrored pages: live  --url <live page> --out sections-<slug>.json ; built  --url <built page> --out sections-<slug>.demo.json --compare sections-<slug>.json (crops in sections-<slug>/ and sections-<slug>.demo/)
  *
  * Writes in <demo folder>: sections.json, sections/NN-<slug>.png (one crop per section), sections.md (one table the agent and the SE can read).
@@ -164,9 +165,12 @@ if (flags.compare && result) {
     const missingLabels = wantLabels.filter((t) => !have.includes(String(t).toLowerCase()));
     if (missingLabels.length) bad.push(`LABELS ${nm}: missing ${missingLabels.join(", ")}`);
   };
+  // live bands the approved plan drops (looks-gates passes them): never paired, so they cannot take a built band and shift later pairs
+  const skip = new Set(String(flags.skip && flags.skip !== true ? flags.skip : "").split(",").map(Number).filter((n) => n > 0));
   for (const R of ref.sections) {
     if (R.index === refBands.headerIdx) continue;   // the header band is measured by header-styles.mjs --compare
     if (isAdBand(R)) continue;                      // an ad slot is never built and never compared
+    if (skip.has(R.index) && R.index !== refBands.footerIdx) continue;   // the footer is never droppable (R12)
     if (R.index === refBands.footerIdx) {           // footer against footer, whatever its headings say
       const D = demoBands.footer && !used.has(demoBands.footerIdx) ? demoBands.footer : null;
       if (!D) { bad.push(`#${R.index} footer: not found in the demo`); continue; }
@@ -179,15 +183,15 @@ if (flags.compare && result) {
     const open = result.sections.filter((d) => !used.has(d.index) && d.index !== demoBands.footerIdx);
     let D = (R.heading?.text && (open.filter((d) => norm(d.heading?.text) === norm(R.heading.text)).sort((a, b) => likeR(a) - likeR(b))[0]
       ?? open.filter((d) => headingsOf(d).has(norm(R.heading.text))).sort((a, b) => likeR(a) - likeR(b))[0]))
-      ?? (R.heading?.text ? null : (open.find((d) => d.index === R.index && d.kind === R.kind)
-        // the built page can count its header bands differently (eyebrow, menu, breadcrumb), which shifts every index: then take the next
-        // unpaired heading-less band of the same kind between the last pair and the built band of the next titled live band (so it stays
-        // in its own gap). It is still compared band against band below.
-        ?? (() => {
+      // the built page can count its header bands differently (eyebrow, menu, breadcrumb), which shifts every index: so first take the next
+      // unpaired heading-less band of the same kind between the last pair and the built band of the next titled live band (so it stays
+      // in its own gap); only when there is none, the built band at the same index. It is still compared band against band below.
+      ?? (R.heading?.text ? null : ((() => {
           const nextTitled = ref.sections.find((x) => x.index > R.index && x.heading?.text && x.index !== refBands.footerIdx);
           const bound = nextTitled ? (open.find((d) => norm(d.heading?.text) === norm(nextTitled.heading.text))?.index ?? Infinity) : Infinity;
           return open.filter((d) => d.index > lastPaired && d.index < bound && d.kind === R.kind && !d.heading?.text).sort((a, b) => a.index - b.index)[0];
-        })()));
+        })()
+        ?? open.find((d) => d.index === R.index && d.kind === R.kind)));
     // a titled band whose heading text is not found: pair it by position and shape instead, so a section is found by what it IS, not by
     // a heading written in to be matched. Only the next unpaired built band after the last pair, only when it has the same make-up
     // (kind, imagery, cards, a similar number of elements) and its heading is not another live band's heading.

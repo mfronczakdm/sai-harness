@@ -1,0 +1,50 @@
+client:
+  name: "IDEX Health & Science"
+  sourceUrl: "https://www.idex-hs.com"
+  extractedAt: "2026-12-05"
+  extractedBy: "site-scraper.mjs + header-styles.mjs + section-capture.mjs"
+
+colors:
+  primary: "#007dc3"
+  primaryForeground: "#ffffff"
+  secondary: "#566162"
+  secondaryForeground: "#ffffff"
+  accent: "#77bc1f"
+  accentForeground: "#ffffff"
+  background: "#ffffff"
+  foreground: "#566162"
+  muted: "#f2f2f2"
+  mutedForeground: "#8a8c8c"
+  headerBackground: "#ffffff"
+  headerForeground: "#566162"
+  footerBackground: "#ffffff"
+  footerForeground: "#8a8c8c"
+  border: "#dfe3e3"
+  ring: "#00aeef"
+  extra:
+    - { name: eyebrow-bar, value: "#566162" }
+    - { name: light-blue-button, value: "#00aeef" }
+    - { name: teal-band, value: "#26cad3" }
+
+typography:
+  headingFamily: "Avenir Light (proprietary) -> Nunito Sans 300"
+  headingWeight: "300"
+  bodyFamily: "Avenir Roman (proprietary) -> Nunito Sans 400"
+  bodyWeight: "400"
+  monoFamily: ""
+  googleFontsUrl: "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;700;900&display=swap"
+  scale: { hero: "52px", h1: "50px", h2: "35px", h3: "30px", body: "20px", small: "15px" }
+  headingTransform: "none (card titles uppercase)"
+  letterSpacing: "-0.3px"
+  lineHeight: "1.5"
+
+spacing: { density: "airy", sectionGap: "60px", containerMaxWidth: "1410px", containerPadding: "15px" }
+shape: { borderRadius: "0", buttonRadius: "0", cardRadius: "0", imageRadius: "0", shadowStyle: "none", borderStyle: "thin grey card borders" }
+tone: { overall: "clean engineering, light", colorMode: "light", contrast: "medium", imagery: "product photography and technical illustrations", heroStyle: "image left, text right slider", cardStyle: "flat, square", navStyle: "white header, grey eyebrow bar, bold grey links" }
+
+siteThemeScss: "body.site-idexhs { --text-body:#566162; --text-body-inverted:#ffffff; --text-colored:#007dc3; --text-footer:#8a8c8c; --text-accent:#77bc1f; --bg-body:#ffffff; --bg-footer:#ffffff; --bg-main:#ffffff; --bg-main-alt:#f2f2f2; --bg-color:#e5f2f9; --bg-saturated:#007dc3; --bg-accent:#77bc1f; --border-color:#dfe3e3; --hr-color:#dfe3e3; --roundness:0; }"
+
+extraction:
+  confidence: "high"
+  method: "measured with the harness scripts (computed styles at 1440px)"
+  notes: ["Avenir is licensed; Nunito Sans is the closest free substitute"]

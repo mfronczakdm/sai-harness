@@ -28,11 +28,13 @@ const run = (label, script, args) => {
   console.log(`${r.status === 0 ? "✔" : "✖"} ${label.padEnd(60)} ${Math.round((Date.now() - t) / 1000)}s  ${summary.trim().slice(0, 90)}`);
 };
 run("header", "header-styles.mjs", ["--url", `${base}/`, "--out", "header-styles.demo.json", "--compare", "header-styles.json"]);
-run("/Home", "section-capture.mjs", ["--url", `${base}/`, "--out", "sections.demo.json", "--compare", "sections.json"]);
+// live bands the plan drops (with a reason) are never paired with a built band: --skip keeps them from taking one and shifting every later pair
+const skipArgs = (dropped) => (Array.isArray(dropped) && dropped.length ? ["--skip", dropped.map(Number).filter((n) => n > 0).join(",")] : []);
+run("/Home", "section-capture.mjs", ["--url", `${base}/`, "--out", "sections.demo.json", "--compare", "sections.json", ...skipArgs(plan?.site?.droppedLiveSections)]);
 for (const p of plan?.site?.pages ?? []) {
   if (!p.sectionsFile) continue;
   const f = String(p.sectionsFile);
-  run(p.path, "section-capture.mjs", ["--url", base + routeOf(p.path), "--out", f.replace(/\.json$/, ".demo.json"), "--compare", f]);
+  run(p.path, "section-capture.mjs", ["--url", base + routeOf(p.path), "--out", f.replace(/\.json$/, ".demo.json"), "--compare", f, ...skipArgs(p.droppedLiveSections)]);
 }
 console.log(failed ? `\n${failed} page(s) differ from the prospect's. Details: the *.demo.verdict.json files; run-gate.mjs check ${customer} says which ones block.` : "\n✔ every page matches the prospect's within tolerance");
 process.exit(failed ? 4 : 0);
