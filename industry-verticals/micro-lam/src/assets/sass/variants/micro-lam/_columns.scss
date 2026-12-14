@@ -1,0 +1,134 @@
+// Micro-LAM column components: ThreeColumnCta MicroLam / MicroLamIconsCompact, FiveColumnCta MicroLam / MicroLamIcons,
+// Features MicroLam. Measured: brand tiles 693px high, name Oswald 62.7px/300 white; icon rows on grey #787a79 and
+// black, labels Roboto 16.8px/300 uppercase white; two-up intro on black, Roboto 26px/500 headings, 16.8px/300 text.
+
+.component.three-column-cta.variant-micro-lam {
+  --v-tile-height: 693px;
+  --v-title-size: 62.7px;
+
+  .ml-tile {
+    position: relative;
+    overflow: hidden;
+    min-height: var(--v-tile-height);
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    background: var(--bg-main-alt); // measured tile colour #787a79
+  }
+  .ml-tile-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .ml-tile:hover .ml-tile-bg { transform: scale(1.04); }
+  .ml-tile-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 2.5rem 2.5rem 3rem;
+    color: #fff;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+  }
+  .ml-tile-title {
+    font-family: var(--font-family-heading);
+    font-size: var(--v-title-size);
+    font-weight: 300;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 0.25rem;
+  }
+  .ml-tile-subtitle {
+    font-family: var(--font-family-heading);
+    font-size: 22px;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .ml-tile-text {
+    font-size: 19.6px;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 991px) {
+    --v-tile-height: 460px;
+    --v-title-size: 40px;
+  }
+}
+
+.component.three-column-cta.variant-micro-lam-icons-compact {
+  --v-band: #787a79;
+  background: var(--v-band);
+  color: #fff;
+  padding: 81px 0;
+}
+
+.component.five-column-cta.variant-micro-lam {
+  --v-band: #000;
+  background: var(--v-band);
+  color: #fff;
+  padding: 27px 0 81px;
+}
+
+.component.three-column-cta.variant-micro-lam-icons-compact,
+.component.five-column-cta.variant-micro-lam {
+  .ml-icon-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    &:hover { opacity: 0.85; }
+  }
+  .ml-icon img {
+    display: block;
+    margin: 0 auto 1rem;
+    max-width: 180px;
+    width: 100%;
+    height: auto;
+  }
+  .ml-label {
+    font-family: var(--font-family);
+    font-size: 16.8px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0;
+  }
+  .ml-label-text {
+    font-size: 15px;
+    font-weight: 300;
+    margin: 0.5rem 0 0;
+  }
+}
+
+.component.five-column-cta.variant-micro-lam-icons .ml-icon img {
+  max-width: 120px;
+}
+
+.component.features.variant-micro-lam {
+  --v-band: #000;
+  background: var(--v-band);
+  color: #fff;
+  padding: 49px 0 81px;
+
+  .container { max-width: 1100px; }
+  .ml-features-title {
+    font-family: var(--font-family);
+    font-size: 26px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .ml-features-text {
+    font-size: 16.8px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #fff;
+    margin: 0;
+  }
+  .ml-features-icon { margin-bottom: 1rem; }
+}

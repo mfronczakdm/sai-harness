@@ -1,0 +1,203 @@
+// Micro-LAM text bands: HeadingCta MicroLam / MicroLamStrip / MicroLamCentered, CtaBanner MicroLam / MicroLamLargeImage,
+// Quote MicroLam, Footer MicroLam. Measured: button strip navy #132a32 115px high; "Got a question?" red #bc212f,
+// Oswald 36px/400 uppercase heading, Roboto 28px/300 text, buttons with 20px side padding; locations band navy,
+// gold #f0a31f Oswald 38.4px heading, grey #a9adaf text; quote band gold, white Oswald 38.4px quote,
+// dark #132a32 author; footer grey #787a79 link strip over a navy band, copyright 11.2px #a9adaf right.
+
+.component.heading-cta.variant-micro-lam,
+.component.heading-cta.variant-micro-lam-strip,
+.component.heading-cta.variant-micro-lam-centered {
+  .ml-heading {
+    font-family: var(--font-family-heading);
+    font-size: var(--v-heading-size, 36px);
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--v-fg, inherit);
+    margin-bottom: 1rem;
+  }
+  .ml-text {
+    font-family: var(--font-family);
+    font-size: var(--v-text-size, 19.6px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--v-fg, inherit);
+    margin-bottom: 1.75rem;
+  }
+}
+
+.component.heading-cta.variant-micro-lam {
+  padding: 81px 0;
+  .ml-buttons { justify-content: flex-start; }
+}
+
+.component.heading-cta.variant-micro-lam-strip {
+  --v-band: #132a32;
+  --v-button-px: 20px;
+  background: var(--v-band);
+  color: #fff;
+  padding: 40px 0;
+  .ml-heading-inner { text-align: center; }
+  .ml-heading,
+  .ml-text { --v-fg: #fff; }
+}
+
+.component.heading-cta.variant-micro-lam-centered {
+  --v-band: #bc212f;
+  --v-fg: #fff;
+  --v-text-size: 28px;
+  --v-button-px: 20px;
+  background: var(--v-band);
+  color: #fff;
+  padding: 77px 0 87px;
+  .ml-heading-inner {
+    max-width: 918px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  @media (max-width: 991px) {
+    --v-text-size: 20px;
+  }
+}
+
+.component.cta-banner.variant-micro-lam {
+  --v-band: #132a32;
+  --v-title: #f0a31f;
+  --v-text: #a9adaf;
+  --v-button-px: 50px;
+  background: var(--v-band);
+  color: #fff;
+  padding: 57px 0;
+  text-align: center;
+
+  .ml-cta-title {
+    font-family: var(--font-family-heading);
+    font-size: 38.4px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--v-title);
+    margin-bottom: 1rem;
+  }
+  .ml-cta-text,
+  .ml-cta-text p {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--v-text);
+    max-width: 980px;
+    margin: 0 auto 2rem;
+  }
+  .ml-cta-image img {
+    display: block;
+    max-width: 760px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 2.5rem;
+  }
+  &.variant-micro-lam-large-image .ml-cta-image img { max-width: 1080px; }
+
+  @media (max-width: 991px) {
+    .ml-cta-text,
+    .ml-cta-text p { font-size: 20px; }
+  }
+}
+
+.component.quote.variant-micro-lam {
+  --v-band: #f0a31f;
+  --v-author: #132a32;
+  background: var(--v-band);
+  padding: 57px 0;
+  text-align: center;
+
+  .ml-quote {
+    font-family: var(--font-family-heading);
+    font-size: 38.4px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0 auto 0.75rem;
+    max-width: 1080px;
+  }
+  .ml-quote-author {
+    font-family: var(--font-family);
+    font-size: 24px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--v-author);
+    margin: 0;
+  }
+}
+
+.component.footer.variant-micro-lam {
+  --v-strip: #787a79;
+  --v-band: #132a32;
+  --v-muted: #a9adaf;
+  padding: 0;
+  background: var(--bg-body); // the live footer band is white; the grey strip and navy block sit on it
+
+  .ml-footer-strip {
+    background: var(--v-strip);
+    padding: 14px 0;
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 32px;
+    }
+  }
+  // one row of policy links: the Rich Text's paragraphs sit side by side
+  .ml-footer-links,
+  .ml-footer-links > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 28px;
+  }
+  .ml-footer-links {
+    p { margin: 0; }
+    a {
+      font-size: 14px;
+      font-weight: 300;
+      color: #fff;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+  }
+  .ml-footer-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+  }
+  .ml-footer-main {
+    background: var(--v-band);
+    color: var(--v-muted);
+    padding: 120px 0 40px;
+    min-height: 316px;
+  }
+  .ml-footer-left a {
+    display: inline-block;
+    margin-right: 24px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--v-muted);
+    text-decoration: none;
+    &:hover { color: #fff; }
+  }
+  .ml-footer-right { text-align: right; }
+  .ml-footer-logo {
+    display: inline-block;
+    width: 100px;
+    height: auto;
+    margin-bottom: 0.75rem;
+  }
+  .ml-footer-copyright {
+    font-size: 11.2px;
+    font-weight: 300;
+    color: var(--v-muted);
+    margin: 0;
+  }
+  @media (max-width: 767px) {
+    .ml-footer-right { text-align: left; }
+  }
+}

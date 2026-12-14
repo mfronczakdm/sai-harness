@@ -1,0 +1,60 @@
+# Client Brand Theme: Micro-LAM (from site-scraper extracted-styles.json, header-styles.json and sections*.json)
+client:
+  name: "Micro-LAM"
+  sourceUrl: "https://www.micro-lam.com/"
+  extractedAt: "2026-12-14"
+  extractedBy: "site-scraper.mjs + header-styles.mjs + section-capture.mjs"
+
+colors:
+  primary: "#bc212f"            # M10 red: brand cards, 'Got a question?' band, triangle accent, active nav
+  primaryForeground: "#ffffff"
+  secondary: "#3d4f8c"          # blue panels (statement, icon grids, toggles bar)
+  secondaryForeground: "#ffffff"
+  accent: "#f0a31f"             # orange: quote panel, configurator heading, hazard stripe
+  accentForeground: "#ffffff"
+  background: "#ffffff"
+  foreground: "#132a32"
+  muted: "#787a79"              # grey brand card (603 OPTX), icon band
+  mutedForeground: "#ffffff"
+  headerBackground: "#132a32"
+  headerForeground: "#a9adaf"
+  footerBackground: "#132a32"
+  footerForeground: "#a9adaf"
+  border: "#132a32"
+  ring: "#bc212f"
+  extra:
+    - { name: dark, value: "#231f20", use: "Industry Applications band" }
+    - { name: black, value: "#000000", use: "OPTIMUS bands, configurator band" }
+    - { name: footerBar, value: "#787a79", use: "Footer legal-links bar" }
+
+typography:
+  headingFamily: "Oswald"
+  headingWeight: "300"
+  bodyFamily: "Roboto"
+  bodyWeight: "300"
+  monoFamily: ""
+  googleFontsUrl: "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Roboto:wght@300;400;500;700&display=swap"
+  scale:
+    hero: "64px"
+    h1: "62.7px"
+    h2: "62.7px"
+    h3: "31.4px"
+    body: "14px"
+    small: "12px"
+  headingTransform: "uppercase"
+  letterSpacing: "normal"
+  lineHeight: "1.7"
+
+spacing:
+  density: "airy"
+  sectionGap: "0 (bands butt against each other)"
+  containerMaxWidth: "1080px"
+  containerPadding: "24px"
+
+shape:
+  borderRadius: "0px"
+  buttonRadius: "0px"
+  cardRadius: "0px"
+  imageRadius: "0px"
+  shadowStyle: "none"
+  borderStyle: "1px solid outline buttons (ghost), white or dark"

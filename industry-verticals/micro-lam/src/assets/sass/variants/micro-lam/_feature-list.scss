@@ -1,0 +1,190 @@
+// Micro-LAM FeatureList look (MicroLam, MicroLamRows, MicroLamToggles). Band colour comes from the "Background"
+// rendering parameter (bg-band-*). Measured: headings Oswald 36px/400 uppercase centred; card text Roboto 16.8px/300;
+// labels Roboto 16.8-19.6px uppercase; toggle buttons outlined white on the blue band, 81px padding; photo pairs
+// edge to edge with 10px padding; accessory rows with white Roboto 19.6px/300 text on a dark panel.
+
+.component.feature-list.feature-list--micro-lam {
+  --v-heading-size: 36px;
+  --v-panel: #000; // measured accessory panels
+  padding: 81px 0 91px;
+  margin: 0;
+  // white band by default: dark navy headings, black text (measured); a Background band sets both
+  background-color: var(--v-band-bg, transparent);
+  color: var(--v-band-fg, #000);
+  .feature-list__title { color: var(--v-heading, var(--v-band-fg, var(--text-body))); }
+
+  .feature-list__intro {
+    text-align: center;
+    max-width: 1080px;
+    margin: 0 auto 3rem;
+  }
+  .feature-list__title {
+    font-family: var(--font-family-heading);
+    font-size: var(--v-heading-size);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .feature-list__text,
+  .feature-list__text p {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: inherit;
+  }
+  .feature-list__item {
+    text-align: center;
+    color: inherit;
+  }
+  .feature-list__media img {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+  }
+  .feature-list__item-title {
+    font-family: var(--font-family);
+    font-size: 19.6px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: inherit;
+    margin-top: 1rem;
+  }
+  h3.feature-list__item-title {
+    font-family: var(--font-family-heading);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--v-heading, inherit);
+  }
+
+  // card pictures at the live size (about 200px), above the title
+  &.feature-list--cards .feature-list__media img {
+    width: var(--v-card-image, 230px); // measured 230px (advantages); ImageSize small = 170px (services)
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  &.feature-list--image-small { --v-card-image: 170px; }
+  &.feature-list--image-large { --v-card-image: 320px; }
+
+  // One wide card per row (Columns=1): the picture across the content width, the text centred under it.
+  .feature-list__grid--cols-1 {
+    .feature-list__item { max-width: 1080px; margin: 0 auto 2rem; }
+    .feature-list__media img { width: 100%; height: auto; }
+  }
+  .feature-list__item-text,
+  .feature-list__item-text p {
+    font-size: 16.8px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: inherit;
+  }
+  .feature-list__item-link {
+    color: inherit;
+  }
+
+  // Labels (an image above a short uppercase label, e.g. industries).
+  &.feature-list--labels .feature-list__item-title {
+    font-size: 16.8px;
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+  &.feature-list--labels .feature-list__media img {
+    max-width: 120px;
+    margin: 0 auto;
+  }
+
+  // Photo pairs: edge to edge, 10px apart.
+  &.feature-list--photos {
+    padding: 10px 0;
+    .container {
+      max-width: none;
+      padding: 0 10px;
+    }
+    .row {
+      --bs-gutter-x: 10px;
+      --bs-gutter-y: 10px;
+    }
+    .feature-list__media img {
+      height: 700px;
+      object-fit: cover;
+    }
+    @media (max-width: 991px) {
+      .feature-list__media img { height: 360px; }
+    }
+  }
+
+  // Toggles: outlined white buttons in a row on the band.
+  .feature-list__toggles {
+    justify-content: center;
+    gap: 24px;
+  }
+  .feature-list__toggle-head {
+    font-family: var(--font-family);
+    font-size: 19.6px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    padding: 6px 24px;
+    background: transparent;
+    text-decoration: none;
+    &:hover { background: #fff; color: var(--v-panel); }
+  }
+  &.feature-list--toggles .feature-list__title {
+    font-family: var(--font-family);
+    font-size: 26px;
+    font-weight: 500;
+    text-transform: none;
+  }
+
+  // Rows: picture on one side, a dark panel with logo, text and an outlined button on the other.
+  .feature-list__rows {
+    display: grid;
+    gap: 2rem;
+  }
+  // the live rows keep the picture on the right of every panel
+  .feature-list__row,
+  .feature-list__row:nth-child(even) {
+    flex-direction: row-reverse;
+    align-items: flex-start !important; // photo and logo start at the top of the panel, as live (overrides .align-items-center)
+    background: var(--v-panel);
+    color: #fff;
+    margin: 0;
+  }
+  .feature-list__body {
+    padding: 2rem 2.5rem;
+    text-align: left;
+    .feature-list__item-text,
+    .feature-list__item-text p {
+      font-size: 19.6px;
+      color: #fff;
+    }
+    .feature-list__item-link.button {
+      display: inline-block;
+      font-size: 19.6px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+      background: transparent;
+      border: 1px solid #fff;
+      border-radius: 0;
+      padding: 6px 40px;
+      &:hover { background: #fff; color: var(--v-panel); }
+    }
+  }
+  .feature-list__logo img {
+    max-height: 60px;
+    width: auto;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 991px) {
+    --v-heading-size: 28px;
+    .feature-list__text,
+    .feature-list__text p { font-size: 20px; }
+  }
+}

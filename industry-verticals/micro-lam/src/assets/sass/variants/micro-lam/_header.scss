@@ -1,0 +1,34 @@
+// Micro-LAM header adjustments on top of the generated header kit (variants/header/_micro-lam.scss, not edited by hand).
+// Measured (header-styles.json): eyebrow bar 30px inside a 120px navy header band; menu Roboto 14px / 500.
+.component.eyebrow.variant-micro-lam {
+  padding-top: 0;
+  padding-bottom: 0;
+  .eyebrow-bar {
+    min-height: 30px;
+    height: 30px;
+  }
+  .theme-switcher {
+    transform: scale(0.7);
+    transform-origin: left center;
+  }
+  .eyebrow-search svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.component.header.variant-micro-lam {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin: 0;
+  .row {
+    min-height: 90px; // 30px eyebrow + 90px = the live 120px band
+  }
+}
+
+// the base horizontal navigation sets bold with .navigation.navigation-horizontal .component-content .level1 > .navigation-title > a
+.component.navigation.variant-micro-lam .component-content .level0 > .navigation-title > a,
+.component.navigation.variant-micro-lam .component-content .level1 > .navigation-title > a,
+.component.navigation.navigation-horizontal.variant-micro-lam .component-content .level1 > .navigation-title > a {
+  font-weight: 500;
+}

@@ -204,7 +204,7 @@ export function clickPathPages(plan) {
 // only fixed / sticky elements whose id or class names a consent tool are hidden, so page content is never removed. Returns the count.
 export async function hideConsentOverlays(page) {
   return page.evaluate(() => {
-    const RX = /(^|[\s_-])(cky|cookie|cookies|consent|gdpr|onetrust|ot-sdk|optanon|cookiebot|cybotcookiebot|didomi|osano|usercentrics|truste|cmp|qc-cmp2|iubenda|termly|cookieyes|cc-window|cc-banner)([\s_-]|$)/i;
+    const RX = /(^|[\s_-])(cky|cookie|cookies|consent|gdpr|onetrust|ot-sdk|optanon|cookiebot|cybotcookiebot|didomi|osano|usercentrics|truste|cmp|qc-cmp2|iubenda|termly|cookieyes|cc-window|cc-banner|cmplz)([\s_-]|$)/i;
     let n = 0;
     for (const el of document.querySelectorAll("body *")) {
       const pos = getComputedStyle(el).position;

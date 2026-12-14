@@ -1,0 +1,65 @@
+// Micro-LAM shared pieces of the client variants (measured on the live site, sections*.json):
+// every button is an outlined, square, uppercase light Roboto label (19.6px / 300, letter-spacing 1px).
+.ml-button {
+  display: inline-block;
+  font-family: var(--font-family);
+  font-size: var(--v-button-size, 19.6px);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--v-button-fg, #fff);
+  background: transparent;
+  border: 1px solid var(--v-button-border, #fff);
+  border-radius: 0;
+  padding: 6px var(--v-button-px, 40px);
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--v-button-border, #fff);
+    color: var(--v-button-hover-fg, #132a32);
+  }
+}
+
+.ml-button-dark {
+  --v-button-fg: #000;
+  --v-button-border: #000;
+  --v-button-hover-fg: #fff;
+}
+
+.ml-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.ml-eyebrow {
+  font-family: var(--font-family);
+  font-size: 16.8px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+// Heading colours an editor picks with the "HeadingColor" rendering parameter (theme colours of the site).
+.heading-saturated { --v-heading: var(--bg-saturated); }
+.heading-accent { --v-heading: var(--bg-accent); --v-button-border: var(--bg-accent); }
+.heading-dark { --v-heading: var(--text-body); }
+.heading-white { --v-heading: #fff; }
+
+// Band colours an editor picks with the "Background" rendering parameter (theme backgrounds of the site).
+// Components with their own band colour read var(--v-band-bg, <their default>), so the parameter wins without specificity games.
+.bg-band-main { --v-band-bg: var(--bg-main); --v-band-fg: var(--text-body-inverted); }
+.bg-band-saturated { --v-band-bg: var(--bg-saturated); --v-band-fg: var(--text-body-inverted); }
+.bg-band-dark { --v-band-bg: var(--bg-footer); --v-band-fg: var(--text-body-inverted); }
+.bg-band-grey { --v-band-bg: var(--bg-main-alt); --v-band-fg: var(--text-body-inverted); }
+.bg-band-light { --v-band-bg: var(--bg-color); --v-band-fg: #000; --v-heading: var(--text-colored); }
+.bg-band-accent { --v-band-bg: var(--bg-accent); --v-band-fg: var(--text-body-inverted); }
+.bg-band-black { --v-band-bg: #000; --v-band-fg: #fff; }
+.bg-band-charcoal { --v-band-bg: #231f20; --v-band-fg: #fff; }
+.bg-band-white { --v-band-bg: var(--bg-body); --v-band-fg: #000; }
+[class*='bg-band-'] { background-color: var(--v-band-bg); }
