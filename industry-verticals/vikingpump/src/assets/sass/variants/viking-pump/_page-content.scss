@@ -246,4 +246,43 @@
     font-weight: 500;
     color: var(--v-heading);
   }
+
+  // VikingPumpIntro: the same page title with an eyebrow, a lead paragraph and one button.
+  &.is-intro {
+    padding: 32px 0 40px;
+
+    .vp-intro-eyebrow {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--vp-blue, #0071ce);
+    }
+
+    .vp-intro-text {
+      max-width: 860px;
+      margin: 16px 0 0;
+      font-size: 17.1px;
+      line-height: 25.7px;
+      color: #212529;
+    }
+
+    .vp-intro-button {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 25.7px;
+      color: #ffffff;
+      background: var(--vp-blue, #0071ce);
+      text-decoration: none;
+
+      &:hover {
+        filter: brightness(0.9);
+      }
+    }
+  }
 }

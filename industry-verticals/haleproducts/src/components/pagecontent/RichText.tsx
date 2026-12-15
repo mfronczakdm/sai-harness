@@ -27,3 +27,21 @@ export const Default = (props: RichTextProps): JSX.Element => {
     </div>
   );
 };
+
+/* Hale variant: a heading and paragraphs in the Hale content width and type (Manrope headings, 16/24 text). */
+export const Hale = (props: RichTextProps): JSX.Element => {
+  const id = props.params?.RenderingIdentifier;
+  const sxaStyles = `${props.params?.styles || ''}`;
+
+  return (
+    <section className={`component rich-text variant-hale ${sxaStyles}`} id={id || undefined}>
+      <div className="hale-container">
+        {props.fields?.Text ? (
+          <JssRichText field={props.fields.Text} className="hale-rich-text" />
+        ) : (
+          <span className="is-empty-hint">Rich text</span>
+        )}
+      </div>
+    </section>
+  );
+};

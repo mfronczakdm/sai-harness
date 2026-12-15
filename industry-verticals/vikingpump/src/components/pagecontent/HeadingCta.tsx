@@ -170,3 +170,34 @@ export const VikingPump = (props: HeadingCtaProps): JSX.Element | null => {
     </div>
   );
 };
+
+/* VikingPumpIntro variant: the VikingPump page title plus an eyebrow, a lead paragraph and one button (each only when filled) */
+export const VikingPumpIntro = (props: HeadingCtaProps): JSX.Element | null => {
+  const id = props.params?.RenderingIdentifier;
+  const { page } = useSitecore();
+  const isPageEditing = !!page?.mode?.isEditing;
+  const sxaStyles = `${props.params?.styles || ''}`;
+  const f = props.fields;
+  if (!f?.Heading?.value && !isPageEditing) return null;
+
+  return (
+    <div className={`component heading-cta variant-viking-pump is-intro ${sxaStyles}`} id={id || undefined}>
+      <div className="container">
+        {(isPageEditing || f?.Eyebrow?.value) && (
+          <p className="vp-intro-eyebrow">
+            <Text field={f?.Eyebrow} />
+          </p>
+        )}
+        <h2 className="vp-page-heading">
+          <Text field={f?.Heading} />
+        </h2>
+        {(isPageEditing || f?.Text?.value) && (
+          <p className="vp-intro-text">
+            <Text field={f?.Text} />
+          </p>
+        )}
+        {(isPageEditing || f?.Link?.value?.href) && <Link field={f.Link} className="vp-intro-button" />}
+      </div>
+    </div>
+  );
+};
