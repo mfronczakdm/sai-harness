@@ -190,3 +190,51 @@ export const WithBackgroundImage = (props: PromoCtaProps): JSX.Element => {
     </div>
   );
 };
+
+
+/* IdexHs variant: text beside one image (image right), eyebrow + heading + subtitle + text + up to two buttons.
+   Used for cross-brand and personalized promos: the datasource may belong to another IDEX brand site. */
+export const IdexHs = (props: PromoCtaProps): JSX.Element | null => {
+  const id = props.params?.RenderingIdentifier;
+  const { page } = useSitecore();
+  const isPageEditing = page.mode.isEditing;
+  const sxaStyles = `${props.params?.styles || ''}`;
+  const f = props.fields;
+  if (!f) return isPageEditing ? <div className={`component promo-cta variant-idex-hs`}>Promo CTA: choose a datasource</div> : null;
+
+  return (
+    <section className={`component promo-cta variant-idex-hs ${sxaStyles}`} id={id ? id : undefined}>
+      <div className="container">
+        <div className="promo-split">
+          <div className="promo-split__text">
+            {(isPageEditing || f.Eyebrow?.value) && (
+              <p className="promo-split__eyebrow">
+                <Text field={f.Eyebrow} />
+              </p>
+            )}
+            {(isPageEditing || f.Title?.value) && (
+              <h2 className="promo-split__title">
+                <Text field={f.Title} />
+              </h2>
+            )}
+            {(isPageEditing || f.Subtitle?.value) && (
+              <p className="promo-split__subtitle">
+                <Text field={f.Subtitle} />
+              </p>
+            )}
+            {(isPageEditing || f.Text?.value) && <RichText field={f.Text} className="promo-split__body" />}
+            <div className="promo-split__actions">
+              {(isPageEditing || f.Link?.value?.href) && <Link field={f.Link} className="promo-split__button" />}
+              {(isPageEditing || f.Link2?.value?.href) && <Link field={f.Link2} className="promo-split__link" />}
+            </div>
+          </div>
+          {(isPageEditing || f.Image?.value?.src) && (
+            <div className="promo-split__image">
+              <NextImage field={f.Image} width={900} height={600} />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};

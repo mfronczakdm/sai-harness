@@ -286,3 +286,92 @@
     }
   }
 }
+
+// Promo CTA (VikingPump): text beside one image; cross-brand and personalized promos (the datasource may belong to another IDEX site)
+.promo-cta.variant-viking-pump {
+  padding: 56px 0;
+  background: #f4f6f8;
+
+  .promo-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  .promo-split__eyebrow {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--vp-blue, #0071ce);
+  }
+
+  .promo-split__title {
+    margin: 0 0 12px;
+    font-family: var(--vp-heading-font);
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #1d2b36;
+  }
+
+  .promo-split__subtitle {
+    margin: 0 0 12px;
+    font-size: 19px;
+    font-weight: 600;
+    color: #1d2b36;
+  }
+
+  .promo-split__body,
+  .promo-split__body p {
+    font-size: 17.1px;
+    line-height: 25.7px;
+    color: #3c4a55;
+  }
+
+  .promo-split__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .promo-split__button {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--vp-blue, #0071ce);
+    text-decoration: none;
+
+    &:hover {
+      filter: brightness(0.9);
+      color: #fff;
+    }
+  }
+
+  .promo-split__link {
+    font-weight: 600;
+    color: var(--vp-blue, #0071ce);
+  }
+
+  .promo-split__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #fff;
+  }
+}
