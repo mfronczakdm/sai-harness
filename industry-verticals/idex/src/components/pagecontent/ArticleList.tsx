@@ -253,7 +253,7 @@ const ArticleListIdexNews = (props: ArticleListComponentProps): JSX.Element => {
         </div>
         {/* Sidebar beside the cards, as on the live news page (e.g. a Media Inquiries card placed in Pages) */}
         <aside className="idex-news-aside">
-          <Placeholder name="background-page-content" rendering={props.rendering} />
+          <Placeholder name="page-content" rendering={props.rendering} />
         </aside>
       </div>
     </div>
