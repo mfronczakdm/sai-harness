@@ -29,6 +29,7 @@ import * as ProjectList from 'src/components/pagecontent/ProjectList';
 import * as ProjectDetails from 'src/components/pagecontent/ProjectDetails';
 import * as ParallaxBanner from 'src/components/pagecontent/ParallaxBanner';
 import * as PageBackground from 'src/components/pagecontent/PageBackground';
+import * as NewsHub from 'src/components/pagecontent/NewsHub';
 import * as NewsArticle from 'src/components/pagecontent/NewsArticle';
 import * as MediaRows from 'src/components/pagecontent/MediaRows';
 import * as ImageGallery from 'src/components/pagecontent/ImageGallery';
@@ -91,6 +92,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ProjectDetails', { ...ProjectDetails }],
   ['ParallaxBanner', { ...ParallaxBanner }],
   ['PageBackground', { ...PageBackground }],
+  ['NewsHub', { ...NewsHub }],
   ['NewsArticle', { ...NewsArticle }],
   ['MediaRows', { ...MediaRows }],
   ['ImageGallery', { ...ImageGallery }],

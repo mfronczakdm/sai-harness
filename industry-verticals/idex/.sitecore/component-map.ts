@@ -30,6 +30,7 @@ import * as ProjectDetails from 'src/components/pagecontent/ProjectDetails';
 import * as PartialDesignDynamicPlaceholder from 'src/components/pagecontent/PartialDesignDynamicPlaceholder';
 import * as ParallaxBanner from 'src/components/pagecontent/ParallaxBanner';
 import * as PageBackground from 'src/components/pagecontent/PageBackground';
+import * as NewsHub from 'src/components/pagecontent/NewsHub';
 import * as NewsArticle from 'src/components/pagecontent/NewsArticle';
 import * as MediaRows from 'src/components/pagecontent/MediaRows';
 import * as ImageGallery from 'src/components/pagecontent/ImageGallery';
@@ -94,6 +95,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['PartialDesignDynamicPlaceholder', { ...PartialDesignDynamicPlaceholder }],
   ['ParallaxBanner', { ...ParallaxBanner, componentType: 'client' }],
   ['PageBackground', { ...PageBackground, componentType: 'client' }],
+  ['NewsHub', { ...NewsHub, componentType: 'client' }],
   ['NewsArticle', { ...NewsArticle, componentType: 'client' }],
   ['MediaRows', { ...MediaRows, componentType: 'client' }],
   ['ImageGallery', { ...ImageGallery, componentType: 'client' }],
