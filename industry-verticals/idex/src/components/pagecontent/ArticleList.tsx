@@ -10,8 +10,10 @@ import {
   RichTextField,
   withDatasourceCheck,
   NextImage,
+  Placeholder,
 } from '@sitecore-content-sdk/nextjs';
 import Link from 'next/link';
+import { formatNewsDate } from 'lib/idex-news';
 
 interface Fields {
   Title: Field<string>;
@@ -22,6 +24,7 @@ interface Fields {
   Name: Field<string>;
   Photo: ImageField;
   Position: Field<string>;
+  Date?: Field<string>;
 }
 
 export type ArticleListItemProps = {
@@ -62,9 +65,7 @@ const ArticleListDefault = (props: ArticleListComponentProps): JSX.Element => {
           {newsItems?.map((item, i) => (
             <React.Fragment key={item.url}>
               <div
-                className={`row gx-5 row-gap-3 align-items-center ${
-                  i % 2 !== 0 ? 'flex-row-reverse' : ''
-                }`}
+                className={`row gx-5 row-gap-3 align-items-center ${i % 2 !== 0 ? 'flex-row-reverse' : ''}`}
               >
                 <div className="col-lg-4">
                   <NextImage field={item.fields.Thumbnail} width={400} height={300} />
@@ -201,7 +202,66 @@ const ArticleListGrid = (props: ArticleListComponentProps): JSX.Element => {
   );
 };
 
+/* IDEX news list (as on the live news page): a two-column grid of release cards (image, title, date), sorted by Date, newest first. */
+const newsTime = (item: ArticleListItemProps): number => {
+  const v = item.fields?.Date?.value;
+  const t = v && !v.startsWith('0001') ? Date.parse(v) : NaN;
+  return isNaN(t) ? 0 : t;
+};
+
+const IdexNewsCard = ({ item }: { item: ArticleListItemProps }): JSX.Element => {
+  const t = newsTime(item);
+  return (
+    <Link href={item.url} className="idex-news-card">
+      <span className="idex-news-card-media">
+        {item.fields?.Thumbnail?.value?.src && (
+          <NextImage field={item.fields.Thumbnail} width={720} height={405} />
+        )}
+      </span>
+      <span className="idex-news-card-body">
+        <Text field={item.fields?.Title} tag="h3" className="idex-news-card-title" />
+        {t > 0 && <time className="idex-news-card-date">{formatNewsDate(new Date(t))}</time>}
+        <span className="idex-news-card-more" aria-hidden="true">
+          <svg viewBox="0 0 16 12" width="16" height="12">
+            <path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </span>
+      </span>
+    </Link>
+  );
+};
+
+const ArticleListIdexNews = (props: ArticleListComponentProps): JSX.Element => {
+  const id = props.params?.RenderingIdentifier;
+  const all = (props.fields?.items || []).filter(
+    (item) => item.name !== 'Data' && item.name !== 'Authors'
+  );
+  const sorted = [...all].sort((a, b) => newsTime(b) - newsTime(a));
+  const items = sorted.slice(0, parseInt(props.params?.NumberOfItems) || undefined);
+  const sxaStyles = `${props.params?.styles || ''}`;
+
+  return (
+    <div
+      className={`component article-list variant-idex-news ${sxaStyles}`}
+      id={id ? id : undefined}
+    >
+      <div className="idex-news-inner">
+        <div className="idex-news-grid">
+          {items.map((item) => (
+            <IdexNewsCard item={item} key={item.url} />
+          ))}
+        </div>
+        {/* Sidebar beside the cards, as on the live news page (e.g. a Media Inquiries card placed in Pages) */}
+        <aside className="idex-news-aside">
+          <Placeholder name="background-page-content" rendering={props.rendering} />
+        </aside>
+      </div>
+    </div>
+  );
+};
+
 export const Default = withDatasourceCheck()<ArticleListComponentProps>(ArticleListDefault);
 export const ThreeColumn = withDatasourceCheck()<ArticleListComponentProps>(ArticleListThreeColumn);
 export const Simplified = withDatasourceCheck()<ArticleListComponentProps>(ArticleListSimplified);
 export const Grid = withDatasourceCheck()<ArticleListComponentProps>(ArticleListGrid);
+export const IdexNews = withDatasourceCheck()<ArticleListComponentProps>(ArticleListIdexNews);

@@ -18,6 +18,7 @@ import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ComponentProps } from 'lib/component-props';
 import { DottedAccent } from 'components/non-sitecore/DottedAccent';
+import { IdexBreadcrumb } from 'components/non-sitecore/IdexBreadcrumb';
 
 interface Fields {
   Eyebrow: Field<string>;
@@ -193,54 +194,7 @@ export const WithBackgroundImage = (props: PromoCtaProps): JSX.Element => {
   );
 };
 
-const idexCrumbLabel = (segment: string): string =>
-  decodeURIComponent(segment)
-    .split('-')
-    .map((w) => (/^(idex|hst|fmt|fsdp)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
-    .join(' ');
 
-/* Breadcrumb drawn from the page path (Home > ancestors > [optional crumb] > this page); the last crumb is the page's own Title.
-   The optional crumb is the hero's Link2 field (an editor-set section landing page, e.g. a section whose title differs from its menu label). */
-const IdexBreadcrumb = ({ extra, isEditing }: { extra?: LinkField; isEditing?: boolean }): JSX.Element | null => {
-  const pathname = usePathname() || '/';
-  const { page } = useSitecore();
-  const route = page.layout?.sitecore?.route;
-  const ownTitle = (route?.fields?.Title as Field<string> | undefined)?.value || route?.displayName || '';
-  const segments = pathname.split('/').filter(Boolean).filter((s, i) => !(i === 0 && /^[a-z]{2}(-[a-z]{2})?$/i.test(s)));
-  if (!segments.length) return null;
-  return (
-    <nav className="idex-breadcrumb" aria-label="Breadcrumb">
-      <NextLink href="/">Home</NextLink>
-      {segments.map((s, i) => {
-        const href = '/' + segments.slice(0, i + 1).join('/');
-        const last = i === segments.length - 1;
-        const showExtra = last && extra && (isEditing || extra.value?.href);
-        return (
-          <span key={href}>
-            {showExtra && (
-              <>
-                <span className="idex-breadcrumb-sep" aria-hidden="true">
-                  &gt;
-                </span>
-                <Link field={extra} />
-              </>
-            )}
-            <span className="idex-breadcrumb-sep" aria-hidden="true">
-              &gt;
-            </span>
-            {last ? (
-              <NextLink href={href} aria-current="page">
-                {ownTitle || idexCrumbLabel(s)}
-              </NextLink>
-            ) : (
-              <NextLink href={href}>{idexCrumbLabel(s)}</NextLink>
-            )}
-          </span>
-        );
-      })}
-    </nav>
-  );
-};
 
 /* Idex variant: centred statement over a full-band photo (title, text, yellow uppercase text link) */
 export const Idex = (props: PromoCtaProps): JSX.Element => {

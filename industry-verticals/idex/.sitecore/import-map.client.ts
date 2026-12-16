@@ -12,7 +12,7 @@ import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
 import { useEffect, useState, Suspense, useCallback, useMemo, useRef } from 'react';
 import React from 'react';
 import { getSiteThemeClass } from 'lib/site-theme';
-import { Text, useSitecore, NextImage, Link, RichText, Placeholder, withDatasourceCheck, Image as Image_8a80e63291fea86e0744df19113dc44bec187216, AppPlaceholder, CdpHelper } from '@sitecore-content-sdk/nextjs';
+import { Text, useSitecore, NextImage, Link, RichText, Placeholder, withDatasourceCheck, Image as Image_8a80e63291fea86e0744df19113dc44bec187216, DateField, AppPlaceholder, CdpHelper } from '@sitecore-content-sdk/nextjs';
 import { useParams, useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { DEFAULT_LANGUAGE, LOCALE_COOKIE, SITE_LANGUAGES, findLanguage, sameLocale } from 'src/i18n/languages';
 import Image from 'next/image';
@@ -24,10 +24,12 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectCoverflow, Pagination, Navigation } from 'swiper/modules';
 import { CountUp } from 'components/non-sitecore/CountUp';
 import { DottedAccent } from 'components/non-sitecore/DottedAccent';
+import { IdexBreadcrumb, idexCrumbLabel, useIdexPathSegments } from 'components/non-sitecore/IdexBreadcrumb';
 import { FacebookIcon, FacebookShareButton, LinkedinIcon, LinkedinShareButton, TwitterIcon, TwitterShareButton } from 'react-share';
 import Head from 'next/head';
 import { ParallaxBanner } from 'react-scroll-parallax';
 import { ParallaxBackgroundImage } from 'components/non-sitecore/ParallaxBackgroundImage';
+import { formatNewsDate } from 'lib/idex-news';
 import { IconAccent } from 'components/non-sitecore/IconAccent';
 import { Default, Idex } from 'components/pagecontent/Accordion';
 import { createPortal } from 'react-dom';
@@ -81,6 +83,7 @@ const importMap = [
       { name: 'Placeholder', value: Placeholder },
       { name: 'withDatasourceCheck', value: withDatasourceCheck },
       { name: 'Image', value: Image_8a80e63291fea86e0744df19113dc44bec187216 },
+      { name: 'DateField', value: DateField },
       { name: 'AppPlaceholder', value: AppPlaceholder },
       { name: 'CdpHelper', value: CdpHelper },
     ]
@@ -165,6 +168,14 @@ const importMap = [
     ]
   },
   {
+    module: 'components/non-sitecore/IdexBreadcrumb',
+    exports: [
+      { name: 'IdexBreadcrumb', value: IdexBreadcrumb },
+      { name: 'idexCrumbLabel', value: idexCrumbLabel },
+      { name: 'useIdexPathSegments', value: useIdexPathSegments },
+    ]
+  },
+  {
     module: 'react-share',
     exports: [
       { name: 'FacebookIcon', value: FacebookIcon },
@@ -191,6 +202,12 @@ const importMap = [
     module: 'components/non-sitecore/ParallaxBackgroundImage',
     exports: [
       { name: 'ParallaxBackgroundImage', value: ParallaxBackgroundImage },
+    ]
+  },
+  {
+    module: 'lib/idex-news',
+    exports: [
+      { name: 'formatNewsDate', value: formatNewsDate },
     ]
   },
   {

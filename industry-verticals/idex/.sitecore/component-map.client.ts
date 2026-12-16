@@ -29,6 +29,7 @@ import * as ProjectList from 'src/components/pagecontent/ProjectList';
 import * as ProjectDetails from 'src/components/pagecontent/ProjectDetails';
 import * as ParallaxBanner from 'src/components/pagecontent/ParallaxBanner';
 import * as PageBackground from 'src/components/pagecontent/PageBackground';
+import * as NewsArticle from 'src/components/pagecontent/NewsArticle';
 import * as MediaRows from 'src/components/pagecontent/MediaRows';
 import * as ImageGallery from 'src/components/pagecontent/ImageGallery';
 import * as HeroBanner from 'src/components/pagecontent/HeroBanner';
@@ -53,6 +54,7 @@ import * as Accordion from 'src/components/pagecontent/Accordion';
 import * as ProfileWidget from 'src/components/non-sitecore/ProfileWidget';
 import * as ProfileIdWidget from 'src/components/non-sitecore/ProfileIdWidget';
 import * as ParallaxBackgroundImage from 'src/components/non-sitecore/ParallaxBackgroundImage';
+import * as IdexBreadcrumb from 'src/components/non-sitecore/IdexBreadcrumb';
 import * as IconAccent from 'src/components/non-sitecore/IconAccent';
 import * as DottedAccent from 'src/components/non-sitecore/DottedAccent';
 import * as CountUp from 'src/components/non-sitecore/CountUp';
@@ -89,6 +91,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ProjectDetails', { ...ProjectDetails }],
   ['ParallaxBanner', { ...ParallaxBanner }],
   ['PageBackground', { ...PageBackground }],
+  ['NewsArticle', { ...NewsArticle }],
   ['MediaRows', { ...MediaRows }],
   ['ImageGallery', { ...ImageGallery }],
   ['HeroBanner', { ...HeroBanner }],
@@ -113,6 +116,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ProfileWidget', { ...ProfileWidget }],
   ['ProfileIdWidget', { ...ProfileIdWidget }],
   ['ParallaxBackgroundImage', { ...ParallaxBackgroundImage }],
+  ['IdexBreadcrumb', { ...IdexBreadcrumb }],
   ['IconAccent', { ...IconAccent }],
   ['DottedAccent', { ...DottedAccent }],
   ['CountUp', { ...CountUp }],

@@ -30,6 +30,7 @@ import * as ProjectDetails from 'src/components/pagecontent/ProjectDetails';
 import * as PartialDesignDynamicPlaceholder from 'src/components/pagecontent/PartialDesignDynamicPlaceholder';
 import * as ParallaxBanner from 'src/components/pagecontent/ParallaxBanner';
 import * as PageBackground from 'src/components/pagecontent/PageBackground';
+import * as NewsArticle from 'src/components/pagecontent/NewsArticle';
 import * as MediaRows from 'src/components/pagecontent/MediaRows';
 import * as ImageGallery from 'src/components/pagecontent/ImageGallery';
 import * as HeroBanner from 'src/components/pagecontent/HeroBanner';
@@ -54,6 +55,7 @@ import * as Accordion from 'src/components/pagecontent/Accordion';
 import * as ProfileWidget from 'src/components/non-sitecore/ProfileWidget';
 import * as ProfileIdWidget from 'src/components/non-sitecore/ProfileIdWidget';
 import * as ParallaxBackgroundImage from 'src/components/non-sitecore/ParallaxBackgroundImage';
+import * as IdexBreadcrumb from 'src/components/non-sitecore/IdexBreadcrumb';
 import * as IconAccent from 'src/components/non-sitecore/IconAccent';
 import * as DottedAccent from 'src/components/non-sitecore/DottedAccent';
 import * as CountUp from 'src/components/non-sitecore/CountUp';
@@ -92,6 +94,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['PartialDesignDynamicPlaceholder', { ...PartialDesignDynamicPlaceholder }],
   ['ParallaxBanner', { ...ParallaxBanner, componentType: 'client' }],
   ['PageBackground', { ...PageBackground, componentType: 'client' }],
+  ['NewsArticle', { ...NewsArticle, componentType: 'client' }],
   ['MediaRows', { ...MediaRows, componentType: 'client' }],
   ['ImageGallery', { ...ImageGallery, componentType: 'client' }],
   ['HeroBanner', { ...HeroBanner, componentType: 'client' }],
@@ -116,6 +119,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ProfileWidget', { ...ProfileWidget, componentType: 'client' }],
   ['ProfileIdWidget', { ...ProfileIdWidget, componentType: 'client' }],
   ['ParallaxBackgroundImage', { ...ParallaxBackgroundImage, componentType: 'client' }],
+  ['IdexBreadcrumb', { ...IdexBreadcrumb, componentType: 'client' }],
   ['IconAccent', { ...IconAccent, componentType: 'client' }],
   ['DottedAccent', { ...DottedAccent, componentType: 'client' }],
   ['CountUp', { ...CountUp, componentType: 'client' }],
