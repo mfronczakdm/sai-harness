@@ -498,6 +498,17 @@
     margin: 0;
   }
 
+  // a Promo CTA card in the sidebar: no band background or padding, and the card fills the sidebar column
+  .idex-news-aside .component.promo-cta {
+    padding: 0;
+    background: transparent;
+
+    .idex-jobs-card {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
   .idex-news-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
