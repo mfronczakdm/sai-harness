@@ -2542,6 +2542,87 @@ components:
       - { name: "Idex" }
   notes:
     - "NEW for this demo (fit: new). Play button drawn in code."
+- name: "NewsHub"
+  kind: "list"
+  category: "Page Content"
+  status: "complete"
+  createdAt: "2026-12-16T15:30:00Z"
+  updatedAt: "2026-12-16T15:30:00Z"
+  react:
+    filePath: "src/components/pagecontent/NewsHub.tsx"
+    componentMapKey: "NewsHub"
+    variants:
+      - "Default"
+  templates:
+    datasource:
+      name: "NewsHub"
+      path: "/sitecore/templates/Project/Idex/Components/NewsHub"
+      itemId: "{2013CB76-7A6F-4A7A-AAB0-7922A32594C2}"
+      sectionName: "Data"
+      fields:
+        - { name: "LatestHeading", type: "Single-Line Text" }
+        - { name: "ChannelsHeading", type: "Single-Line Text" }
+        - { name: "Source", type: "Droptree", source: "query:$site/*[@@name='Home']" }
+        - { name: "AllLink", type: "General Link" }
+      baseTemplatesSet: true
+      standardValues:
+        itemId: "{B340D7F2-8573-4A68-AD12-FCF0A0F05471}"
+        linked: true
+        masters: "{E35951B5-FB12-442E-BAE1-AA53DC8269D8}"
+    child:
+      name: "NewsHubChannel"
+      path: "/sitecore/templates/Project/Idex/Components/NewsHubChannel"
+      itemId: "{E35951B5-FB12-442E-BAE1-AA53DC8269D8}"
+      sectionName: "Data"
+      fields:
+        - { name: "Title", type: "Single-Line Text" }
+        - { name: "Text", type: "Multi-Line Text" }
+        - { name: "Link", type: "General Link" }
+      standardValues:
+        itemId: "{7B3CC250-8670-46EC-BB53-F559125E0916}"
+        linked: true
+    folder: null
+    renderingParams:
+      name: "Default"
+      path: "/sitecore/templates/Project/Financial/Components/Rendering Parameters/Default"
+      itemId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
+      baseTemplatesSet: true
+  datasourceFolder:
+    name: "News Hubs"
+    itemId: "{D7C5D61A-D5E6-4917-8567-D939BCFDF6A1}"
+    masters: "{2013CB76-7A6F-4A7A-AAB0-7922A32594C2}"
+  rendering:
+    name: "NewsHub"
+    path: "/sitecore/layout/Renderings/Project/Idex/NewsHub"
+    itemId: "{9CA274CB-91A8-4EF6-8B02-511023633AED}"
+    componentName: "NewsHub"
+    datasourceTemplatePath: "/sitecore/templates/Project/Idex/Components/NewsHub"
+    datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@name='News Hubs']"
+    parametersTemplateId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
+    componentQuery: "datasource headings + AllLink; Source droptree -> targetItem.children(first: 24) { total results { id url.path Title Date Thumbnail } }; children(first: 8) { Title Text Link } (tested on preview Edge: no errors)"
+    renderingContentsResolver: ""
+    addFieldEditorButton: "1"
+    registeredInAvailableRenderings: true
+  headlessVariants:
+    containerPath: ""
+    containerId: ""
+    variants:
+      - { name: "Default" }
+  notes:
+    - "NEW for this demo (fit: new), News landing page /Home/news (SE request 2026-12-16). Datasource Data/News Hubs/Idex News NewsHub {83C27183-45CD-4890-8597-640E0F9ED41D}, Source = Company News; 4 channels."
+- name: "ArticleList (IDEX rendering copy)"
+  kind: "rendering-only"
+  status: "complete"
+  createdAt: "2026-12-16T16:00:00Z"
+  rendering:
+    path: "/sitecore/layout/Renderings/Project/Idex/Article List"
+    itemId: "{8DE2C6F2-D828-4479-A3D7-461001674B21}"
+    componentName: "ArticleList"
+    renderingContentsResolver: "{2F5C334E-5615-423C-8281-9FC180191302}"
+    placeholders: "{C9D3A906-3697-4EEE-A431-B8FC8EB5A7F8}|{936BBB4A-6772-4DB5-A0EA-FABEE542EBA9}"
+    registeredInAvailableRenderings: true
+  notes:
+    - "Copy of the shared Financial Article List (unchanged, R22) that declares page-content, so Company News can hold the Media Inquiries Promo CTA in the IdexNews sidebar. Nested key format the Agent API accepts: /headless-main/page-content-0-<DynamicPlaceholderId> (here -0-4)."
 
 lookups:
   - path: "/sitecore/content/Financial/ProsperaFinancial/Data"
