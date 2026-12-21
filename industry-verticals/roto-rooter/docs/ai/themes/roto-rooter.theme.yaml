@@ -1,0 +1,52 @@
+# Client Brand Theme: Roto-Rooter (extracted from https://www.rotorooter.com, 2026-12-21)
+client:
+  name: "Roto-Rooter"
+  sourceUrl: "https://www.rotorooter.com"
+  extractedAt: "2026-12-21"
+  extractedBy: "site-scraper.mjs + header-styles.mjs + section-capture.mjs"
+
+colors:
+  primary: "#2a1768"            # navy-purple: headings, nav links, navy bands, buttons (secondary)
+  primaryForeground: "#ffffff"
+  secondary: "#eceef6"          # lilac tint: hero / alternate section backgrounds, footer
+  secondaryForeground: "#2a1768"
+  accent: "#da291c"             # Roto-Rooter red: primary buttons, red bands, 'Call Us Now!'
+  accentForeground: "#ffffff"
+  background: "#ffffff"
+  foreground: "#212529"
+  muted: "#f5f5f5"              # video section background
+  mutedForeground: "#393939"
+  headerBackground: "#ffffff"
+  headerForeground: "#2a1768"
+  footerBackground: "#eceef6"
+  footerForeground: "#212529"
+  border: "#dee2e6"
+  ring: "#2a1768"
+  extra: []
+
+typography:
+  headingFamily: "acumin-pro-condensed (Adobe Fonts, proprietary) -> Barlow Condensed"
+  headingWeight: "700"
+  bodyFamily: "acumin-pro (Adobe Fonts, proprietary) -> Barlow"
+  bodyWeight: "400"
+  monoFamily: ""
+  googleFontsUrl: "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@400;500;700;900&display=swap"
+  scale:
+    hero: "32px"
+    h1: "32px"
+    h2: "40px"
+    h3: "18px"
+    body: "16px"
+    small: "14px"
+  headingTransform: "uppercase"
+  letterSpacing: "normal"
+  lineHeight: "24px"
+
+spacing:
+  density: "comfortable"
+  sectionGap: "64px"
+  containerMaxWidth: "1320px"
+
+shape:
+  buttonRadius: "8px"
+  cardRadius: "16px (service cards, media); 0 for plain sections"

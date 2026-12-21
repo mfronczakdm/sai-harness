@@ -1,0 +1,222 @@
+// FourColumnCta RotoRooterTiles (commercial 08) / RotoRooterLogos (cincinnati 14), CtaBanner RotoRooterRedCall (cincinnati 17), AppPromo RotoRooterBanner (cincinnati 19).
+.rr-4col {
+  --v-navy: #2a1768;
+  --v-tile: #eceef6;
+  --v-band: #eceef6;
+  --v-text: #212529;
+  --v-star: #f2b705;
+
+  &__title {
+    font-family: var(--font-family-heading);
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--v-navy);
+    margin: 0 0 1rem;
+  }
+
+  // ---- tiles
+  &--tiles { padding: 0.5rem 0 3.5rem; }
+
+  &__tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  &__tile {
+    display: flex;
+    justify-content: center;
+    min-height: 102px;
+    padding: 1.4rem 1.5rem;
+    background: var(--v-tile);
+    border-radius: 0.5rem;
+    color: var(--v-navy);
+    font-family: var(--font-family-heading);
+    font-size: 1.25rem;
+    line-height: 1.35;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+
+    span { display: inline; }
+    svg { margin-left: 0.5rem; vertical-align: -1px; }
+  }
+
+  // section heading (derived template field) and tile titles as headings, tile type kept
+  &__heading {
+    font-family: var(--font-family-heading);
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--v-navy);
+    margin: 2rem 0 1.5rem;
+  }
+
+  &__tile-title { margin: 0; font: inherit; color: inherit; text-transform: inherit; }
+
+  a.rr-4col__tile:hover { color: var(--v-navy); background: #dfe2f0; }
+
+  // ---- logos band
+  &--logos {
+    background: var(--v-band);
+    padding: 2rem 0 2.5rem;
+  }
+
+  &__cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  &__logos { display: flex; align-items: flex-start; gap: 1.5rem; padding-left: 0.75rem; }
+  &__logo-link { display: block; }
+  &__logo { display: block; width: auto; max-width: 140px; height: auto; max-height: 141px; object-fit: contain; }
+
+  // the linked logos' names, as text links under the row
+  &__captions { margin: 1rem 0 0; padding-left: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  &__caption { color: #0000ee; text-decoration: underline; font-size: 1.0625rem; }
+
+  // formatted columns (RichText1 / RichText4): one line per paragraph, with the column's marker
+  &__rich {
+    color: var(--v-text);
+    font-size: 1.0625rem;
+    line-height: 2.5rem;
+
+    p { position: relative; margin: 0; padding-left: 1.25rem; }
+    p::before { position: absolute; left: 0; top: 0; }
+    a { color: #0000ee; text-decoration: underline; }
+  }
+
+  &__rich--dot p::before { content: '•'; }
+  &__rich--star p { padding-left: 2rem; }
+  &__rich--star p::before { content: '★'; color: var(--v-star); font-size: 1.4rem; }
+
+  &__text {
+    font-size: 1.0625rem;
+    line-height: 2.5rem;
+    color: var(--v-text);
+    margin: 0;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  &__text--dot::before,
+  &__text--star::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  &__text--dot::before { content: '•'; }
+  &__text--star { padding-left: 2rem; }
+  &__text--star::before { content: '★'; color: var(--v-star); font-size: 1.4rem; }
+
+  @media (max-width: 991.98px) {
+    &__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    &__cols { grid-template-columns: 1fr; }
+  }
+}
+
+.rr-redcall {
+  --v-red: #da291c;
+
+  background: var(--v-red);
+  color: #fff;
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+    align-items: stretch;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  &__content {
+    padding: 2.25rem 2rem 2rem max(1.5rem, calc((100vw - 1320px) / 2 + 0.75rem));
+  }
+
+  &__message {
+    font-family: var(--font-family);
+    font-size: 2rem;
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 0 0 1.5rem;
+  }
+
+  &__line { display: block; }
+
+  &__call {
+    font-family: var(--font-family-heading);
+    font-size: 1.375rem;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    p { margin: 0; }
+  }
+
+  &__phone {
+    font-family: var(--font-family-heading);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+
+    &:hover { color: #fff; text-decoration: underline; }
+  }
+
+  &__media { overflow: hidden; }
+  &__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 991.98px) {
+    &__row { grid-template-columns: 1fr; }
+    &__content { padding: 2rem 1.5rem; }
+  }
+}
+
+.rr-app {
+  --v-band: #eceef6;
+  --v-navy: #2a1768;
+
+  background: var(--v-band);
+  padding: 2.5rem 0 0;
+  overflow: hidden;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  &__content { padding-bottom: 2.5rem; }
+
+  &__title {
+    font-family: var(--font-family-heading);
+    font-size: 3rem;
+    line-height: 1.35;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--v-navy);
+    margin: 0 0 0.75rem;
+    max-width: 30rem;
+  }
+
+  &__text {
+    font-size: 1rem;
+    color: var(--v-navy);
+
+    p { margin: 0; }
+  }
+
+  &__media { align-self: end; display: flex; justify-content: center; }
+  &__img { display: block; max-width: 100%; height: auto; }
+
+  @media (max-width: 991.98px) {
+    &__row { grid-template-columns: 1fr; }
+    &__title { font-size: 2.25rem; }
+  }
+}

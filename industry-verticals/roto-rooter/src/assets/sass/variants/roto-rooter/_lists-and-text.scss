@@ -1,0 +1,280 @@
+// Questions RotoRooter (drains 09, commercial 11, cincinnati 15), Testimonials RotoRooter (drains 08, cincinnati 12), RichText RotoRooter (drains 05, cincinnati 06).
+.rr-faq {
+  --v-bar: #eceef6;
+  --v-q: #1d0f45;
+  --v-navy: #2a1768;
+
+  padding: 1rem 0 2.5rem;
+
+  &__item { margin-bottom: 1.25rem; }
+
+  &__q {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding: 0.75rem 1.25rem 0.75rem 1rem;
+    background: var(--v-bar);
+    border: 0;
+    text-align: left;
+    color: var(--v-q);
+    font-family: var(--font-family);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  &__chev { flex: none; color: var(--v-navy); transition: transform 0.2s ease; }
+  &__item.is-open &__chev { transform: rotate(180deg); }
+
+  &__a {
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid var(--v-bar);
+    border-top: 0;
+
+    p:last-child { margin-bottom: 0; }
+    a { color: #0000ee; text-decoration: underline; }
+  }
+
+  // ServiceGrid RotoRooterFaq: the same accordion on details/summary, with the section title
+  &__title {
+    margin: 0 0 1.5rem;
+    color: var(--v-navy);
+    font-family: var(--font-family);
+    font-size: 1.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  &--grid {
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    details[open] .rr-faq__chev { transform: rotate(180deg); }
+    // the question is a heading inside the summary: keep the summary's own type
+    // the bar is painted on the question heading itself (as on the live page), the summary is only the click target
+    .rr-faq__q { display: block; min-height: 0; padding: 0; background: none; }
+    .rr-faq__q-text {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 56px;
+      margin: 0;
+      padding: 0.75rem 1.25rem 0.75rem 1rem;
+      background: var(--v-bar);
+      font: inherit;
+      color: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+    }
+    // closed answers take no box; "Read More" (:target) opens every answer
+    details:not([open]) .rr-faq__a { display: none; }
+    &:target details .rr-faq__a { display: block; }
+    &:target details::details-content { content-visibility: visible; display: block; }
+    &:target .rr-faq__more-btn { display: none; }
+  }
+
+  &__more-btn {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--v-red, #da291c);
+    border-radius: 4px;
+    color: var(--v-red, #da291c);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover { background: var(--v-red, #da291c); color: #fff; }
+  }
+}
+
+.rr-reviews {
+  --v-rule: #dcdcdc;
+  --v-text: #393939;
+  --v-name: #333;
+
+  padding: 0 0 3rem;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  &__card {
+    margin: 0;
+    padding: 1.5rem 0.75rem 0;
+    border-top: 1px solid var(--v-rule);
+  }
+
+  &__stars { display: inline-flex; gap: 4px; margin-bottom: 1.25rem; }
+  &__edit-rating { margin-left: 0.5rem; font-size: 0.875rem; }
+
+  &__quote {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    line-height: 1.6rem;
+    color: var(--v-text);
+  }
+
+  figcaption { display: flex; flex-direction: column; gap: 0.25rem; }
+
+  &__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  &__name { font-weight: 700; color: var(--v-name); font-size: 1.0625rem; }
+  &__pos { font-size: 0.875rem; color: #555; }
+
+  @media (max-width: 991.98px) {
+    &__grid { grid-template-columns: 1fr; }
+  }
+}
+
+// Features RotoRooterPros (home 05, locations 03): navy 53px heading, headed paragraphs with red underlines, two staggered photos right.
+.rr-pros {
+  --v-navy: #2a1768;
+  --v-red: #da291c;
+  --v-text: #212529;
+
+  padding: 3rem 0 4rem;
+  color: var(--v-text);
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  &__title {
+    margin: 0 0 0.5rem;
+    color: var(--v-navy);
+    font-family: var(--font-family-heading);
+    font-size: 3.3rem;
+    line-height: 1.13;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    font-size: 1.05rem;
+    line-height: 1.5;
+
+    > p:first-child,
+    > p:first-child strong {
+      font-family: var(--font-family-heading);
+      font-size: 1.375rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    h3 {
+      display: inline-block;
+      margin: 1.25rem 0 0.75rem;
+      padding-bottom: 0.15rem;
+      border-bottom: 3px solid var(--v-red);
+      color: var(--v-navy);
+      font-family: var(--font-family-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+
+      a { color: inherit; text-decoration: none; }
+      a::after { content: ' ›'; }
+    }
+
+    p { margin: 0 0 0.5rem; }
+  }
+
+  &__media {
+    position: relative;
+    min-height: 300px;
+  }
+
+  &__img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+  }
+
+  &__media--two {
+    min-height: 700px;
+
+    .rr-pros__img--1 { width: 438px; }
+    .rr-pros__img--2 { width: 450px; margin: 4.25rem 0 0 auto; }
+  }
+
+  // one photo (locations 03): photo left over a navy block, the text on a lilac panel with each heading beside its paragraph
+  &--single {
+    padding: 0;
+
+    .rr-pros__row {
+      grid-template-columns: 440px minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .rr-pros__media {
+      order: -1;
+      min-height: 0;
+      display: flex;
+      align-items: flex-end;
+      background: linear-gradient(to right, var(--v-navy) 0 120px, transparent 120px);
+
+      .rr-pros__img { width: 100%; max-height: 504px; object-fit: contain; object-position: bottom left; }
+    }
+
+    .rr-pros__content {
+      background: #eceef6;
+      padding: 2.5rem 3rem 2.5rem 1.5rem;
+    }
+
+    .rr-pros__text {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      column-gap: 1.5rem;
+      align-items: center;
+
+      > p:first-child { grid-column: 1 / -1; }
+      h3 { justify-self: start; margin: 0.75rem 0; }
+      p { margin: 0.75rem 0; }
+    }
+  }
+
+  @media (max-width: 991px) {
+    &__row { grid-template-columns: 1fr; gap: 2rem; }
+    &__title { font-size: 2.25rem; }
+    &__media--two { min-height: 0; }
+    &--single .rr-pros__row { grid-template-columns: 1fr; }
+  }
+}
+
+.rr-prose {
+  --v-navy: #2a1768;
+  --v-text: #212529;
+
+  padding: 1.5rem 0;
+  color: var(--v-text);
+
+  &__body {
+    font-size: 1rem;
+    line-height: 1.6rem;
+
+    h2,
+    h3 {
+      font-family: var(--font-family-heading);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--v-navy);
+      margin: 0 0 0.75rem;
+    }
+
+    h2 { font-size: 2rem; line-height: 1.25; }
+    h3 { font-size: 1.5rem; }
+    p { margin: 0 0 1rem; }
+    a { color: #0000ee; text-decoration: underline; }
+  }
+}

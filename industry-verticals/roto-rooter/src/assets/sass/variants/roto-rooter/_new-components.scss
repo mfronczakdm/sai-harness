@@ -1,0 +1,494 @@
+// New components of the Roto-Rooter demo: CardCarousel, LocationFinder, ServiceGrid, LocationDetails.
+// Colours come from the site theme variables (site-roto-rooter); measurements from the prospect's section crops.
+
+// ---------- CardCarousel ----------
+.card-carousel {
+  position: relative;
+  padding: 4rem 0;
+  overflow: hidden;
+
+  &__title {
+    font-family: var(--font-family-heading, inherit);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    color: var(--text-colored);
+    margin-bottom: 2rem;
+  }
+
+  &__slider {
+    position: relative;
+    padding: 0 3.5rem 2.5rem;
+
+    .swiper { overflow: visible; }
+    .swiper-slide { height: auto; display: flex; align-items: center; transition: transform 0.3s ease; }
+  }
+
+  &__arrow {
+    position: absolute;
+    top: calc(50% - 1.25rem);
+    transform: translateY(-50%);
+    z-index: 5;
+    background: none;
+    border: 0;
+    padding: 0.25rem;
+    color: var(--text-colored);
+    cursor: pointer;
+
+    &--prev { left: 0; }
+    &--next { right: 0; }
+  }
+
+  &__dots {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+
+    .swiper-pagination-bullet {
+      width: 10px;
+      height: 10px;
+      border: 1px solid #b9b9c9;
+      background: #fff;
+      opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active { background: var(--text-colored); border-color: var(--text-colored); }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  &__card {
+    width: 100%;
+    background: #fff;
+    border-radius: 16px;
+  }
+
+  &__card-title {
+    font-family: var(--font-family);
+    font-weight: 700;
+    text-transform: none;
+    color: var(--text-colored);
+  }
+
+  &__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+
+    .rr-btn svg { margin-left: 0.25rem; }
+  }
+
+  // RotoRooter (services): diagonal navy / lilac band, white cards, centre card enlarged
+  &--services {
+    background: var(--bg-main);
+
+    .card-carousel__bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(118deg, var(--bg-saturated) 0 50%, transparent 50% 100%);
+      pointer-events: none;
+    }
+
+    .card-carousel__title { color: #fff; text-align: center; }
+
+    .card-carousel__arrow--prev { color: #fff; }
+
+    // each white card is one link (a.card-carousel__card--link), as on the live site
+    .card-carousel__card {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 1.25rem 1.5rem; // title close to the card top, as on the live cards
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    a.card-carousel__card--link {
+      color: inherit;
+      text-decoration: none;
+      &:hover .card-carousel__link { text-decoration: underline; }
+    }
+
+    .card-carousel__icon {
+      flex: 0 0 72px;
+      display: flex;
+      align-items: center;
+
+      img { width: 64px; height: auto; }
+    }
+
+    .card-carousel__card-title { font-size: 1.125rem; margin-bottom: 0.5rem; }
+    .card-carousel__text { font-size: 0.95rem; color: var(--text-body); p { margin-bottom: 0.75rem; } }
+
+    .card-carousel__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      float: right;
+      font-family: var(--font-family-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: var(--text-colored);
+      text-decoration: none;
+    }
+
+    // as on the live site: three cards inside the container, side cards smaller, the centre card enlarged
+    .swiper { overflow: hidden; padding: 2.5rem 0; }
+    // .swiper prefix: Swiper's own .swiper-backface-hidden .swiper-slide { transform: translateZ(0) } loads later
+    .swiper .swiper-slide { transform: scale(0.88); }
+
+    .swiper .swiper-slide-active {
+      transform: scale(1.22);
+      z-index: 2;
+
+      .card-carousel__card { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); }
+    }
+
+    h3.card-carousel__card-title { font-family: var(--font-family); text-transform: none; letter-spacing: 0; }
+
+    .card-carousel__slider { padding-top: 0; padding-bottom: 3rem; }
+  }
+
+  // the repeated slides of a short looping list get no dot of their own
+  .swiper-pagination-bullet.is-repeat { display: none; }
+
+  // RotoRooterVideos: light band, poster cards with a drawn play button
+  &--videos {
+    background: var(--bg-main-alt);
+
+    .card-carousel__card { background: transparent; border-radius: 0; }
+
+    .card-carousel__poster {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+      cursor: pointer;
+
+      img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    }
+
+    .card-carousel__play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 64px;
+      height: 64px;
+      transform: translate(-50%, -50%);
+    }
+
+    .card-carousel__card-title { font-size: 1.125rem; margin-top: 0.75rem; }
+
+    .swiper-slide-active {
+      transform: scale(1.2);
+      z-index: 2;
+    }
+
+    .card-carousel__slider { padding-top: 2.5rem; padding-bottom: 3rem; }
+  }
+
+  &__modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.75);
+  }
+
+  &__modal-inner {
+    position: relative;
+    width: min(960px, 92vw);
+    aspect-ratio: 16 / 9;
+
+    iframe { width: 100%; height: 100%; border: 0; }
+  }
+
+  &__modal-close {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  // RotoRooterReviews: three white review cards
+  &--reviews {
+    background: #fff;
+
+    .card-carousel__card {
+      padding: 1.5rem 1.25rem 2rem;
+      border-radius: 0;
+      box-shadow: 0 4px 24px rgba(42, 23, 104, 0.1);
+      min-height: 255px;
+    }
+
+    position: relative;
+    overflow: hidden;
+    .container { position: relative; z-index: 1; }
+
+    // the faint lilac circles behind the cards (decoration, drawn as an SVG background)
+    .card-carousel__decor {
+      position: absolute;
+      right: 6%;
+      bottom: -40px;
+      width: 426px;
+      height: 353px;
+      pointer-events: none;
+    }
+
+    .card-carousel__rating { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 1rem; }
+    .card-carousel__stars { display: inline-flex; align-items: center; gap: 4px; svg { display: inline-block; } }
+    .card-carousel__source img, img.card-carousel__source { width: 36px; height: 36px; object-fit: contain; }
+    .card-carousel__text { font-size: 1rem; line-height: 1.6; color: var(--text-body); }
+    .card-carousel__author { font-weight: 700; color: var(--text-colored); margin: 0; }
+  }
+}
+
+// ---------- LocationFinder ----------
+.location-finder {
+  &__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    font-size: 0.875rem;
+    li + li::before { content: '>'; margin-right: 0.4rem; color: #6b6b6b; }
+    a { color: var(--v-blue, #0a4a8c); text-decoration: underline; }
+  }
+  background: var(--bg-main);
+  padding: 2rem 0 3rem;
+
+  &__title {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 2.5rem;
+    color: var(--text-colored);
+  }
+
+  &__text { font-size: 1rem; line-height: 1.5; }
+
+  &__label {
+    display: block;
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  &__search {
+    display: flex;
+    border-radius: var(--roundness);
+    overflow: hidden;
+    border: 1px solid #ced4da;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      padding: 0.75rem;
+      font-family: var(--font-family-heading);
+      text-transform: uppercase;
+      background: #fff;
+    }
+
+    button {
+      border: 0;
+      padding: 0 1.5rem;
+      background: var(--bg-accent);
+      color: #fff;
+      font-family: var(--font-family-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+  }
+
+  &__list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-top: 1px solid #ced4da;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+  }
+
+  &__list-title {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.9rem;
+    color: var(--text-body);
+    margin: 0;
+  }
+
+  &__secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-colored);
+    text-decoration: none;
+  }
+
+  &__links {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    // alphabetical down each column, as on the live page
+    columns: 3;
+    column-gap: 1rem;
+
+    li { break-inside: avoid; margin-bottom: 1rem; }
+    a { color: var(--text-body); text-decoration: none; padding-left: 0.25rem; }
+    a:hover { color: var(--text-colored); text-decoration: underline; }
+  }
+
+  &__map {
+    position: sticky;
+    top: 1rem;
+    border-radius: var(--roundness);
+    overflow: hidden;
+    min-height: 680px;
+    background: #dde3ee;
+
+    iframe { width: 100%; height: 680px; border: 0; display: block; }
+  }
+}
+
+// ---------- ServiceGrid ----------
+.service-grid {
+  padding: 1.5rem 0 3.5rem;
+
+  &--grid { background: var(--bg-main); }
+
+  &__title {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 2rem;
+    color: var(--text-colored);
+    margin-bottom: 2rem;
+  }
+
+  &__items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 3rem;
+  }
+
+  &__item { display: flex; gap: 1rem; align-items: flex-start; }
+  &__icon img { width: 52px; height: auto; }
+
+  &__item-title {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.6rem;
+    color: var(--text-colored);
+    margin-bottom: 0.5rem;
+  }
+
+  &__item-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__text { font-size: 1.05rem; line-height: 1.55; p:last-child { margin-bottom: 0; } }
+
+  &--stacked {
+    background: #fff;
+
+    .service-grid__items { grid-template-columns: 1fr; gap: 1.25rem; }
+    .service-grid__item-title { font-size: 2rem; margin-bottom: 0.4rem; }
+  }
+
+  @media (max-width: 991px) {
+    &__items { grid-template-columns: 1fr; }
+  }
+}
+
+// ---------- LocationDetails ----------
+.location-details {
+  padding: 2rem 0 3rem;
+
+  &__counties-title {
+    display: inline-block;
+    max-width: 190px;
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1rem;
+    color: var(--text-colored);
+    border-bottom: 1px solid var(--text-colored);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__title-row { display: flex; align-items: flex-start; gap: 1rem; }
+  &__social { display: inline-flex; padding-top: 0.15rem; line-height: 0; }
+
+  &__counties { font-size: 1.1rem; p { margin-bottom: 1.25rem; } margin-bottom: 1rem; }
+
+  &__map {
+    border-radius: 4px;
+    overflow: hidden;
+
+    iframe { width: 100%; height: 300px; border: 0; display: block; }
+  }
+
+  &__description { margin-top: 1.25rem; font-size: 1.05rem; }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 2rem;
+
+    dt {
+      font-family: var(--font-family-heading);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-colored);
+    }
+
+    dd { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  &__address { white-space: pre-line; }
+  &__disclaimer { font-size: 0.85rem; color: #6c757d; margin-top: 1rem; }
+
+  &__record {
+    margin-top: 2rem;
+    padding: 1rem;
+    border: 1px dashed var(--text-colored);
+
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+  }
+}

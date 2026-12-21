@@ -1,0 +1,96 @@
+// Header layout of the live site (header-reference.png): ONE 122px white band. The logo spans it on the left; the utility links and the
+// search box sit top right, the main menu below them. The generated header-kit styles (variants/header/_roto-rooter.scss) give the
+// measured fonts and colours; this file only arranges the bars into one band and adds the menu dropdowns.
+header:has(.component.header.variant-roto-rooter) > div {
+  position: relative;
+}
+
+.component.eyebrow.variant-roto-rooter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: transparent;
+  pointer-events: none;
+
+  .eyebrow-bar {
+    min-height: 65px;
+    padding-top: 14px;
+    gap: 16px;
+    > * { pointer-events: auto; }
+  }
+
+  // the base app's theme and language switchers are not on the prospect's header
+  .eyebrow-slot-left,
+  .eyebrow-slot-right { display: none; }
+
+  .eyebrow-links a { font-size: 16px; line-height: 24px; }
+
+  // search box as on the live site: a bordered field with a magnifier at its right end
+  .eyebrow-search {
+    width: 320px;
+    height: 32px;
+    justify-content: flex-end;
+    padding: 0 10px;
+    border: 1px solid #c8c8d0;
+    border-radius: 6px;
+    background: #fff;
+    color: #2a1768;
+    position: relative;
+    svg { width: 18px; height: 18px; }
+    &::before {
+      content: 'How can we help you today?';
+      position: absolute;
+      left: 12px;
+      color: #555;
+      font-size: 14px;
+    }
+  }
+
+  // the live site's skip link: off-screen until it gets keyboard focus
+  .eyebrow-cta {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    &:focus { left: 8px; z-index: 100; }
+  }
+}
+
+.component.header.variant-roto-rooter {
+  padding: 0;
+
+  .row { min-height: 122px; align-items: stretch !important; }
+  .col-auto { display: flex; align-items: center; }
+  .col { display: flex; align-items: flex-end; padding-bottom: 12px; }
+}
+
+@media (min-width: 992px) {
+  .component.navigation.variant-roto-rooter {
+    .navigation-title a { font-weight: 500 !important; }
+    .nav-chevron { font-size: 12px; margin-left: 6px; vertical-align: 2px; }
+
+    nav > ul > li { position: relative; }
+    nav > ul > li:hover > ul,
+    nav > ul > li:focus-within > ul {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 70;
+      min-width: 240px;
+      margin: 0;
+      padding: 8px 0;
+      list-style: none;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+
+      .navigation-title a {
+        display: block;
+        padding: 8px 16px;
+        font-size: 16px;
+        text-transform: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+// Roto-Rooter: site-wide type (measured: headings acumin-pro-condensed 700 uppercase, navy; body acumin-pro 16/24)
+.site-roto-rooter {
+  font-family: var(--font-family);
+
+  h1, h2, h3, h4, h5, h6,
+  .rr-heading {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-colored);
+    letter-spacing: 0;
+  }
+
+  .rr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.625rem 1.5rem;
+    border-radius: var(--roundness);
+    font-family: var(--font-family-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: var(--bg-accent);
+    color: #fff;
+    border: 2px solid var(--bg-accent);
+    transition: filter 0.15s ease;
+
+    &:hover { filter: brightness(0.92); color: #fff; }
+
+    &--navy { background: var(--bg-saturated); border-color: var(--bg-saturated); }
+    &--outline { background: transparent; color: var(--text-colored); border-color: var(--text-colored); }
+    &--white { background: #fff; color: var(--text-colored); border-color: #fff; }
+  }
+}

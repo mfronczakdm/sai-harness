@@ -20,7 +20,8 @@ export function measureBand(idx) {
   // a band painted by one inner box that covers it (98% wide, 90% tall) has that box's colour as its background
   const cover = [...el.querySelectorAll("*")].find((d) => { const b = ownBg(d), r = d.getBoundingClientRect(); return b && r.width >= sr.width * 0.98 && r.height >= sr.height * 0.9; });
   const secBg = ownBg(el) ?? (cover ? ownBg(cover) : solid(el));
-  const all = [...el.querySelectorAll("*")].filter(vis);
+  // a Google Maps widget (.gm-style: map tiles, zoom / Map-Satellite controls) is one map, not photos, cards and buttons
+  const all = [...el.querySelectorAll("*")].filter(vis).filter((d) => !d.closest(".gm-style"));
   // background image: on the section or on a big descendant
   let bgImage = urlOf(getComputedStyle(el).backgroundImage), bgImages = bgImage ? [bgImage] : [];
   for (const d of all) { const u = urlOf(getComputedStyle(d).backgroundImage); if (u && !bgImages.includes(u)) { const r = d.getBoundingClientRect(); if (r.width * r.height >= sr.width * sr.height * 0.12) bgImages.push(u); } }
@@ -62,7 +63,7 @@ export function measureBand(idx) {
   const cT = content.length ? Math.min(...content.map((x) => x.r.top)) : sr.top, cB = content.length ? Math.max(...content.map((x) => x.r.bottom)) : sr.bottom;
   // inner cards: descendants with their own background that differs from the section background and cover a real area
   const cards = [];
-  for (const d of all) { const b = ownBg(d); if (!b || b === secBg) continue; const r = d.getBoundingClientRect(); if (r.width * r.height < sr.width * sr.height * 0.04 || r.width > sr.width * 0.98 && r.height > sr.height * 0.9) continue; if (!d.querySelector("h1,h2,h3,h4,h5,h6,p,input,a")) continue; const cs = getComputedStyle(d); if (/^(A|BUTTON)$/.test(d.tagName)) continue; cards.push({ background: b, radius: num(cs.borderTopLeftRadius), border: parseFloat(cs.borderTopWidth) > 0 ? { width: num(cs.borderTopWidth), color: hex(cs.borderTopColor) } : null, w: Math.round(r.width), h: Math.round(r.height), childText: clean(d.textContent).slice(0, 40) }); }
+  for (const d of all) { const b = ownBg(d); if (!b || b === secBg) continue; const r = d.getBoundingClientRect(); if (r.width * r.height < sr.width * sr.height * 0.04 || r.width > sr.width * 0.98 && r.height > sr.height * 0.9) continue; if (!d.querySelector("h1,h2,h3,h4,h5,h6,p,input,a")) continue; if (d.querySelector(".gm-style")) continue; const cs = getComputedStyle(d); if (/^(A|BUTTON)$/.test(d.tagName)) continue; cards.push({ background: b, radius: num(cs.borderTopLeftRadius), border: parseFloat(cs.borderTopWidth) > 0 ? { width: num(cs.borderTopWidth), color: hex(cs.borderTopColor) } : null, w: Math.round(r.width), h: Math.round(r.height), childText: clean(d.textContent).slice(0, 40) }); }
   // columns: distinct left edges of the content blocks (rounded)
   const lefts = [...new Set(content.filter((x) => x.role !== "field").map((x) => Math.round(x.r.left / 60) * 60))];
   const imgs = items.filter((x) => x.role === "image" && x.r.width >= sr.width * 0.12);
@@ -133,7 +134,9 @@ export function measureBand(idx) {
     // image, e.g. alt "Play Video icon" / VideoPlayButton.svg over the poster), data-video* attributes
     // only what the visitor can see: a hidden, empty video modal in the markup is not a video in the band
     video: [...el.querySelectorAll("video, iframe")].filter(vis).some((v) => v.tagName === "VIDEO" || /youtu|vimeo|wistia|brightcove|vidyard|video|player/i.test(v.getAttribute("src") || v.getAttribute("data-src") || ""))
-      || [...el.querySelectorAll("img, svg")].filter(vis).some((i) => /(^|[^a-z])(play([^a-z]|$)|play-?(button|btn|icon|video)|video)/i.test(`${i.getAttribute("alt") || ""} ${i.getAttribute("aria-label") || ""} ${String(i.getAttribute("src") || "").split("?")[0].split("/").pop()}`))
+      // a file name counts only when it names a play button: a poster called "...-video-thumbnail.jpg" with no play button plays nothing
+      || [...el.querySelectorAll("img, svg")].filter(vis).some((i) => /(^|[^a-z])(play([^a-z]|$)|play-?(button|btn|icon|video)|video)/i.test(`${i.getAttribute("alt") || ""} ${i.getAttribute("aria-label") || ""}`)
+        || /(^|[^a-z])(play([^a-z]|$)|play-?(button|btn|icon|video)|video-?play)/i.test(String(i.getAttribute("src") || "").split("?")[0].split("/").pop()))
       || [...el.querySelectorAll("a[href], [data-src], [data-href]")].filter(vis).some((a) => /youtu\.?be|vimeo\.com|wistia|vidyard|brightcove|\.(mp4|webm|mov)(\?|$)/i.test(a.getAttribute("href") || a.getAttribute("data-src") || a.getAttribute("data-href") || ""))
       // page-builder rows (Magento PageBuilder) carry data-video-loop / data-video-play-only-visible on EVERY row as defaults; such a
       // row holds a video only when its data-background-type says so

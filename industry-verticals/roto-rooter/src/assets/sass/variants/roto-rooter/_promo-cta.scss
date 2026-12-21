@@ -1,0 +1,156 @@
+// PromoCta: RotoRooterFaq (lilac band), RotoRooterImageLeft / RotoRooter (white split, alternating), RotoRooterNavyVideo (navy band, video).
+// Measured from the crops: home 06, drains 04 / 06 / 07, commercial 04 / 06 / 07.
+.rr-promo {
+  --v-band: #eceef6;
+  --v-navy: #2a1768;
+  --v-heading-dark: #1d0f45;
+  --v-text: #212529;
+  --v-wave: rgba(255, 255, 255, 0.18);
+
+  position: relative;
+  color: var(--v-text);
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem 5rem;
+  }
+
+  &__eyebrow { font-weight: 700; margin-bottom: 0.25rem; }
+
+  &__title {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--v-navy);
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 0 0 0.75rem;
+  }
+
+  &__subtitle { font-size: 1.25rem; margin-bottom: 0.75rem; }
+
+  &__text {
+    font-size: 1rem;
+    line-height: 1.6rem;
+
+    p { margin: 0 0 0.9rem; }
+    ul { padding-left: 2rem; margin: 0.9rem 0 0; }
+    li { margin: 0 0 0.1rem; }
+    a { color: #0000ee; text-decoration: underline; }
+  }
+
+  &__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+
+  &__img { display: block; width: 100%; height: auto; }
+
+  // ---- FAQ band
+  &--faq {
+    background: var(--v-band);
+    padding: 4rem 0 0;
+    overflow: hidden;
+
+    .rr-promo__content { padding-bottom: 4rem; max-width: 33rem; }
+    .rr-promo__title { font-size: 3rem; line-height: 1.15; margin-bottom: 1.5rem; }
+    .rr-promo__text { font-size: 1.375rem; line-height: 2rem; }
+    .rr-promo__media { align-self: end; }
+    .rr-btn { min-height: 66px; padding: 0.75rem 1.5rem; font-size: 1.25rem; }
+  }
+
+  // ---- white split, photo left; the next consecutive split section puts its photo right
+  &--split {
+    background: #fff;
+    padding: 3.5rem 0;
+
+    .rr-promo__title { color: var(--v-heading-dark); }
+    .rr-promo__img { border-radius: 0.75rem; aspect-ratio: 491 / 291; object-fit: cover; }
+    .rr-promo__row { grid-template-columns: 1fr 1fr; }
+  }
+
+  &--split + &--split {
+    .rr-promo__media { order: 2; }
+    .rr-promo__content { order: 1; }
+  }
+
+  // ---- navy band with video
+  &--navyvideo {
+    background: var(--v-navy);
+    color: #fff;
+    padding: 2rem 0 2.5rem;
+    overflow: hidden;
+
+    .rr-promo__title { color: #fff; }
+    .rr-promo__text { color: #fff; a { color: #fff; } }
+    .rr-promo__row { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); gap: 3rem 8rem; }
+  }
+
+  // long text with a list: clamped until "Read More" (code-drawn toggle)
+  &--clamped .rr-promo__text {
+    max-height: 18rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 75%, transparent);
+    mask-image: linear-gradient(#000 75%, transparent);
+  }
+
+  &__more {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+
+    &:hover { color: #fff; }
+  }
+
+  &__waves {
+    position: absolute;
+    left: 0;
+    top: 1.5rem;
+    color: var(--v-wave);
+    pointer-events: none;
+  }
+
+  &__video { position: relative; z-index: 1; }
+
+  &__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: #000;
+
+    .rr-promo__img { width: 100%; height: 100%; object-fit: cover; }
+
+    iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  }
+
+  &__play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+
+    svg { transition: transform 0.15s ease; }
+    &:hover svg { transform: scale(1.06); }
+  }
+
+  &__caption { margin: 0.4rem 0 0; font-size: 1rem; color: #fff; }
+
+  &__edit-link { color: #fff; font-size: 0.875rem; }
+
+  @media (max-width: 991.98px) {
+    &__row,
+    &--split .rr-promo__row,
+    &--navyvideo .rr-promo__row { grid-template-columns: 1fr; gap: 2rem; }
+
+    &--split + &--split {
+      .rr-promo__media { order: 0; }
+    }
+
+    &--faq .rr-promo__title { font-size: 2.25rem; }
+  }
+}

@@ -1,0 +1,167 @@
+// HeadingCta: RotoRooter (plain), RedBar, NavyBand, NavyStrip (coupon), Inline (gradient).
+// Measured from the crops: home 03 / 09, cincinnati 05 / 09 / 11 / 18, commercial 05 / 09.
+.rr-hcta {
+  --v-navy: #2a1768;
+  --v-navy-dark: #1d0f45;
+  --v-underline: #8a7fe0;
+  --v-red: #da291c;
+  --v-text: #212529;
+
+  &__heading {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  &__chevron { flex: none; }
+
+  // a link the editor styled as rr-light-link (link dialog class): a plain white text link instead of the red button, as on the live financing band
+  .rr-light-link {
+    display: inline-block;
+    max-width: 13rem;
+    color: #fff;
+    font-family: var(--font-family-heading);
+    font-size: 1.5rem;
+    line-height: 1.5;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover { color: #fff; opacity: 0.9; }
+  }
+
+  // ---- plain (white)
+  &--plain {
+    padding: 1.5rem 0;
+    color: var(--v-text);
+
+    .rr-hcta__eyebrow { font-weight: 700; color: var(--v-red); margin-bottom: 0.25rem; }
+    .rr-hcta__heading { font-size: 2rem; line-height: 1.25; color: var(--v-navy); margin-bottom: 0.5rem; }
+    .rr-hcta__text { font-size: 1rem; line-height: 1.6rem; margin: 0 0 0.75rem; max-width: 72rem; }
+    .rr-text-link { color: #0000ee; text-decoration: underline; }
+    .rr-hcta__rich { p:last-child { margin-bottom: 0; } a { color: #0000ee; text-decoration: underline; } }
+  }
+
+  // ---- red bar
+  &--redbar {
+    background: var(--v-red);
+
+    // the bar is a plain text link on the red band, as on the live site (its class must not read as a button)
+    .rr-hcta__bar,
+    .rr-redbar-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      min-height: 46px;
+      padding: 0.35rem 0;
+      color: #fff;
+      font-family: var(--font-family-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    a.rr-redbar-link:hover { color: #fff; text-decoration: underline; }
+    .rr-hcta__edit-link { color: #fff; margin-left: 1rem; font-size: 0.875rem; }
+  }
+
+  // ---- navy rows
+  &--navyband,
+  &--strip,
+  &--inline {
+    color: #fff;
+
+    .rr-hcta__row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1.5rem 3rem;
+    }
+
+    .rr-hcta__heading { color: #fff; }
+    .rr-hcta__text { margin: 0; font-size: 1.125rem; line-height: 1.75rem; color: #fff; }
+    .rr-hcta__action { justify-self: end; }
+
+  }
+
+  &--navyband {
+    background: var(--v-navy);
+    border-bottom: 10px solid var(--v-underline);
+    padding: 2rem 0;
+
+    .rr-hcta__heading { font-size: 2.25rem; line-height: 1.2; max-width: 26rem; }
+  }
+
+  &--strip {
+    background: var(--v-navy);
+    border-bottom: 10px solid var(--v-underline);
+    padding: 1.75rem 0;
+
+    .rr-hcta__row { grid-template-columns: auto 1fr auto; }
+    .rr-hcta__heading {
+      font-family: var(--font-family);
+      text-transform: none;
+      font-weight: 500;
+      font-size: 1.25rem;
+    }
+  }
+
+  &__badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: -1.75rem 0;
+    min-height: 100px;
+    padding: 0 1rem 0 0.75rem;
+    font-family: var(--font-family-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff;
+    z-index: 0;
+  }
+
+  // drawn starburst behind the badge text (decoration)
+  &__burst {
+    position: absolute;
+    left: -1.25rem;
+    top: 50%;
+    width: 110px;
+    height: 110px;
+    transform: translateY(-50%);
+    background: var(--v-red);
+    color: var(--v-red);
+    clip-path: polygon(
+      50% 0%, 57% 8%, 66% 3%, 70% 13%, 80% 10%, 81% 20%, 91% 21%, 88% 31%, 97% 35%, 91% 43%,
+      100% 50%, 91% 57%, 97% 65%, 88% 69%, 91% 79%, 81% 80%, 80% 90%, 70% 87%, 66% 97%, 57% 92%,
+      50% 100%, 43% 92%, 34% 97%, 30% 87%, 20% 90%, 19% 80%, 9% 79%, 12% 69%, 3% 65%, 9% 57%,
+      0% 50%, 9% 43%, 3% 35%, 12% 31%, 9% 21%, 19% 20%, 20% 10%, 30% 13%, 34% 3%, 43% 8%
+    );
+    z-index: -1;
+  }
+
+  &--inline {
+    background: linear-gradient(90deg, #2a1768 0%, #1d0f45 100%);
+    padding: 1.75rem 0;
+
+    .rr-hcta__heading { font-size: 2.5rem; line-height: 1.1; }
+    .rr-hcta__text { font-size: 1rem; line-height: 1.75rem; max-width: 20rem; }
+    .rr-btn { font-size: 1rem; }
+  }
+
+  @media (max-width: 991.98px) {
+    &--navyband,
+    &--strip,
+    &--inline {
+      .rr-hcta__row { grid-template-columns: 1fr; text-align: left; }
+      .rr-hcta__action { justify-self: start; }
+    }
+
+    &__badge { margin: 0; min-height: 80px; }
+  }
+}

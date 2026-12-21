@@ -36,7 +36,16 @@ const findFile = (c) => {
 const exportsName = (src, n) => new RegExp(`export\\s+(const|function|let|class)\\s+${n}\\b|export\\s*\\{[^}]*\\b(as\\s+)?${n}\\b[^}]*\\}`).test(src);
 const aliasOnly = (src, n) => new RegExp(`//\\s*harness:variant-alias\\s+${n}\\b[^\\n]*\\n\\s*export const ${n}\\s*=\\s*Default\\s*;`).test(src);
 
-const footerLabels = topLabels(chromeBands(readJson(join(demo, "sections.json"))).footer);
+// The footer's top row counts as columns only when its labels head columns (entries stacked under them within 120px).
+// A single row of links (e.g. "Contact Us | About Us | Careers" beside the logo) is a link row, not columns.
+const footerBand = chromeBands(readJson(join(demo, "sections.json"))).footer;
+const footerTop = topLabels(footerBand);
+const footerEls = (footerBand?.elements ?? []).filter((e) => e.text && e.y != null && ["link", "text", "heading"].includes(e.role));
+const headsColumn = (label) => {
+  const h = footerEls.find((e) => String(e.text) === label);
+  return !!h && footerEls.some((e) => e !== h && Math.abs(e.x - h.x) < 40 && e.y > h.y + 10 && e.y - h.y < 120);
+};
+const footerLabels = footerTop.filter(headsColumn).length * 2 >= footerTop.length ? footerTop : [];
 const titleCount = (src, name) => {
   const m = src.match(new RegExp(`export const ${name}[\\s\\S]*?(?=\\nexport const |$)`));
   return new Set((m?.[0] ?? "").match(/Title\d+/g) ?? []).size;
