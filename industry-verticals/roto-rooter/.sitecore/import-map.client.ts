@@ -28,6 +28,7 @@ import { FacebookIcon, FacebookShareButton, LinkedinIcon, LinkedinShareButton, T
 import Head from 'next/head';
 import { ParallaxBanner } from 'react-scroll-parallax';
 import { ParallaxBackgroundImage } from 'components/non-sitecore/ParallaxBackgroundImage';
+import { SearchMessage, useLocationSearch, telHref, useChosenLocation, useDictionary } from 'lib/rr-location';
 import { IconAccent } from 'components/non-sitecore/IconAccent';
 import { createPortal } from 'react-dom';
 import { UserCircle, X, Loader2, RotateCcw, Copy, Check } from 'lucide-react';
@@ -37,6 +38,7 @@ import { getCookieValueClientSide } from '@sitecore-content-sdk/analytics-core/u
 import { fetchProfileIdFromEdgeProxy } from '@sitecore-content-sdk/personalize/internal';
 import config from 'sitecore.config';
 import { clearSessionEvents, installSessionEventTracking, readSessionEvents, SESSION_EVENTS_CHANGED } from 'lib/session-event-log';
+import { LocationBar } from 'components/non-sitecore/LocationBar';
 import PreviewSearch from 'src/components/search/PreviewSearch';
 import { eyebrowConfig } from 'src/components/navigation/eyebrow-config';
 import client from 'src/lib/sitecore-client';
@@ -193,6 +195,16 @@ const importMap = [
     ]
   },
   {
+    module: 'lib/rr-location',
+    exports: [
+      { name: 'SearchMessage', value: SearchMessage },
+      { name: 'useLocationSearch', value: useLocationSearch },
+      { name: 'telHref', value: telHref },
+      { name: 'useChosenLocation', value: useChosenLocation },
+      { name: 'useDictionary', value: useDictionary },
+    ]
+  },
+  {
     module: 'components/non-sitecore/IconAccent',
     exports: [
       { name: 'IconAccent', value: IconAccent },
@@ -252,6 +264,12 @@ const importMap = [
       { name: 'installSessionEventTracking', value: installSessionEventTracking },
       { name: 'readSessionEvents', value: readSessionEvents },
       { name: 'SESSION_EVENTS_CHANGED', value: SESSION_EVENTS_CHANGED },
+    ]
+  },
+  {
+    module: 'components/non-sitecore/LocationBar',
+    exports: [
+      { name: 'LocationBar', value: LocationBar },
     ]
   },
   {

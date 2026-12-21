@@ -2,6 +2,7 @@
 
 import { AppPlaceholder, ComponentMap, ImageField, NextImage, useSitecore } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
+import { LocationBar } from 'components/non-sitecore/LocationBar';
 import { JSX } from 'react';
 
 export type HeaderProps = ComponentProps & {
@@ -74,6 +75,8 @@ export const RotoRooter = (props: HeaderProps): JSX.Element => {
             <AppPlaceholder name="header-right" rendering={props.rendering} page={page} componentMap={props.componentMap} />
           </div>
         </div>
+        {/* demo addition (not header-kit output): the location bar under the menu, see components/non-sitecore/LocationBar */}
+        <LocationBar />
       </div>
     </div>
   );

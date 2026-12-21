@@ -24,6 +24,7 @@ const lf = (l?: LinkField): LinkField => l ?? { value: {} };
  *  - RotoRooter: service cards (icon left, title, text, link), centre card enlarged, diagonal navy / lilac band.
  *  - RotoRooterVideos: video cards (poster image, play button drawn in code, title), list Link as the button below.
  *  - RotoRooterReviews: review cards (item image as the source logo, stars drawn in code, text, author), list Link below.
+ *  - RotoRooterReviewsLocal: the same cards without the background circles (location pages).
  */
 
 type JsonValue<T> = { jsonValue?: T };
@@ -333,14 +334,17 @@ export const RotoRooterVideos = (props: CardCarouselProps): JSX.Element => {
   );
 };
 
-export const RotoRooterReviews = (props: CardCarouselProps): JSX.Element => {
+/** Review cards; decor: the faint circles behind the cards (Home and service pages), left out on the location pages as live. */
+const Reviews = ({ props, decor }: { props: CardCarouselProps; decor: boolean }): JSX.Element => {
   const { ds, items, isEditing } = useData(props);
   if (!ds) return <Empty props={props} />;
   return (
     <Shell props={props} look="reviews">
       {/* the faint circles behind the cards, as on the live site: decoration drawn in code (an inline SVG image) */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="card-carousel__decor" src={REVIEWS_DECOR} alt="" aria-hidden="true" width={426} height={353} />
+      {decor && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="card-carousel__decor" src={REVIEWS_DECOR} alt="" aria-hidden="true" width={426} height={353} />
+      )}
       <div className="container">
         {(ds.title?.jsonValue?.value || isEditing) && (
           <h2 className="card-carousel__title">
@@ -368,3 +372,6 @@ export const RotoRooterReviews = (props: CardCarouselProps): JSX.Element => {
     </Shell>
   );
 };
+
+export const RotoRooterReviews = (props: CardCarouselProps): JSX.Element => <Reviews props={props} decor />;
+export const RotoRooterReviewsLocal = (props: CardCarouselProps): JSX.Element => <Reviews props={props} decor={false} />;

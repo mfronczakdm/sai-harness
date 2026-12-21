@@ -51,6 +51,7 @@ import * as Accordion from 'src/components/pagecontent/Accordion';
 import * as ProfileWidget from 'src/components/non-sitecore/ProfileWidget';
 import * as ProfileIdWidget from 'src/components/non-sitecore/ProfileIdWidget';
 import * as ParallaxBackgroundImage from 'src/components/non-sitecore/ParallaxBackgroundImage';
+import * as LocationBar from 'src/components/non-sitecore/LocationBar';
 import * as IconAccent from 'src/components/non-sitecore/IconAccent';
 import * as DottedAccent from 'src/components/non-sitecore/DottedAccent';
 import * as CountUp from 'src/components/non-sitecore/CountUp';
@@ -109,6 +110,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ProfileWidget', { ...ProfileWidget }],
   ['ProfileIdWidget', { ...ProfileIdWidget }],
   ['ParallaxBackgroundImage', { ...ParallaxBackgroundImage }],
+  ['LocationBar', { ...LocationBar }],
   ['IconAccent', { ...IconAccent }],
   ['DottedAccent', { ...DottedAccent }],
   ['CountUp', { ...CountUp }],

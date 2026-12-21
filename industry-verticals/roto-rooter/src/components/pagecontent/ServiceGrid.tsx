@@ -111,8 +111,11 @@ const Grid = ({ props, look }: { props: ServiceGridProps; look: 'grid' | 'stacke
   );
 };
 
-/** RotoRooterFaq: the items as an accordion (item Title = question, item Text = answer); native details/summary, no client state. */
-const Faq = ({ props }: { props: ServiceGridProps }): JSX.Element => {
+/**
+ * RotoRooterFaq: the items as an accordion (item Title = question, item Text = answer); native details/summary, no client state.
+ * open: every answer shown (the live city pages that list their FAQ open, without a Read More button).
+ */
+const Faq = ({ props, open = false }: { props: ServiceGridProps; open?: boolean }): JSX.Element => {
   const ds = props.fields?.data?.datasource;
   const id = props.params?.RenderingIdentifier;
   const isEditing = !!props.page?.mode?.isEditing;
@@ -137,7 +140,7 @@ const Faq = ({ props }: { props: ServiceGridProps }): JSX.Element => {
           </h2>
         )}
         {items.map((item) => (
-          <details key={item.id} className="rr-faq__item" open={isEditing}>
+          <details key={item.id} className="rr-faq__item" open={isEditing || open}>
             <summary className="rr-faq__q">
               <h3 className="rr-faq__q-text">
                 <Text field={item.title?.jsonValue} />
@@ -150,7 +153,7 @@ const Faq = ({ props }: { props: ServiceGridProps }): JSX.Element => {
           </details>
         ))}
         {/* "Read More" opens every answer (CSS :target on the section), drawn in code: no field */}
-        {!isEditing && items.length > 0 && (
+        {!isEditing && !open && items.length > 0 && (
           <a className="rr-faq__more-btn" href={`#${anchor}`}>
             Read More
           </a>
@@ -162,5 +165,6 @@ const Faq = ({ props }: { props: ServiceGridProps }): JSX.Element => {
 
 export const Default = (props: ServiceGridProps): JSX.Element => <Grid props={props} look="grid" />;
 export const RotoRooterFaq = (props: ServiceGridProps): JSX.Element => <Faq props={props} />;
+export const RotoRooterFaqOpen = (props: ServiceGridProps): JSX.Element => <Faq props={props} open />;
 export const RotoRooter = (props: ServiceGridProps): JSX.Element => <Grid props={props} look="grid" />;
 export const RotoRooterStacked = (props: ServiceGridProps): JSX.Element => <Grid props={props} look="stacked" />;

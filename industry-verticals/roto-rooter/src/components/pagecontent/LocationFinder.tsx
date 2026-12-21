@@ -4,6 +4,7 @@ import { JSX } from 'react';
 import { Field, LinkField, Link as ContentSdkLink, RichText, Text, useSitecore } from '@sitecore-content-sdk/nextjs';
 import { usePathname } from 'next/navigation';
 import { ComponentProps } from 'lib/component-props';
+import { SearchMessage, useLocationSearch } from 'lib/rr-location';
 
 /** A Link field that may be missing: render-safe empty value. */
 const lf = (l?: LinkField): LinkField => l ?? { value: {} };
@@ -44,6 +45,7 @@ const Arrow = (): JSX.Element => (
 const Finder = ({ props, look }: { props: LocationFinderProps; look: string }): JSX.Element => {
   const { page } = useSitecore();
   const pathname = usePathname() || '';
+  const { state, search } = useLocationSearch();
   const isEditing = !!page?.mode?.isEditing;
   const ds = props.fields?.data?.datasource;
   const id = props.params?.RenderingIdentifier;
@@ -95,7 +97,16 @@ const Finder = ({ props, look }: { props: LocationFinderProps; look: string }): 
               <Text field={ds.title?.jsonValue} />
             </h1>
             <RichText field={ds.text?.jsonValue} className="location-finder__text" />
-            <form className="location-finder__form" method="get" onSubmit={(e) => isEditing && e.preventDefault()}>
+            <form
+              className="location-finder__form"
+              method="get"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (isEditing) return;
+                const q = new FormData(e.currentTarget).get('zip');
+                search(String(q || ''));
+              }}
+            >
               <label className="location-finder__label" htmlFor={`zip-${ds.id}`}>
                 <Text field={ds.finderLabel?.jsonValue} />
               </label>
@@ -107,10 +118,11 @@ const Finder = ({ props, look }: { props: LocationFinderProps; look: string }): 
                   inputMode="text"
                   placeholder={ds.finderPlaceholder?.jsonValue?.value || ''}
                 />
-                <button type="submit">
+                <button type="submit" disabled={state.status === 'searching'}>
                   <Text field={ds.finderButtonText?.jsonValue} />
                 </button>
               </div>
+              <SearchMessage state={state} />
             </form>
             <div className="location-finder__list-head">
               <h2 className="location-finder__list-title">

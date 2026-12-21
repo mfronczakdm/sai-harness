@@ -3,6 +3,8 @@
 import { JSX } from 'react';
 import { Field, Text, RichText, Link, LinkField, useSitecore } from '@sitecore-content-sdk/nextjs';
 import Head from 'next/head';
+import { usePathname } from 'next/navigation';
+import { useChosenLocation } from 'lib/rr-location';
 
 interface Fields {
   Eyebrow: Field<string>;
@@ -211,10 +213,20 @@ export const RotoRooterRedBar = (props: HeadingCtaProps): JSX.Element => {
   const { page } = useSitecore();
   const isEditing = page.mode.isEditing;
   const f = props.fields ?? ({} as Fields);
+  // on the homepage, the visitor's chosen location (lib/rr-location) shows its own promo line (HomePromoLink)
+  const chosen = useChosenLocation();
+  const pathname = usePathname() || '';
+  const isHome = /^\/([a-z]{2}(-[a-z]{2})?)?\/?$/i.test(pathname);
+  const promo = !isEditing && isHome ? chosen?.promo : undefined;
   return (
     <div className={rrClass(props, 'redbar')} id={id ? id : undefined}>
       <div className="container">
-        {hasLink(f.Link) && !isEditing ? (
+        {promo?.href ? (
+          <a href={promo.href} className="rr-redbar-link">
+            {promo.text}
+            <RRChevron />
+          </a>
+        ) : hasLink(f.Link) && !isEditing ? (
           <Link field={f.Link} className="rr-redbar-link">
             {f.Link.value.text || f.Heading?.value}
             <RRChevron />

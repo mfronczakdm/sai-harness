@@ -438,13 +438,14 @@
 .location-details {
   padding: 2rem 0 3rem;
 
+  // the location title: one line across the row above the columns (live: 32px, sentence case)
   &__counties-title {
     display: inline-block;
-    max-width: 190px;
     font-family: var(--font-family-heading);
     font-weight: 700;
-    text-transform: uppercase;
-    font-size: 1rem;
+    text-transform: none;
+    font-size: 2rem;
+    line-height: 1.2;
     color: var(--text-colored);
     border-bottom: 1px solid var(--text-colored);
     padding-bottom: 0.5rem;
@@ -491,4 +492,15 @@
 
     dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
   }
+}
+
+// ZIP / city search message (Home hero finder and the Locations page).
+.rr-finder-msg {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+
+  &--searching { color: var(--v-text, #333); }
+  &--notfound,
+  &--error { color: var(--v-red, #da291c); }
 }

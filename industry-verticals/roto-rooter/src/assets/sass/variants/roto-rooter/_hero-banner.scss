@@ -82,6 +82,10 @@
 
   &--home .rr-hero__media { padding: 0 2rem; }
 
+  // The live hero starts right under the header's location bar: no generic component top margin.
+  &.component.rr-hero--home,
+  &.component.rr-hero--local { margin-top: 0; }
+
   &__finder {
     max-width: 32rem;
 

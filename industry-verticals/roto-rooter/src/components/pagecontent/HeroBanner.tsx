@@ -14,6 +14,7 @@ import {
   NextImage,
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
+import { SearchMessage, telHref, useChosenLocation, useLocationSearch } from 'lib/rr-location';
 import { IconAccent } from 'components/non-sitecore/IconAccent';
 import { DottedAccent } from 'components/non-sitecore/DottedAccent';
 
@@ -159,25 +160,50 @@ export const RotoRooterHome = (props: RRProps): JSX.Element => {
   const isEditing = page.mode.isEditing;
   const f = props.fields ?? {};
   const action = f.QuickOrderLink?.value?.href || '#';
+  // the visitor's chosen location (lib/rr-location): city title, local phone and Schedule Online replace the finder
+  const chosen = useChosenLocation();
+  const loc = isEditing ? null : chosen;
+  const { state, search } = useLocationSearch();
   return (
-    <Shell props={props} look="home">
+    <Shell props={props} look={loc ? 'home rr-hero--chosen' : 'home'}>
       <div className="container rr-hero__row">
         <div className="rr-hero__media">
           <NextImage field={f.Image} className="rr-hero__img" width={655} height={444} priority />
         </div>
         <div className="rr-hero__content">
-          <h1 className="rr-hero__title">
-            <Text field={f.Title} />
-          </h1>
+          <h1 className="rr-hero__title">{loc?.heroTitle ? loc.heroTitle : <Text field={f.Title} />}</h1>
           {(has(f.Tagline) || isEditing) && (
             <p className="rr-hero__tagline">
               <Text field={f.Tagline} />
             </p>
           )}
-          <PhoneLink link={f.Cta1} isEditing={isEditing} />
+          {loc?.phone ? (
+            <a className="rr-hero__phone" href={telHref(loc.phone)}>
+              {loc.phone}
+            </a>
+          ) : (
+            <PhoneLink link={f.Cta1} isEditing={isEditing} />
+          )}
           {(has(f.Text) || isEditing) && <RichText field={f.Text} className="rr-hero__text" />}
-          {(has(f.QuickOrderTitle) || isEditing) && (
-            <form className="rr-hero__finder" action={action} method="get">
+          {loc?.booking?.href && (
+            <div className="rr-hero__actions">
+              <a href={loc.booking.href} className="rr-btn rr-btn--navy rr-hero__schedule">
+                {loc.booking.text}
+                <CalendarIcon />
+              </a>
+            </div>
+          )}
+          {!loc && (has(f.QuickOrderTitle) || isEditing) && (
+            <form
+              className="rr-hero__finder"
+              action={action}
+              method="get"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (isEditing) return;
+                search(String(new FormData(e.currentTarget).get('q') || ''));
+              }}
+            >
               <label className="rr-hero__finder-label" htmlFor={`${props.params?.RenderingIdentifier || 'hero'}-zip`}>
                 <Text field={f.QuickOrderTitle} />
               </label>
@@ -189,10 +215,15 @@ export const RotoRooterHome = (props: RRProps): JSX.Element => {
                   placeholder={f.QuickOrderText?.value || ''}
                   aria-label={f.QuickOrderText?.value || 'ZIP'}
                 />
-                <button type="submit" aria-label={f.QuickOrderLink?.value?.text || 'Find'}>
+                <button
+                  type="submit"
+                  aria-label={f.QuickOrderLink?.value?.text || 'Find'}
+                  disabled={state.status === 'searching'}
+                >
                   <Chevron size={22} />
                 </button>
               </div>
+              <SearchMessage state={state} />
               {isEditing && (
                 <div className="rr-hero__edit-fields">
                   <Text field={f.QuickOrderText} />

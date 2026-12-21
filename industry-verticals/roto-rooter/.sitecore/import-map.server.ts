@@ -10,6 +10,7 @@ import {
 import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
 import { Link, NextImage, RichText, Text, AppPlaceholder } from '@sitecore-content-sdk/nextjs';
 import componentMap from '.sitecore/component-map';
+import { RememberLocation } from 'lib/rr-location';
 
 const importMap = [
   {
@@ -34,6 +35,12 @@ const importMap = [
     module: '.sitecore/component-map',
     exports: [
       { name: 'default', value: componentMap },
+    ]
+  },
+  {
+    module: 'lib/rr-location',
+    exports: [
+      { name: 'RememberLocation', value: RememberLocation },
     ]
   }
 ] as ImportEntry[];
