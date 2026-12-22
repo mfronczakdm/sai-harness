@@ -16,7 +16,7 @@ export const eyebrowConfig: {
     },
     {
       "label": "Resources",
-      "href": "/resources"
+      "href": "/blog"
     }
   ],
   "phone": null,

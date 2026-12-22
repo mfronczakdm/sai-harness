@@ -31,6 +31,7 @@ import { ParallaxBackgroundImage } from 'components/non-sitecore/ParallaxBackgro
 import { SearchMessage, useLocationSearch, telHref, useChosenLocation, useDictionary } from 'lib/rr-location';
 import { IconAccent } from 'components/non-sitecore/IconAccent';
 import { createPortal } from 'react-dom';
+import { TopicArt } from 'components/non-sitecore/TopicArt';
 import { UserCircle, X, Loader2, RotateCcw, Copy, Check } from 'lucide-react';
 import { personalize } from '@sitecore-content-sdk/personalize';
 import { ProfileIdWidget } from 'components/non-sitecore/ProfileIdWidget';
@@ -214,6 +215,12 @@ const importMap = [
     module: 'react-dom',
     exports: [
       { name: 'createPortal', value: createPortal },
+    ]
+  },
+  {
+    module: 'components/non-sitecore/TopicArt',
+    exports: [
+      { name: 'TopicArt', value: TopicArt },
     ]
   },
   {

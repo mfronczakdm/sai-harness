@@ -34,6 +34,7 @@ import * as HeroBanner from 'src/components/pagecontent/HeroBanner';
 import * as Hero from 'src/components/pagecontent/Hero';
 import * as HeadingCta from 'src/components/pagecontent/HeadingCta';
 import * as FourColumnCta from 'src/components/pagecontent/FourColumnCta';
+import * as FloAssistant from 'src/components/pagecontent/FloAssistant';
 import * as FiveColumnCta from 'src/components/pagecontent/FiveColumnCta';
 import * as Features from 'src/components/pagecontent/Features';
 import * as DocumentsList from 'src/components/pagecontent/DocumentsList';
@@ -93,6 +94,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['Hero', { ...Hero }],
   ['HeadingCta', { ...HeadingCta }],
   ['FourColumnCta', { ...FourColumnCta }],
+  ['FloAssistant', { ...FloAssistant }],
   ['FiveColumnCta', { ...FiveColumnCta }],
   ['Features', { ...Features }],
   ['DocumentsList', { ...DocumentsList }],

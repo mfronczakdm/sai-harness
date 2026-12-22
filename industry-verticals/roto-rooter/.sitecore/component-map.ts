@@ -37,6 +37,7 @@ import * as HeroBanner from 'src/components/pagecontent/HeroBanner';
 import * as Hero from 'src/components/pagecontent/Hero';
 import * as HeadingCta from 'src/components/pagecontent/HeadingCta';
 import * as FourColumnCta from 'src/components/pagecontent/FourColumnCta';
+import * as FloAssistant from 'src/components/pagecontent/FloAssistant';
 import * as FiveColumnCta from 'src/components/pagecontent/FiveColumnCta';
 import * as Features from 'src/components/pagecontent/Features';
 import * as DocumentsList from 'src/components/pagecontent/DocumentsList';
@@ -51,6 +52,7 @@ import * as ArticleList from 'src/components/pagecontent/ArticleList';
 import * as ArticleDetails from 'src/components/pagecontent/ArticleDetails';
 import * as AppPromo from 'src/components/pagecontent/AppPromo';
 import * as Accordion from 'src/components/pagecontent/Accordion';
+import * as TopicArt from 'src/components/non-sitecore/TopicArt';
 import * as ProfileWidget from 'src/components/non-sitecore/ProfileWidget';
 import * as ProfileIdWidget from 'src/components/non-sitecore/ProfileIdWidget';
 import * as ParallaxBackgroundImage from 'src/components/non-sitecore/ParallaxBackgroundImage';
@@ -100,6 +102,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['Hero', { ...Hero, componentType: 'client' }],
   ['HeadingCta', { ...HeadingCta, componentType: 'client' }],
   ['FourColumnCta', { ...FourColumnCta, componentType: 'client' }],
+  ['FloAssistant', { ...FloAssistant, componentType: 'client' }],
   ['FiveColumnCta', { ...FiveColumnCta, componentType: 'client' }],
   ['Features', { ...Features, componentType: 'client' }],
   ['DocumentsList', { ...DocumentsList, componentType: 'client' }],
@@ -114,6 +117,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ArticleDetails', { ...ArticleDetails, componentType: 'client' }],
   ['AppPromo', { ...AppPromo, componentType: 'client' }],
   ['Accordion', { ...Accordion, componentType: 'client' }],
+  ['TopicArt', { ...TopicArt }],
   ['ProfileWidget', { ...ProfileWidget, componentType: 'client' }],
   ['ProfileIdWidget', { ...ProfileIdWidget, componentType: 'client' }],
   ['ParallaxBackgroundImage', { ...ParallaxBackgroundImage, componentType: 'client' }],

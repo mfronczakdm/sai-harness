@@ -283,6 +283,18 @@ components:
       - click to open items
     fieldCount: 1
 
+  - id: article-details
+    name: "ArticleDetails"
+    kind: context
+    category: Articles
+    file: src/components/pagecontent/ArticleDetails.tsx
+    variants: [Default, Simple]
+    visualKeywords:
+      - article or blog post body
+      - title, excerpt, rich text body
+    variantSelectionHints:
+      Default: "article page: hero, title, body"
+      Simple: "article body without the hero"
   - id: article-list
     name: "ArticleList"
     kind: list

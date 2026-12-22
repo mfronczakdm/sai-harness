@@ -28,9 +28,10 @@
     "start": "cross-env-shell NODE_ENV=production npm-run-all --serial build next:start"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
     "@sitecore-content-sdk/analytics-core": "^2.1.2",
-    "@sitecore-content-sdk/core": "^2.1.4",
     "@sitecore-content-sdk/content": "^2.3.0",
+    "@sitecore-content-sdk/core": "^2.1.4",
     "@sitecore-content-sdk/events": "^2.1.2",
     "@sitecore-content-sdk/nextjs": "^2.5.1",
     "@sitecore-content-sdk/personalize": "2.1.0",
