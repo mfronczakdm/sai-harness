@@ -107,6 +107,23 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
+  'water heaters': {
+    bg: '#fdf0ee',
+    draw: (
+      <>
+        <path d="M82 24 v-10 M118 24 v-10" stroke={NAVY} strokeWidth="6" strokeLinecap="round" />
+        <rect x="70" y="22" width="60" height="96" rx="14" fill="#fff" stroke={NAVY} strokeWidth="4" />
+        <rect x="70" y="40" width="60" height="5" fill={NAVY} opacity="0.15" />
+        <circle cx="100" cy="66" r="11" fill="none" stroke={NAVY} strokeWidth="3" />
+        <path d="M100 66 l6 -6" stroke={RED} strokeWidth="3" strokeLinecap="round" />
+        <rect x="88" y="96" width="24" height="14" rx="3" fill={NAVY} />
+        <path d="M100 108 q-6 -6 0 -12 q6 6 0 12 z" fill={RED} />
+        <path d="M150 50 q6 -8 0 -16 M160 56 q6 -8 0 -16" fill="none" stroke={RED} strokeWidth="3" strokeLinecap="round" opacity="0.6" />
+        <rect x="74" y="118" width="8" height="10" fill={NAVY} />
+        <rect x="118" y="118" width="8" height="10" fill={NAVY} />
+      </>
+    ),
+  },
 };
 
 export const topicKey = (topic?: string): string => {
