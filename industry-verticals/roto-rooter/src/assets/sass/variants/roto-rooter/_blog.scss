@@ -539,6 +539,41 @@ $rr-soft: #f4f6fa;
 
     &__quick { display: flex; flex-wrap: wrap; gap: 0.4rem; .rr-chip { font-size: 0.85rem; } }
 
+    &__local {
+      width: 92%;
+      overflow: hidden;
+      border: 1px solid rgba($rr-navy, 0.15);
+      border-radius: 10px;
+      background: #fff;
+    }
+    &__local-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      background: $rr-navy;
+      color: #fff;
+      text-decoration: none;
+      svg { flex: none; width: 14px; height: 18px; color: $rr-red; }
+      span { display: flex; flex-direction: column; line-height: 1.2; }
+      strong { font-size: 0.9rem; }
+      em { font-size: 0.75rem; font-style: normal; opacity: 0.8; }
+    }
+    &__advisory {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.65rem 0.8rem;
+      border-left: 4px solid $rr-red;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      color: #2b2f3a;
+      & + & { border-top: 1px solid rgba($rr-navy, 0.1); }
+      strong { color: $rr-navy; }
+    }
+    &__advisory-tag { color: $rr-red; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    &__advisory-link { color: $rr-red; font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } }
+
     &__cards { display: flex; flex-direction: column; gap: 0.4rem; width: 88%; }
 
     &__card {

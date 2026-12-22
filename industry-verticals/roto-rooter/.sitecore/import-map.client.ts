@@ -13,12 +13,14 @@ import { useEffect, useState, Suspense, useCallback, useMemo, useRef } from 'rea
 import React from 'react';
 import { getSiteThemeClass } from 'lib/site-theme';
 import { Text, useSitecore, NextImage, Link, RichText, Placeholder, withDatasourceCheck, Image as Image_8a80e63291fea86e0744df19113dc44bec187216, AppPlaceholder, CdpHelper } from '@sitecore-content-sdk/nextjs';
-import { useParams, useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { useParams, useSearchParams, usePathname, useRouter } from 'next/navigation';
 import { DEFAULT_LANGUAGE, LOCALE_COOKIE, SITE_LANGUAGES, findLanguage, sameLocale } from 'src/i18n/languages';
-import Image from 'next/image';
+import NextLink from 'next/link';
 import { useInfiniteSearch, useSuggest, useSearch } from '@sitecore-content-sdk/nextjs/search';
+import { TopicArt } from 'components/non-sitecore/TopicArt';
+import { RR_SEARCH_INDEX_ID } from 'lib/rr-search';
+import Image from 'next/image';
 import { DEFAULT_IMG_URL } from 'src/_data/customizations';
-import Link_a258c208ba01265ca0aa9c7abae745cc7141aa63 from 'next/link';
 import useVisibility from 'src/hooks/useVisibility';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectCoverflow, Pagination, Navigation } from 'swiper/modules';
@@ -31,8 +33,7 @@ import { ParallaxBackgroundImage } from 'components/non-sitecore/ParallaxBackgro
 import { SearchMessage, useLocationSearch, telHref, useChosenLocation, useDictionary } from 'lib/rr-location';
 import { IconAccent } from 'components/non-sitecore/IconAccent';
 import { createPortal } from 'react-dom';
-import { rrTrack } from 'lib/rr-demo-activity';
-import { TopicArt } from 'components/non-sitecore/TopicArt';
+import { demoGeo, rrTrack } from 'lib/rr-demo-activity';
 import { UserCircle, X, Loader2, RotateCcw, Copy, Check } from 'lucide-react';
 import { personalize } from '@sitecore-content-sdk/personalize';
 import { ProfileIdWidget } from 'components/non-sitecore/ProfileIdWidget';
@@ -93,8 +94,8 @@ const importMap = [
     exports: [
       { name: 'useParams', value: useParams },
       { name: 'useSearchParams', value: useSearchParams },
-      { name: 'useRouter', value: useRouter },
       { name: 'usePathname', value: usePathname },
+      { name: 'useRouter', value: useRouter },
     ]
   },
   {
@@ -108,9 +109,9 @@ const importMap = [
     ]
   },
   {
-    module: 'next/image',
+    module: 'next/link',
     exports: [
-      { name: 'default', value: Image },
+      { name: 'default', value: NextLink },
     ]
   },
   {
@@ -122,15 +123,27 @@ const importMap = [
     ]
   },
   {
-    module: 'src/_data/customizations',
+    module: 'components/non-sitecore/TopicArt',
     exports: [
-      { name: 'DEFAULT_IMG_URL', value: DEFAULT_IMG_URL },
+      { name: 'TopicArt', value: TopicArt },
     ]
   },
   {
-    module: 'next/link',
+    module: 'lib/rr-search',
     exports: [
-      { name: 'default', value: Link_a258c208ba01265ca0aa9c7abae745cc7141aa63 },
+      { name: 'RR_SEARCH_INDEX_ID', value: RR_SEARCH_INDEX_ID },
+    ]
+  },
+  {
+    module: 'next/image',
+    exports: [
+      { name: 'default', value: Image },
+    ]
+  },
+  {
+    module: 'src/_data/customizations',
+    exports: [
+      { name: 'DEFAULT_IMG_URL', value: DEFAULT_IMG_URL },
     ]
   },
   {
@@ -221,13 +234,8 @@ const importMap = [
   {
     module: 'lib/rr-demo-activity',
     exports: [
+      { name: 'demoGeo', value: demoGeo },
       { name: 'rrTrack', value: rrTrack },
-    ]
-  },
-  {
-    module: 'components/non-sitecore/TopicArt',
-    exports: [
-      { name: 'TopicArt', value: TopicArt },
     ]
   },
   {

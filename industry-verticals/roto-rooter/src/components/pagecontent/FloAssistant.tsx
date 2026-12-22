@@ -7,7 +7,7 @@ import NextLink from 'next/link';
 import { ComponentProps } from 'lib/component-props';
 import { useChosenLocation, useDictionary } from 'lib/rr-location';
 import { getSiteThemeClass } from 'lib/site-theme';
-import { rrTrack } from 'lib/rr-demo-activity';
+import { demoGeo, rrTrack } from 'lib/rr-demo-activity';
 
 /**
  * FLO: the Roto-Rooter AI assistant, placed once in the Footer partial design so it is on every page.
@@ -32,7 +32,9 @@ type FloAssistantProps = ComponentProps & { fields: Fields };
 
 type Card = { title: string; url: string; topic?: string; contentType?: string; readTime?: string };
 type Action = { kind: 'call' | 'schedule' | 'link'; label: string; href: string };
-type Msg = { role: 'user' | 'assistant'; text: string; cards?: Card[]; actions?: Action[] };
+type Advisory = { headline: string; message: string; link?: { href: string; text?: string } };
+type Local = { city: string; state: string; phone: string; page: string; source: 'question' | 'chosen' | 'nearby'; advisories: Advisory[] };
+type Msg = { role: 'user' | 'assistant'; text: string; cards?: Card[]; actions?: Action[]; local?: Local };
 
 const STORE = 'rr_flo_chat';
 
@@ -109,12 +111,16 @@ export const Default = (props: FloAssistantProps): JSX.Element => {
               scheduleUrl: t('LocationBarScheduleUrl', '/schedule-service'),
               findUrl: t('LocationBarFindUrl', '/locations'),
               location: loc,
+              demoGeo: demoGeo(),
             },
           }),
         });
         if (!res.ok) throw new Error(String(res.status));
-        const data = (await res.json()) as { reply: string; cards?: Card[]; actions?: Action[] };
-        setMsgs((m) => [...m, { role: 'assistant', text: data.reply, cards: data.cards, actions: data.actions }]);
+        const data = (await res.json()) as { reply: string; cards?: Card[]; actions?: Action[]; local?: Local };
+        setMsgs((m) => [
+          ...m,
+          { role: 'assistant', text: data.reply, cards: data.cards, actions: data.actions, local: data.local },
+        ]);
       } catch {
         setMsgs((m) => [
           ...m,
@@ -225,6 +231,41 @@ export const Default = (props: FloAssistantProps): JSX.Element => {
             {msgs.map((m, i) => (
               <div key={i} className={`rr-flo__turn rr-flo__turn--${m.role}`}>
                 <div className={`rr-flo__msg rr-flo__msg--${m.role === 'user' ? 'user' : 'bot'}`}>{m.text}</div>
+                {m.local && (
+                  <div className="rr-flo__local">
+                    <NextLink href={m.local.page || '#'} className="rr-flo__local-head">
+                      <svg viewBox="0 0 16 20" aria-hidden="true">
+                        <path d="M8 0a8 8 0 018 8c0 6-8 12-8 12S0 14 0 8a8 8 0 018-8z" fill="currentColor" />
+                        <circle cx="8" cy="8" r="3" fill="#fff" />
+                      </svg>
+                      <span>
+                        <strong>
+                          Roto-Rooter {m.local.city}, {m.local.state}
+                        </strong>
+                        <em>
+                          {m.local.source === 'chosen'
+                            ? t('FloLocalChosen', 'Your location')
+                            : m.local.source === 'question'
+                              ? t('FloLocalZip', 'Serves your ZIP')
+                              : t('FloLocalNear', 'Near you')}{' '}
+                          · {m.local.phone}
+                        </em>
+                      </span>
+                    </NextLink>
+                    {m.local.advisories.map((a) => (
+                      <div key={a.headline} className="rr-flo__advisory">
+                        <span className="rr-flo__advisory-tag">{t('FloLocalAdvisory', 'Local advisory')}</span>
+                        <strong>{a.headline}</strong>
+                        <span>{a.message}</span>
+                        {a.link?.href && (
+                          <NextLink href={a.link.href} className="rr-flo__advisory-link">
+                            {a.link.text || t('FloLearnMore', 'Learn more')} ›
+                          </NextLink>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {!!m.cards?.length && (
                   <div className="rr-flo__cards">
                     {m.cards.map((c) => (

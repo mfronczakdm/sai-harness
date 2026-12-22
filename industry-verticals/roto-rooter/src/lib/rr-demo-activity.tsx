@@ -18,6 +18,21 @@ import { usePathname } from 'next/navigation';
  */
 
 const KEY = 'rr-demo-as';
+const GEO_KEY = 'rr-demo-geo';
+/** Where a demo identity "is" (the sample customer's ZIP), so FLO answers locally without a ZIP in the question. */
+const DEMO_GEO: Record<string, string> = { 'frank-thomas': '45211' };
+
+/**
+ * Demo stand-in for IP geolocation (R24): on the deployed site FLO reads Vercel's geo headers; localhost has none, so
+ * ?demoGeo=<zip> (or a demo identity above) supplies the visitor's ZIP. ?demoGeo=off clears it.
+ */
+export function demoGeo(): string | undefined {
+  try {
+    return localStorage.getItem(GEO_KEY) || undefined;
+  } catch {
+    return undefined;
+  }
+}
 const endpoint = () => (process.env.NEXT_PUBLIC_SERVICE_APP_URL || '').replace(/\/+$/, '');
 
 function customer(): string | null {
@@ -43,12 +58,25 @@ export default function DemoActivityTracker() {
   const pathname = usePathname();
 
   // ?demoAs=<customer> starts the demo identity; ?demoAs=off clears it.
+  // ?demoGeo=<zip> sets the simulated visitor location; ?demoGeo=off clears it.
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get('demoAs');
-    if (p === null) return;
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get('demoAs');
+    const g = params.get('demoGeo');
     try {
-      if (p === '' || p === 'off') localStorage.removeItem(KEY);
-      else if (/^[a-z0-9-]{2,40}$/.test(p)) localStorage.setItem(KEY, p);
+      if (p !== null) {
+        if (p === '' || p === 'off') {
+          localStorage.removeItem(KEY);
+          if (g === null) localStorage.removeItem(GEO_KEY);
+        } else if (/^[a-z0-9-]{2,40}$/.test(p)) {
+          localStorage.setItem(KEY, p);
+          if (g === null && DEMO_GEO[p]) localStorage.setItem(GEO_KEY, DEMO_GEO[p]);
+        }
+      }
+      if (g !== null) {
+        if (/^\d{5}$/.test(g)) localStorage.setItem(GEO_KEY, g);
+        else localStorage.removeItem(GEO_KEY);
+      }
     } catch { /* storage blocked */ }
   }, []);
 

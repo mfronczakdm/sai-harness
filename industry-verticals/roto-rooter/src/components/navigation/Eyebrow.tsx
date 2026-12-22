@@ -9,6 +9,7 @@ import {
 import { ComponentProps } from 'lib/component-props';
 import { JSX, useEffect, useRef, useState } from 'react';
 import PreviewSearch from '../search/PreviewSearch';
+import { RR_SEARCH_INDEX_ID } from 'lib/rr-search';
 import { eyebrowConfig } from './eyebrow-config';
 
 export type EyebrowProps = ComponentProps & {
@@ -232,7 +233,7 @@ export const RotoRooter = (props: EyebrowProps): JSX.Element => {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mx-auto max-w-[1200px]">
-              <PreviewSearch isOpen={isSearchOpen} setIsSearchOpen={setIsSearchOpen} />
+              <PreviewSearch isOpen={isSearchOpen} setIsSearchOpen={setIsSearchOpen} searchIndexId={RR_SEARCH_INDEX_ID} />
             </div>
           </div>
         </>

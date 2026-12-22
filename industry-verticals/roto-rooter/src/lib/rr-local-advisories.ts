@@ -1,0 +1,98 @@
+import client from 'lib/sitecore-client';
+import { siteRootPath } from 'lib/rr-locations-server';
+
+/**
+ * Local advisories (site Data/Local Advisories, template Project/RotoRooter/Components/Local Advisory): short,
+ * governed messages a branch publishes for its own area (a freeze watch, a water heater offer, hard-water advice).
+ * Each one points at a Location Details record (Droptree) and lists the Keywords it applies to. FLO shows the ones
+ * for the visitor's location that fit their question. Effective From / To, when set, limit when it shows.
+ */
+
+export type LocalAdvisory = { headline: string; message: string; link?: { href: string; text?: string } };
+
+type Row = { city: string; state: string; keywords: string[]; from?: number; to?: number } & LocalAdvisory;
+
+const QUERY = /* GraphQL */ `
+  query RRLocalAdvisories($path: String!, $language: String!) {
+    item(path: $path, language: $language) {
+      children(first: 50) {
+        results {
+          fields(ownFields: true) {
+            name
+            jsonValue
+          }
+        }
+      }
+    }
+  }
+`;
+
+const TTL = 60 * 1000;
+const cache = new Map<string, { at: number; rows: Row[] }>();
+
+/** Sitecore datetime "20261222T000000Z" (or ISO) → epoch ms; empty or the 0001 min date → undefined. */
+const when = (v: unknown): number | undefined => {
+  if (typeof v !== 'string' || !v || v.startsWith('0001')) return undefined;
+  const m = v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/);
+  const t = m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : Date.parse(v);
+  return Number.isNaN(t) ? undefined : t;
+};
+
+async function rows(site: string, language: string): Promise<Row[]> {
+  const key = `${site}|${language}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < TTL) return hit.rows;
+  const root = await siteRootPath(site);
+  if (!root) return [];
+  type Child = { fields?: { name?: string; jsonValue?: Record<string, unknown> | null }[] };
+  const data = await client.getData<{ item?: { children?: { results?: Child[] } } }>(QUERY, {
+    path: `${root}/Data/Local Advisories`,
+    language,
+  });
+  const out: Row[] = [];
+  for (const child of data?.item?.children?.results ?? []) {
+    const by = new Map((child.fields ?? []).map((f) => [f.name ?? '', f.jsonValue ?? null]));
+    const text = (n: string) => {
+      const v = by.get(n)?.value;
+      return typeof v === 'string' ? v.trim() : '';
+    };
+    const loc = by.get('Location') as { fields?: Record<string, { value?: string }> } | null;
+    const linkVal = (by.get('Link')?.value ?? {}) as { href?: string; url?: string; text?: string };
+    const href = linkVal.href || linkVal.url || '';
+    const row: Row = {
+      headline: text('Headline'),
+      message: text('Message'),
+      link: href ? { href, text: linkVal.text || undefined } : undefined,
+      city: (loc?.fields?.City?.value || '').toLowerCase(),
+      state: (loc?.fields?.State?.value || '').toLowerCase(),
+      keywords: text('Keywords').toLowerCase().split(/[,;]+/).map((k) => k.trim()).filter(Boolean),
+      from: when(by.get('Effective From')?.value),
+      to: when(by.get('Effective To')?.value),
+    };
+    if (row.headline && row.city) out.push(row);
+  }
+  cache.set(key, { at: Date.now(), rows: out });
+  return out;
+}
+
+/** The advisories of one location that fit the question, best match first (none when nothing fits). */
+export async function advisoriesFor(
+  city: string,
+  state: string,
+  question: string,
+  site: string,
+  language: string,
+  max = 2
+): Promise<LocalAdvisory[]> {
+  const q = ` ${question.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ')} `;
+  const now = Date.now();
+  const all = await rows(site, language).catch(() => [] as Row[]);
+  return all
+    .filter((r) => r.city === city.toLowerCase() && (!state || !r.state || r.state === state.toLowerCase()))
+    .filter((r) => (!r.from || r.from <= now) && (!r.to || r.to >= now))
+    .map((r) => ({ r, score: r.keywords.filter((k) => q.includes(` ${k}`)).length }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, max)
+    .map(({ r }) => ({ headline: r.headline, message: r.message, link: r.link }));
+}

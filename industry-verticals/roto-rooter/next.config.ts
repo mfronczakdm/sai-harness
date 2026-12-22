@@ -34,6 +34,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Public reference data (public/us-states.json) may be fetched by forms or tools on other origins.
+  headers: async () => [
+    {
+      source: '/us-states.json',
+      headers: [
+        { key: 'Access-Control-Allow-Origin', value: '*' },
+        { key: 'Cache-Control', value: 'public, max-age=3600' },
+      ],
+    },
+  ],
+
   // use this configuration to serve the sitemap.xml and robots.txt files from the API route handlers
   rewrites: async () => {
     return [

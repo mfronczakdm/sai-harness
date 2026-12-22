@@ -39,9 +39,13 @@ const PAGES = /* GraphQL */ `
 `;
 
 const ARTICLES = /* GraphQL */ `
-  query RRArticles($path: String!, $language: String!) {
+  query RRArticles($path: String!, $language: String!, $after: String) {
     item(path: $path, language: $language) {
-      children(first: 20) {
+      children(first: 20, after: $after) {
+        pageInfo {
+          hasNext
+          endCursor
+        }
         results {
           url {
             path
@@ -77,12 +81,25 @@ export async function siteIndex(site: string, language: string): Promise<IndexEn
 
   type PageRow = { name?: string; url?: { path?: string }; title?: { value?: string } };
   type ArticleRow = { url?: { path?: string }; fields?: { name?: string; jsonValue?: { value?: unknown } }[] };
-  const [pages, articles] = await Promise.all([
+  type ArticlePage = {
+    item?: { children?: { pageInfo?: { hasNext?: boolean; endCursor?: string }; results?: ArticleRow[] } };
+  };
+  // The blog holds more than one page of children (20 per page keeps the Edge query simple enough): follow the cursor.
+  const allArticles = async (): Promise<ArticleRow[]> => {
+    const out: ArticleRow[] = [];
+    let after: string | undefined;
+    for (let i = 0; i < 10; i++) {
+      const page = await client.getData<ArticlePage>(ARTICLES, { path: `${root}/Home/blog`, language, after });
+      out.push(...(page?.item?.children?.results ?? []));
+      const info = page?.item?.children?.pageInfo;
+      if (!info?.hasNext || !info.endCursor) break;
+      after = info.endCursor;
+    }
+    return out;
+  };
+  const [pages, articleRows] = await Promise.all([
     client.getData<{ item?: { children?: { results?: PageRow[] } } }>(PAGES, { path: `${root}/Home`, language }),
-    client.getData<{ item?: { children?: { results?: ArticleRow[] } } }>(ARTICLES, {
-      path: `${root}/Home/blog`,
-      language,
-    }),
+    allArticles(),
   ]);
 
   const entries: IndexEntry[] = [];
@@ -96,7 +113,7 @@ export async function siteIndex(site: string, language: string): Promise<IndexEn
       text: '',
     });
   }
-  for (const a of articles?.item?.children?.results ?? []) {
+  for (const a of articleRows) {
     const url = a.url?.path;
     if (!url) continue;
     const by = new Map((a.fields ?? []).map((f) => [f.name ?? '', f.jsonValue?.value]));

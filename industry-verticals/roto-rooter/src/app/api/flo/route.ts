@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
 import scConfig from 'sitecore.config';
 import { findLocation, FoundLocation } from 'lib/rr-locations-server';
-import { entryText, searchIndex, SearchHit, siteIndex } from 'lib/rr-site-index';
+import { entryText, IndexEntry, searchIndex, SearchHit, siteIndex } from 'lib/rr-site-index';
+import { advisoriesFor, LocalAdvisory } from 'lib/rr-local-advisories';
 
 /**
  * POST /api/flo: the FLO assistant (FloAssistant component, footer partial design).
@@ -12,6 +13,10 @@ import { entryText, searchIndex, SearchHit, siteIndex } from 'lib/rr-site-index'
  * page). FLO never books by itself: it hands the visitor the booking link or the phone number.
  * Without a credential, FLO is a site search assistant: intent rules (emergency, schedule, location) plus the same
  * site search.
+ *
+ * Local answers: FLO works out the visitor's Roto-Rooter location (a ZIP in the question, else the location chosen on
+ * the site, else the demo override `demoGeo`, else Vercel's IP geolocation headers) and answers with that branch's
+ * phone and booking link plus the Local Advisories (Sitecore content, Data/Local Advisories) that fit the question.
  */
 
 export const dynamic = 'force-dynamic';
@@ -22,13 +27,27 @@ type Ctx = {
   scheduleUrl?: string;
   findUrl?: string;
   location?: { city?: string; state?: string; phone?: string; page?: string; booking?: { href: string } } | null;
+  /** Demo stand-in for IP geolocation on localhost (?demoGeo=<zip> or a demo identity): a 5-digit ZIP. */
+  demoGeo?: string;
 };
+type LocalSource = 'question' | 'chosen' | 'nearby';
+type Local = {
+  city: string;
+  state: string;
+  phone: string;
+  page: string;
+  booking?: string;
+  source: LocalSource;
+  advisories: LocalAdvisory[];
+};
+type Near = { loc: FoundLocation; source: LocalSource } | null;
 type Action = { kind: 'call' | 'schedule' | 'link'; label: string; href: string };
 type FloReply = {
   reply: string;
   cards: SearchHit[];
   actions: Action[];
   location?: FoundLocation;
+  local?: Local;
   mode: 'ai' | 'search';
 };
 
@@ -37,7 +56,7 @@ const MAX_STEPS = 6;
 
 const telHref = (phone: string) => `tel:${phone.replace(/[^0-9+]/g, '')}`;
 
-const EMERGENCY = /\b(emergenc\w*|flood\w*|burst|sewage|sewer back\w*|overflow\w*|gas leak|no water|water everywhere|leaking through|ceiling)\b/i;
+const EMERGENCY = /\b(emergenc\w*|flood\w*|burst\w*|frozen|freez\w*|cracked pipe|pipe (cracked|split)|sewage|sewer back\w*|overflow\w*|gas leak|no water|water everywhere|leaking through|ceiling)\b/i;
 const SCHEDULE = /\b(schedul\w*|book\w*|appointment|send (a|someone)|technician|plumber (out|over)|come out)\b/i;
 const LOCATE = /\b(near me|nearby|local|location|in my area|zip)\b|\b\d{5}\b/i;
 
@@ -56,20 +75,69 @@ const compact = (a: (Action | undefined)[]) => {
   return a.filter((x): x is Action => !!x && !seen.has(x.href) && !!seen.add(x.href));
 };
 
+/* ---------------------------------------------------------------- the visitor's location and local advisories */
+
+async function resolveLocation(req: NextRequest, ctx: Ctx, question: string, site: string, language: string): Promise<Near> {
+  const find = (q: string) => findLocation(q, site, language).catch(() => null);
+  if (/\b\d{5}\b/.test(question)) {
+    const loc = await find(question);
+    if (loc) return { loc, source: 'question' };
+  }
+  if (ctx.location?.city) {
+    const loc = await find(`${ctx.location.city}, ${ctx.location.state || ''}`);
+    if (loc) return { loc, source: 'chosen' };
+  }
+  if (ctx.demoGeo && /^\d{5}$/.test(ctx.demoGeo)) {
+    const loc = await find(ctx.demoGeo);
+    if (loc) return { loc, source: 'nearby' };
+  }
+  // Vercel sets these on deployed sites (absent on localhost).
+  const zip = req.headers.get('x-vercel-ip-postal-code') || '';
+  const city = decodeURIComponent(req.headers.get('x-vercel-ip-city') || '');
+  const region = req.headers.get('x-vercel-ip-country-region') || '';
+  const loc = (/^\d{5}$/.test(zip) ? await find(zip) : null) ?? (city ? await find(`${city}, ${region}`) : null);
+  return loc ? { loc, source: 'nearby' } : null;
+}
+
+async function localFor(near: NonNullable<Near>, question: string, site: string, language: string): Promise<Local> {
+  const { loc, source } = near;
+  return {
+    city: loc.city,
+    state: loc.state,
+    phone: loc.phone,
+    page: loc.page,
+    booking: loc.booking?.href,
+    source,
+    advisories: await advisoriesFor(loc.city, loc.state, question, site, language),
+  };
+}
+
+/** Best matches across topics: the best hit of each topic first, so a two-part problem shows both parts. */
+function diverseHits(entries: IndexEntry[], q: string, limit: number): SearchHit[] {
+  const hits = searchIndex(entries, q, 10);
+  const seen = new Set<string>();
+  const first = hits.filter((h) => !seen.has(h.topic || h.url) && !!seen.add(h.topic || h.url));
+  return [...first, ...hits.filter((h) => !first.includes(h))].slice(0, limit);
+}
+
 /* ---------------------------------------------------------------- no credential: site search assistant */
 
-async function searchReply(question: string, site: string, language: string, ctx: Ctx): Promise<FloReply> {
+async function searchReply(question: string, site: string, language: string, ctx: Ctx, near: Near): Promise<FloReply> {
   const q = question.trim();
   const base = { cards: [] as SearchHit[], mode: 'search' as const };
 
   if (EMERGENCY.test(q)) {
     const entries = await siteIndex(site, language).catch(() => []);
+    const loc = near?.loc;
     return {
       ...base,
-      reply:
-        "That sounds urgent. Shut off the water at the main valve if you can, keep away from wet electrical outlets, and call us now: Roto-Rooter plumbers are on call 24/7, 365 days a year.",
-      cards: searchIndex(entries, q, 2),
-      actions: compact([callAction(ctx), scheduleAction(ctx)]),
+      reply: `That sounds urgent. Shut off the water at the main valve if you can, keep away from wet electrical outlets, and call us now: ${
+        loc ? `Roto-Rooter ${loc.city} plumbers are` : 'Roto-Rooter plumbers are'
+      } on call 24/7, 365 days a year.`,
+      cards: diverseHits(entries, q, 3),
+      actions: compact([scheduleAction(ctx, loc), callAction(ctx, loc)]),
+      location: loc,
+      local: near ? await localFor(near, q, site, language) : undefined,
     };
   }
 
@@ -118,16 +186,20 @@ async function searchReply(question: string, site: string, language: string, ctx
   }
 
   const entries = await siteIndex(site, language);
-  const hits = searchIndex(entries, q, 3);
+  const hits = diverseHits(entries, q, 3);
   if (hits.length) {
     const top = hits[0];
+    const local = near ? await localFor(near, q, site, language) : undefined;
+    const withLocal = !!local?.advisories.length;
     return {
       ...base,
       reply: `Here's what I found${top.topic ? ` on ${top.topic.toLowerCase()}` : ''}.${
         top.snippet ? ` ${top.snippet}` : ''
       } If the fix doesn't work, a Roto-Rooter pro can take it from here.`,
       cards: hits,
-      actions: compact([scheduleAction(ctx)]),
+      actions: compact([scheduleAction(ctx, near?.loc), withLocal ? callAction(ctx, near?.loc) : undefined]),
+      location: near?.loc,
+      local: withLocal ? local : undefined,
     };
   }
   return {
@@ -144,7 +216,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
   {
     name: 'search_site',
     description:
-      "Search this website's Roto-Rooter content: the Tips & How-To articles (drains, toilets, showerheads, sinks, pipes, sump pumps, garbage disposals, leaks, sewer lines) and the main pages (services, locations, scheduling). Returns the best matches with title, url, topic and a snippet. Use it before giving any how-to advice.",
+      "Search this website's Roto-Rooter content: the Tips & How-To articles (water heaters, frozen pipes, drains, toilets, showerheads, sinks, pipes, sump pumps, garbage disposals, leaks, sewer lines) and the main pages (services, locations, scheduling). Returns the best matches with title, url, topic and a snippet. Use it before giving any how-to advice.",
     input_schema: {
       type: 'object',
       properties: { query: { type: 'string', description: "The visitor's problem in a few keywords, e.g. 'kitchen sink clog'." } },
@@ -199,27 +271,56 @@ const SYSTEM = `You are FLO, the friendly plumbing assistant on the Roto-Rooter 
 How to answer:
 - Keep it short: two to four plain sentences, or a short numbered list of steps when the visitor asks how to do something. No markdown headings, bold or links; the site shows the pages and buttons you found under your answer.
 - Use search_site before giving how-to advice, and read_article when you need the steps. Base advice on those guides only. If no guide fits, say so and offer a pro.
+- When the problem has more than one part (for example a frozen pipe and a water heater with no hot water), call search_site once for each part, so the visitor gets a guide for each.
+- When the visitor's local Roto-Rooter is given below, don't ask for a ZIP code: name the local team once, and if a local advisory is listed, work its point into one short sentence. The site shows the advisory and the local buttons under your answer.
 - Safety first: flooding, sewage backup, a burst pipe, water near electrics or a gas smell means telling the visitor to shut off the water (or leave, for gas) and call right away.
 - To find a location, use find_location with a ZIP code or city. If the visitor wants a plumber nearby and you don't know where they are, ask for their ZIP code.
 - To book, use schedule_service and tell the visitor to use the Schedule online button or call. You cannot book, confirm times or quote prices yourself; never make up prices, arrival times or availability.
 - Stay on plumbing, drains, water cleanup and Roto-Rooter services. Politely decline anything else.`;
 
-async function claudeReply(turns: Turn[], site: string, language: string, ctx: Ctx): Promise<FloReply> {
+async function claudeReply(turns: Turn[], site: string, language: string, ctx: Ctx, near: Near): Promise<FloReply> {
   const client = new Anthropic();
   const entries = await siteIndex(site, language).catch(() => []);
-  const cards = new Map<string, SearchHit>();
+  const searches: SearchHit[][] = [];
   const actions: (Action | undefined)[] = [];
-  let location: FoundLocation | undefined;
+  let location: FoundLocation | undefined = near?.loc;
+  const question = turns[turns.length - 1]?.text || '';
+  const firstLocal = near ? await localFor(near, question, site, language) : undefined;
 
-  const known = ctx.location?.city
-    ? `The visitor's chosen Roto-Rooter location is ${ctx.location.city}, ${ctx.location.state} (phone ${ctx.location.phone || ctx.phone || 'unknown'}).`
-    : "The visitor hasn't chosen a location yet.";
+  const how = { question: 'from the ZIP code in their message', chosen: 'chosen on the site', nearby: 'near the visitor' };
+  const known = firstLocal
+    ? [
+        `The visitor's local Roto-Rooter is ${firstLocal.city}, ${firstLocal.state} (${how[firstLocal.source]}), phone ${firstLocal.phone}.`,
+        ...firstLocal.advisories.map((a) => `Local advisory from Roto-Rooter ${firstLocal.city}: ${a.headline}. ${a.message}`),
+      ].join('\n')
+    : "The visitor's location is not known yet.";
+  /** One card per search first (a two-part problem shows both parts), then the rest; at most 4. */
+  const pickCards = () => {
+    const out = new Map<string, SearchHit>();
+    searches.forEach((s) => s[0] && out.set(s[0].url, s[0]));
+    searches.flat().forEach((h) => out.size < 4 && out.set(h.url, h));
+    return [...out.values()].slice(0, 4);
+  };
+  const finish = async (reply: string): Promise<FloReply> => {
+    const local =
+      location && location.city !== firstLocal?.city
+        ? await localFor({ loc: location, source: 'question' }, question, site, language)
+        : firstLocal;
+    return {
+      reply,
+      cards: pickCards(),
+      actions: compact([scheduleAction(ctx, location), callAction(ctx, location), ...actions]),
+      location,
+      local,
+      mode: 'ai',
+    };
+  };
   const messages: Anthropic.Beta.BetaMessageParam[] = turns.map((t) => ({ role: t.role, content: t.text }));
 
   async function run(name: string, input: Record<string, string>): Promise<string> {
     if (name === 'search_site') {
       const hits = searchIndex(entries, input.query || '', 4);
-      hits.slice(0, 3).forEach((h) => cards.set(h.url, h));
+      searches.push(hits.slice(0, 3));
       return JSON.stringify(hits.length ? hits : { results: [], note: 'No matching page on this site.' });
     }
     if (name === 'read_article') {
@@ -274,13 +375,7 @@ async function claudeReply(turns: Turn[], site: string, language: string, ctx: C
         .map((b) => b.text)
         .join('\n')
         .trim();
-      return {
-        reply: text || "Sorry, I didn't catch that. Could you tell me a bit more?",
-        cards: [...cards.values()].slice(0, 3),
-        actions: compact(actions),
-        location,
-        mode: 'ai',
-      };
+      return finish(text || "Sorry, I didn't catch that. Could you tell me a bit more?");
     }
 
     messages.push({ role: 'assistant', content: response.content });
@@ -294,13 +389,7 @@ async function claudeReply(turns: Turn[], site: string, language: string, ctx: C
     }
     messages.push({ role: 'user', content: results });
   }
-  return {
-    reply: 'Let me hand you to a pro for this one: call us or book online.',
-    cards: [...cards.values()].slice(0, 3),
-    actions: compact([scheduleAction(ctx, location), callAction(ctx, location)]),
-    location,
-    mode: 'ai',
-  };
+  return finish('Let me hand you to a pro for this one: call us or book online.');
 }
 
 /* ---------------------------------------------------------------- handler */
@@ -327,9 +416,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const ctx = body.context ?? {};
 
   try {
+    const near = await resolveLocation(req, ctx, last.text, site, language);
     if (hasCredential()) {
       try {
-        return NextResponse.json(await claudeReply(turns, site, language, ctx), { headers: { 'Cache-Control': 'no-store' } });
+        return NextResponse.json(await claudeReply(turns, site, language, ctx, near), { headers: { 'Cache-Control': 'no-store' } });
       } catch (e) {
         if (e instanceof Anthropic.AuthenticationError) console.error('[api/flo] Anthropic credential rejected');
         else if (e instanceof Anthropic.RateLimitError) console.error('[api/flo] rate limited');
@@ -338,7 +428,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         // fall through to the search assistant
       }
     }
-    return NextResponse.json(await searchReply(last.text, site, language, ctx), { headers: { 'Cache-Control': 'no-store' } });
+    return NextResponse.json(await searchReply(last.text, site, language, ctx, near), { headers: { 'Cache-Control': 'no-store' } });
   } catch (e) {
     console.error('[api/flo]', (e as Error).message);
     return NextResponse.json({ error: 'FLO is unavailable' }, { status: 502 });

@@ -107,6 +107,21 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
+  'frozen pipes': {
+    bg: '#e3eefb',
+    draw: (
+      <>
+        <path d="M26 58 h78 q14 0 14 14 v26 q0 14 14 14 h44" fill="none" stroke={NAVY} strokeWidth="14" strokeLinecap="round" />
+        <path d="M70 51 l-5 14 M80 51 l4 12 M124 104 l10 4" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+        <path d="M60 66 l-4 9 3 -2 2 8" fill="none" stroke={RED} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <g stroke={WATER} strokeWidth="3" strokeLinecap="round">
+          <path d="M150 26 v28 M138 33 l24 14 M138 47 l24 -14" />
+          <path d="M150 30 l-4 -4 M150 30 l4 -4 M150 50 l-4 4 M150 50 l4 4" />
+        </g>
+        <path d="M118 120 q4 7 0 11 q-4 -4 0 -11 z" fill={WATER} />
+      </>
+    ),
+  },
   'water heaters': {
     bg: '#fdf0ee',
     draw: (
