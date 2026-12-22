@@ -224,12 +224,13 @@ export const RotoRooterGuide = (props: PageBackgroundProps): JSX.Element => {
                 </a>
               </p>
             )}
+
+            <RichText field={f?.Content} className="rr-guide__body" />
             {(f?.Thumbnail?.value?.src || isEditing) && (
               <figure className="rr-guide__photo">
                 <NextImage field={f?.Thumbnail} width={856} height={360} />
               </figure>
             )}
-            <RichText field={f?.Content} className="rr-guide__body" />
             {f?.Topic?.value && (
               <div className="rr-guide__cats">
                 <h2 className="rr-guide__cats-title">{t('BlogCategories', 'Categories')}</h2>

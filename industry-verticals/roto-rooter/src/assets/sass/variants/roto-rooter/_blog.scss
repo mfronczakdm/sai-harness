@@ -342,7 +342,7 @@ $rr-soft: #f4f6fa;
       a { color: $rr-navy; font-weight: 600; }
     }
 
-    &__photo { margin: 0 0 2rem; img { display: block; width: 100%; height: auto; border-radius: 6px; } }
+    &__photo { margin: 2rem 0 0; img { display: block; width: 100%; height: auto; border-radius: 6px; } }
 
     &__cats { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid $rr-line; }
     &__cats-title { margin: 0 0 0.75rem; font-size: 1.1rem; text-transform: uppercase; }
