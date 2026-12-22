@@ -1,0 +1,11 @@
+{
+  "name": "Roto-Rooter Field",
+  "short_name": "RR Field",
+  "description": "Jobs, governed alerts, procedures and offers for Roto-Rooter technicians.",
+  "start_url": "/today",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a1768",
+  "theme_color": "#2a1768",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

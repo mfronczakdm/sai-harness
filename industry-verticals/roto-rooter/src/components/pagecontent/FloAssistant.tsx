@@ -7,6 +7,7 @@ import NextLink from 'next/link';
 import { ComponentProps } from 'lib/component-props';
 import { useChosenLocation, useDictionary } from 'lib/rr-location';
 import { getSiteThemeClass } from 'lib/site-theme';
+import { rrTrack } from 'lib/rr-demo-activity';
 
 /**
  * FLO: the Roto-Rooter AI assistant, placed once in the Footer partial design so it is on every page.
@@ -89,6 +90,7 @@ export const Default = (props: FloAssistantProps): JSX.Element => {
     async (text: string) => {
       const q = text.trim();
       if (!q || busy) return;
+      rrTrack('flo_question', { text: q }); // demo activity for the service app (no-op unless enabled)
       setOpen(true);
       setInput('');
       const history = [...msgsRef.current, { role: 'user' as const, text: q }];

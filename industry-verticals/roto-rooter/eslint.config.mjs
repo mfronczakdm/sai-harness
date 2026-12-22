@@ -13,6 +13,7 @@ export default defineConfig([
   },
   globalIgnores([
     "node_modules/**",
+    "service-app/**",
     ".next/**",
     "out/**",
     "build/**",

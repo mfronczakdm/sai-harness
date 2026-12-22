@@ -1,0 +1,24 @@
+{
+  "name": "roto-rooter-service-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Roto-Rooter field service app: governed SitecoreAI content from Experience Edge, Content Hub media and a JD Edwards integration, for the technician's phone.",
+  "scripts": {
+    "dev": "next dev -p 3010",
+    "build": "next build",
+    "start": "next start -p 3010",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "next": "^16.2.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.4",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "~5.8.3"
+  }
+}
