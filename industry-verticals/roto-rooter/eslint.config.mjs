@@ -14,6 +14,7 @@ export default defineConfig([
   globalIgnores([
     "node_modules/**",
     "service-app/**",
+    "location-manager/**",
     ".next/**",
     "out/**",
     "build/**",
