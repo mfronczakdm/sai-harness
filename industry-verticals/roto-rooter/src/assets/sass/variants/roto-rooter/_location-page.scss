@@ -1,0 +1,353 @@
+// Location Page components (LocationHero, LocationServices, LocationPrograms, LocationInfo): the branch record
+// rendered from the page's own fields. Brand: navy (--text-colored / --bg-saturated), red (--bg-accent).
+
+$lp-navy: var(--text-colored, #2a1768);
+$lp-red: var(--bg-accent, #da291c);
+$lp-tile: #f3f4f9;
+$lp-line: #dfe2ee;
+$lp-green: #1f8a4c;
+
+// ---------- hero ----------
+.location-hero {
+  &__band {
+    background: linear-gradient(135deg, #f6f7fb 0%, #eceef6 100%);
+    padding: 2.5rem 0;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  // Photo on the left, as on the live location pages.
+  &__band--image &__grid {
+    @media (min-width: 992px) {
+      grid-template-columns: 0.9fr 1.1fr;
+      .location-hero__media { order: -1; }
+    }
+  }
+
+  &__badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    background: #fff;
+    color: $lp-navy;
+    border: 1px solid $lp-line;
+
+    &.is-company { background: $lp-navy; color: #fff; border-color: transparent; }
+    &.is-franchise { background: #fff4e5; color: #8a4b00; border-color: #f3c98b; }
+    &.is-open { color: $lp-green; border-color: rgba(31, 138, 76, 0.35); }
+    &.is-closed { color: #8a4b00; }
+    &.is-licensed { color: $lp-navy; }
+  }
+
+  &__eyebrow {
+    margin: 0 0 0.35rem;
+    font-weight: 700;
+    color: $lp-red;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  &__since { color: #5c5f6e; font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+  &__title {
+    font-size: clamp(1.75rem, 2.6vw, 2rem);
+    line-height: 1.15;
+    margin: 0 0 1.25rem;
+  }
+
+  .location-hero__book { background: $lp-navy; border-color: $lp-navy; color: #fff; }
+
+  &__call-label { margin: 0 0 0.35rem; font-weight: 600; color: $lp-red; }
+
+  &__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+
+  &__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-family-heading);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: $lp-red;
+    text-decoration: none;
+
+    &:hover { color: $lp-red; text-decoration: underline; }
+  }
+
+  &__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    color: #3c3f4d;
+    text-decoration: none;
+
+    .rr-stars { color: #f2b705; line-height: 0; }
+    strong { color: $lp-navy; font-size: 1.1rem; }
+    &:hover span { text-decoration: underline; }
+  }
+
+  &__media {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(42, 23, 104, 0.18);
+
+    img { display: block; width: 100%; height: auto; object-fit: cover; }
+  }
+
+}
+
+.location-hero-promo {
+  background: $lp-red;
+  text-align: center;
+  padding: 0.7rem 0;
+
+  a {
+    display: block;
+    color: #fff;
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+// ---------- services ----------
+.location-services {
+  padding: 3.5rem 0 2.5rem;
+
+  &__head { max-width: 760px; margin-bottom: 2rem; }
+  &__title { font-size: 2.2rem; margin-bottom: 0.5rem; }
+  &__lead { font-size: 1.1rem; color: #3c3f4d; margin: 0; }
+
+  &__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid $lp-line;
+    border-radius: 12px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(42, 23, 104, 0.12); }
+    &.is-not-offered { opacity: 0.45; border-style: dashed; }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: $lp-tile;
+    color: $lp-red;
+
+    &.has-image { background: transparent; width: auto; height: 64px; justify-content: flex-start; }
+    img { display: block; width: auto; height: 64px; object-fit: contain; }
+  }
+
+  &__card-title { font-size: 1.25rem; margin: 0.25rem 0 0; }
+  &__card-text { margin: 0; color: #3c3f4d; flex: 1; }
+
+  &__more {
+    font-weight: 700;
+    color: $lp-navy;
+    text-decoration: none;
+    &::after { content: ' \2192'; }
+    &:hover { text-decoration: underline; }
+  }
+
+  &__flag { font-size: 0.8rem; font-weight: 700; color: #8a4b00; }
+
+  &__emergency {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0 0;
+    border-top: 3px solid $lp-red;
+    color: #3c3f4d;
+
+    strong { display: block; font-family: var(--font-family-heading); font-size: 1.5rem; text-transform: uppercase; color: $lp-navy; }
+  }
+}
+
+// ---------- programs and offers ----------
+.location-programs {
+  padding: 2.5rem 0;
+  background: $lp-tile;
+
+  &__title { font-size: 1.9rem; margin: 0 0 1.25rem; }
+
+  &__offers {
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  &__coupon {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.5rem;
+    background: #fff;
+    border: 2px dashed $lp-red;
+    border-radius: 12px;
+    text-align: center;
+
+    &.is-expired { opacity: 0.5; border-color: #999; }
+  }
+
+  &__amount {
+    font-family: var(--font-family-heading);
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: $lp-red;
+  }
+
+  &__what { font-weight: 700; color: $lp-navy; text-transform: uppercase; }
+  &__code { font-size: 0.9rem; }
+  &__expires { font-size: 0.85rem; color: #5c5f6e; }
+  &__terms { color: #6c6f7d; font-size: 0.75rem; line-height: 1.35; }
+  &__cta { margin-top: 0.75rem; align-self: center; }
+  &__hint { font-style: italic; color: #6c6f7d; }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  &__program {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: #fff;
+    border-radius: 12px;
+
+    h3 { font-size: 1.15rem; margin: 0 0 0.25rem; }
+    p { margin: 0 0 0.35rem; color: #3c3f4d; }
+    &.is-not-offered { opacity: 0.45; }
+  }
+
+  &__icon { color: $lp-navy; flex: none; }
+
+  // A small navy button, as the live page's 'View Coupons' button.
+  &__more.rr-btn { min-height: 38px; padding: 0.35rem 1rem; font-size: 0.95rem; margin-top: 0.25rem; }
+}
+
+// ---------- branch details ----------
+.location-info {
+  padding: 3rem 0;
+
+  &__grid {
+    display: grid;
+    gap: 2.5rem;
+    @media (min-width: 992px) { grid-template-columns: 1fr 1fr; }
+  }
+
+  &__title {
+    font-size: 1.9rem;
+    text-transform: none;
+    border-bottom: 2px solid $lp-red;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__counties { font-size: 1.05rem; margin-bottom: 1.25rem; p { margin-bottom: 1rem; } }
+
+  &__map {
+    border-radius: 12px;
+    overflow: hidden;
+    iframe { width: 100%; height: 300px; border: 0; display: block; }
+  }
+
+  &__description { margin-top: 1.25rem; }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 2rem;
+    margin: 1.25rem 0 0;
+
+    dt { font-family: var(--font-family-heading); font-weight: 700; text-transform: uppercase; color: $lp-navy; }
+    dd { margin: 0; }
+    a { color: inherit; }
+  }
+
+  &__address,
+  &__hours { white-space: pre-line; }
+  &__hours small { display: block; color: #6c6f7d; }
+  &__open247 { display: block; font-weight: 700; color: $lp-green; }
+
+  &__license {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border: 1px solid $lp-line;
+    border-radius: 12px;
+
+    h3 { font-size: 1.2rem; margin: 0 0 0.35rem; }
+  }
+
+  &__seal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    color: $lp-navy;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+  }
+
+  &__licenses p { margin: 0 0 0.25rem; }
+  &__franchise-note { margin: 1.5rem 0 0; font-weight: 600; color: #5c5f6e; }
+  &__disclaimer { font-size: 0.85rem; color: #6c757d; margin-top: 1rem; }
+
+  &__record {
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed $lp-navy;
+    border-radius: 8px;
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0; }
+  }
+}

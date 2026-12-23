@@ -3,8 +3,8 @@
 /**
  * The visitor's chosen Roto-Rooter location (app logic, disclosed in the demo script: Sitecore Personalize has no
  * "chosen location" rule). A location is chosen by the ZIP / city search (LocationFinder, Home hero) or by visiting a
- * city page (LocationDetails). It is remembered in a cookie; the header location bar, the Home hero and the Home red bar
- * read it. Every value comes from the location's LocationDetails record in Sitecore; labels come from the site Dictionary.
+ * location page (LocationHero). It is remembered in a cookie; the header location bar, the Home hero and the Home red bar
+ * read it. Every value comes from the location's Location Page fields in Sitecore; labels come from the site Dictionary.
  */
 
 import { JSX, useCallback, useEffect, useState } from 'react';

@@ -31,6 +31,11 @@ import * as ProjectDetails from 'src/components/pagecontent/ProjectDetails';
 import * as PartialDesignDynamicPlaceholder from 'src/components/pagecontent/PartialDesignDynamicPlaceholder';
 import * as ParallaxBanner from 'src/components/pagecontent/ParallaxBanner';
 import * as PageBackground from 'src/components/pagecontent/PageBackground';
+import * as LocationServices from 'src/components/pagecontent/LocationServices';
+import * as LocationPromoBar from 'src/components/pagecontent/LocationPromoBar';
+import * as LocationPrograms from 'src/components/pagecontent/LocationPrograms';
+import * as LocationInfo from 'src/components/pagecontent/LocationInfo';
+import * as LocationHero from 'src/components/pagecontent/LocationHero';
 import * as LocationFinder from 'src/components/pagecontent/LocationFinder';
 import * as LocationDetails from 'src/components/pagecontent/LocationDetails';
 import * as ImageGallery from 'src/components/pagecontent/ImageGallery';
@@ -57,6 +62,7 @@ import * as TopicArt from 'src/components/non-sitecore/TopicArt';
 import * as ProfileWidget from 'src/components/non-sitecore/ProfileWidget';
 import * as ProfileIdWidget from 'src/components/non-sitecore/ProfileIdWidget';
 import * as ParallaxBackgroundImage from 'src/components/non-sitecore/ParallaxBackgroundImage';
+import * as LocationIcons from 'src/components/non-sitecore/LocationIcons';
 import * as LocationBar from 'src/components/non-sitecore/LocationBar';
 import * as IconAccent from 'src/components/non-sitecore/IconAccent';
 import * as DottedAccent from 'src/components/non-sitecore/DottedAccent';
@@ -97,6 +103,11 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['PartialDesignDynamicPlaceholder', { ...PartialDesignDynamicPlaceholder }],
   ['ParallaxBanner', { ...ParallaxBanner, componentType: 'client' }],
   ['PageBackground', { ...PageBackground, componentType: 'client' }],
+  ['LocationServices', { ...LocationServices, componentType: 'client' }],
+  ['LocationPromoBar', { ...LocationPromoBar, componentType: 'client' }],
+  ['LocationPrograms', { ...LocationPrograms, componentType: 'client' }],
+  ['LocationInfo', { ...LocationInfo, componentType: 'client' }],
+  ['LocationHero', { ...LocationHero, componentType: 'client' }],
   ['LocationFinder', { ...LocationFinder, componentType: 'client' }],
   ['LocationDetails', { ...LocationDetails }],
   ['ImageGallery', { ...ImageGallery, componentType: 'client' }],
@@ -123,6 +134,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ProfileWidget', { ...ProfileWidget, componentType: 'client' }],
   ['ProfileIdWidget', { ...ProfileIdWidget, componentType: 'client' }],
   ['ParallaxBackgroundImage', { ...ParallaxBackgroundImage, componentType: 'client' }],
+  ['LocationIcons', { ...LocationIcons }],
   ['LocationBar', { ...LocationBar, componentType: 'client' }],
   ['IconAccent', { ...IconAccent, componentType: 'client' }],
   ['DottedAccent', { ...DottedAccent, componentType: 'client' }],

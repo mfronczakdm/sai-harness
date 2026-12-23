@@ -9,7 +9,7 @@ import { advisoriesFor, LocalAdvisory } from 'lib/rr-local-advisories';
  * POST /api/flo: the FLO assistant (FloAssistant component, footer partial design).
  * With ANTHROPIC_API_KEY set (or another Anthropic credential the SDK finds), Claude answers, using three tools that
  * only read this site's Sitecore content: search_site / read_article (Tips & How-To articles and pages), find_location
- * (Location Details records) and schedule_service (the booking link of the chosen location, or the Schedule Service
+ * (Location Page items) and schedule_service (the booking link of the chosen location, or the Schedule Service
  * page). FLO never books by itself: it hands the visitor the booking link or the phone number.
  * Without a credential, FLO is a site search assistant: intent rules (emergency, schedule, location) plus the same
  * site search.

@@ -30,7 +30,9 @@ import { FacebookIcon, FacebookShareButton, LinkedinIcon, LinkedinShareButton, T
 import Head from 'next/head';
 import { ParallaxBanner } from 'react-scroll-parallax';
 import { ParallaxBackgroundImage } from 'components/non-sitecore/ParallaxBackgroundImage';
-import { SearchMessage, useLocationSearch, telHref, useChosenLocation, useDictionary } from 'lib/rr-location';
+import { useDictionary, RememberLocation, SearchMessage, useLocationSearch, telHref as telHref_c117fdbfb5011b94ecf29bb23e7cde7bb4b5cc14, useChosenLocation } from 'lib/rr-location';
+import { SERVICE_KEYS, hrefOf, isChecked, routeFields, telHref, textOf, PROGRAM_KEYS, refField, isFranchise, mapEmbedSrc, asChosenLocation, numberOf, openNow } from 'lib/rr-location-page';
+import { LocationIcon, PhoneIcon, ShieldIcon, CheckIcon, ClockIcon, Stars } from 'components/non-sitecore/LocationIcons';
 import { IconAccent } from 'components/non-sitecore/IconAccent';
 import { createPortal } from 'react-dom';
 import { demoGeo, rrTrack } from 'lib/rr-demo-activity';
@@ -212,11 +214,41 @@ const importMap = [
   {
     module: 'lib/rr-location',
     exports: [
+      { name: 'useDictionary', value: useDictionary },
+      { name: 'RememberLocation', value: RememberLocation },
       { name: 'SearchMessage', value: SearchMessage },
       { name: 'useLocationSearch', value: useLocationSearch },
-      { name: 'telHref', value: telHref },
+      { name: 'telHref', value: telHref_c117fdbfb5011b94ecf29bb23e7cde7bb4b5cc14 },
       { name: 'useChosenLocation', value: useChosenLocation },
-      { name: 'useDictionary', value: useDictionary },
+    ]
+  },
+  {
+    module: 'lib/rr-location-page',
+    exports: [
+      { name: 'SERVICE_KEYS', value: SERVICE_KEYS },
+      { name: 'hrefOf', value: hrefOf },
+      { name: 'isChecked', value: isChecked },
+      { name: 'routeFields', value: routeFields },
+      { name: 'telHref', value: telHref },
+      { name: 'textOf', value: textOf },
+      { name: 'PROGRAM_KEYS', value: PROGRAM_KEYS },
+      { name: 'refField', value: refField },
+      { name: 'isFranchise', value: isFranchise },
+      { name: 'mapEmbedSrc', value: mapEmbedSrc },
+      { name: 'asChosenLocation', value: asChosenLocation },
+      { name: 'numberOf', value: numberOf },
+      { name: 'openNow', value: openNow },
+    ]
+  },
+  {
+    module: 'components/non-sitecore/LocationIcons',
+    exports: [
+      { name: 'LocationIcon', value: LocationIcon },
+      { name: 'PhoneIcon', value: PhoneIcon },
+      { name: 'ShieldIcon', value: ShieldIcon },
+      { name: 'CheckIcon', value: CheckIcon },
+      { name: 'ClockIcon', value: ClockIcon },
+      { name: 'Stars', value: Stars },
     ]
   },
   {

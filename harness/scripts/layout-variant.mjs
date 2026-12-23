@@ -108,7 +108,7 @@ async function main() {
   try { client = await authoringClient(); } catch (e) { die(`Authoring GraphQL: ${e.message}`, 1); }
   if (!client) die("SITECORE_AUTOMATION_CLIENT_ID/SECRET missing in harness/.env.local");
   const gql = (query, variables) => client(query, variables);
-  const SEL = `itemId path version fields(ownFields:false){ nodes{ name value containsStandardValue } }`;
+  const SEL = `itemId path version fields(ownFields:false, first: 500){ nodes{ name value containsStandardValue } }`;
   const read = async (ref) => (isGuid(ref)
     ? await gql(`query($id:ID!,$lang:String!){ item(where:{itemId:$id,database:"master",language:$lang}){ ${SEL} } }`, { id: braced(ref), lang })
     : await gql(`query($p:String!,$lang:String!){ item(where:{path:$p,database:"master",language:$lang}){ ${SEL} } }`, { p: ref, lang }))?.item ?? null;

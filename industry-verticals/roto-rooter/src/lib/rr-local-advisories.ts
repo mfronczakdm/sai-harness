@@ -4,7 +4,7 @@ import { siteRootPath } from 'lib/rr-locations-server';
 /**
  * Local advisories (site Data/Local Advisories, template Project/RotoRooter/Components/Local Advisory): short,
  * governed messages a branch publishes for its own area (a freeze watch, a water heater offer, hard-water advice).
- * Each one points at a Location Details record (Droptree) and lists the Keywords it applies to. FLO shows the ones
+ * Each one points at a Location Page (Droptree) and lists the Keywords it applies to. FLO shows the ones
  * for the visitor's location that fit their question. Effective From / To, when set, limit when it shows.
  */
 

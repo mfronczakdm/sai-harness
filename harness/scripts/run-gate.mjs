@@ -445,7 +445,7 @@ if (site && gql && planPages.length) {
   const listFail = (items, what, next) => { if (items.length) fail(`${what}: ${items.slice(0, 4).join("; ")}${items.length > 4 ? ` (+${items.length - 4} more)` : ""}`, next); };
   try {
     const mainNav = (await gql(`query($p:String!){ item(where:{path:$p,database:"master"}){ itemId } }`, { p: "/sitecore/system/Settings/Foundation/Experience Accelerator/Navigation/Navigation Filters/Main Navigation" }))?.item?.itemId;
-    const items = await Promise.all(planPages.map((p) => gql(`query($p:String!){ item(where:{path:$p,database:"master",language:"en"}){ displayName fields(ownFields:false){ nodes{ name value } } children{ nodes{ name children{ nodes{ itemId } } } } } }`, { p: sitePath + p.path }).then((d) => d?.item ?? null).catch(() => null)));
+    const items = await Promise.all(planPages.map((p) => gql(`query($p:String!){ item(where:{path:$p,database:"master",language:"en"}){ displayName fields(ownFields:false, first: 500){ nodes{ name value } } children{ nodes{ name children{ nodes{ itemId } } } } } }`, { p: sitePath + p.path }).then((d) => d?.item ?? null).catch(() => null)));
     const titleCase = (n) => String(n).split("-").map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w)).join(" ");
     const names = [], nav = [], local = [];
     planPages.forEach((p, i) => {

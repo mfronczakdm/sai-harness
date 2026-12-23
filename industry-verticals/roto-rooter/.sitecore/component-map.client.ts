@@ -29,6 +29,11 @@ import * as ProjectList from 'src/components/pagecontent/ProjectList';
 import * as ProjectDetails from 'src/components/pagecontent/ProjectDetails';
 import * as ParallaxBanner from 'src/components/pagecontent/ParallaxBanner';
 import * as PageBackground from 'src/components/pagecontent/PageBackground';
+import * as LocationServices from 'src/components/pagecontent/LocationServices';
+import * as LocationPromoBar from 'src/components/pagecontent/LocationPromoBar';
+import * as LocationPrograms from 'src/components/pagecontent/LocationPrograms';
+import * as LocationInfo from 'src/components/pagecontent/LocationInfo';
+import * as LocationHero from 'src/components/pagecontent/LocationHero';
 import * as LocationFinder from 'src/components/pagecontent/LocationFinder';
 import * as ImageGallery from 'src/components/pagecontent/ImageGallery';
 import * as HeroBanner from 'src/components/pagecontent/HeroBanner';
@@ -90,6 +95,11 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ProjectDetails', { ...ProjectDetails }],
   ['ParallaxBanner', { ...ParallaxBanner }],
   ['PageBackground', { ...PageBackground }],
+  ['LocationServices', { ...LocationServices }],
+  ['LocationPromoBar', { ...LocationPromoBar }],
+  ['LocationPrograms', { ...LocationPrograms }],
+  ['LocationInfo', { ...LocationInfo }],
+  ['LocationHero', { ...LocationHero }],
   ['LocationFinder', { ...LocationFinder }],
   ['ImageGallery', { ...ImageGallery }],
   ['HeroBanner', { ...HeroBanner }],

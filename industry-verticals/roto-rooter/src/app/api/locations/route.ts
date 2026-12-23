@@ -4,7 +4,7 @@ import { findLocation } from 'lib/rr-locations-server';
 
 /**
  * GET /api/locations?q=<ZIP, city or state>&site=<site>&locale=<locale>
- * Finds the Roto-Rooter location whose LocationDetails record (site Data/Location Details) serves the query
+ * Finds the Roto-Rooter location whose Location Page (template Pages/Location Page, under Home) serves the query
  * (lib/rr-locations-server). Returns the record's city, state, phone, page and links, or 404.
  */
 

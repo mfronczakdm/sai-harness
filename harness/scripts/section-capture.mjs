@@ -191,7 +191,16 @@ if (flags.compare && result) {
           const bound = nextTitled ? (open.find((d) => norm(d.heading?.text) === norm(nextTitled.heading.text))?.index ?? Infinity) : Infinity;
           return open.filter((d) => d.index > lastPaired && d.index < bound && d.kind === R.kind && !d.heading?.text).sort((a, b) => a.index - b.index)[0];
         })()
-        ?? open.find((d) => d.index === R.index && d.kind === R.kind)));
+        ?? open.find((d) => d.index === R.index && d.kind === R.kind)
+        // the built band may carry a heading the live band shows as plain text: as for titled bands below, take the next unpaired
+        // built band after the last pair when it has the same make-up and its heading is not another live band's heading
+        ?? (() => {
+          const liveHeadings = new Set(ref.sections.filter((x) => x !== R).flatMap((x) => [...headingsOf(x)]));
+          const cand = open.filter((d) => d.index > lastPaired).sort((a, b) => a.index - b.index)[0];
+          const same = cand && cand.kind === R.kind && !!(cand.images ?? []).length === !!(R.images ?? []).length && !!(cand.cards ?? []).length === !!(R.cards ?? []).length
+            && Math.abs((cand.elements ?? []).length - (R.elements ?? []).length) <= Math.max(2, (R.elements ?? []).length * 0.5);
+          return same && ![...headingsOf(cand)].some((h) => liveHeadings.has(h)) ? cand : undefined;
+        })()));
     // a titled band whose heading text is not found: pair it by position and shape instead, so a section is found by what it IS, not by
     // a heading written in to be matched. Only the next unpaired built band after the last pair, only when it has the same make-up
     // (kind, imagery, cards, a similar number of elements) and its heading is not another live band's heading.

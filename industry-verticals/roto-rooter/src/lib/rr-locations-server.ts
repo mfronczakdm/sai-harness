@@ -1,7 +1,8 @@
 import client from 'lib/sitecore-client';
 
 /**
- * Server-side lookup of a Roto-Rooter location (site Data/Location Details records in Sitecore): a 5-digit ZIP listed
+ * Server-side lookup of a Roto-Rooter location (the site's Location Page items under Home, template
+ * Project/RotoRooter/Pages/Location Page): a 5-digit ZIP listed
  * in ZipCodes, a ZIP starting with a listed 3-digit prefix, the city name, or the state (when only one location is in
  * that state). Used by /api/locations (ZIP search) and /api/flo (the FLO assistant).
  */
@@ -13,7 +14,7 @@ type Rec = {
   zip?: string;
   phone?: string;
   heroTitle?: string;
-  page?: LinkJson;
+  page?: string;
   booking?: LinkJson;
   promo?: LinkJson;
 };
@@ -38,15 +39,28 @@ const SITE_ROOT = /* GraphQL */ `
   }
 `;
 
+/** The Location Page template (Project/RotoRooter/Pages/Location Page). */
+export const LOCATION_PAGE_TEMPLATE = '4FDF4036-ED63-410D-B7C1-19210A52CCD2';
+
+// Only the fields the search needs, in pages of 10: Edge rejects a children query with every own field of
+// 100 items ("Query is too complex to execute").
 const LOCATIONS = /* GraphQL */ `
-  query RRLocations($path: String!, $language: String!) {
+  query RRLocations($path: String!, $language: String!, $templates: [String], $after: String) {
     item(path: $path, language: $language) {
-      children(first: 20) {
+      children(first: 10, after: $after, includeTemplateIDs: $templates) {
+        pageInfo {
+          hasNext
+          endCursor
+        }
         results {
-          fields(ownFields: true) {
-            name
-            jsonValue
-          }
+          name
+          city: field(name: "City") { value }
+          state: field(name: "State") { value }
+          zip: field(name: "ZipCodes") { value }
+          phone: field(name: "PrimaryPhone") { value }
+          heroTitle: field(name: "HomeHeroTitle") { value }
+          booking: field(name: "BookingDestination") { jsonValue }
+          promo: field(name: "HomePromoLink") { jsonValue }
         }
       }
     }
@@ -108,37 +122,51 @@ export async function siteRootPath(site: string): Promise<string | undefined> {
 export async function findLocation(query: string, site: string, language: string): Promise<FoundLocation | null> {
   const rootPath = await siteRootPath(site);
   if (!rootPath) return null;
-  type Child = { fields?: { name?: string; jsonValue?: { value?: unknown } }[] };
-  const data = await client.getData<{ item?: { children?: { results?: Child[] } } }>(LOCATIONS, {
-    path: `${rootPath}/Data/Location Details`,
-    language,
-  });
-  const records: Rec[] = (data?.item?.children?.results ?? []).map((child) => {
-    const by = new Map((child.fields ?? []).map((f) => [f.name ?? '', f.jsonValue ?? null]));
-    const text = (n: string) => {
-      const v = by.get(n)?.value;
-      return typeof v === 'string' ? v : undefined;
-    };
-    const lnk = (n: string) => (by.get(n) as LinkJson) ?? null;
-    return {
-      city: text('City'),
-      state: text('State'),
-      zip: text('ZipCodes'),
-      phone: text('Phone'),
-      heroTitle: text('HomeHeroTitle'),
-      page: lnk('LocationPage'),
-      booking: lnk('BookingDestination'),
-      promo: lnk('HomePromoLink'),
-    };
-  });
+  type Val = { value?: string } | null;
+  type Child = {
+    name?: string;
+    city?: Val;
+    state?: Val;
+    zip?: Val;
+    phone?: Val;
+    heroTitle?: Val;
+    booking?: { jsonValue?: LinkJson } | null;
+    promo?: { jsonValue?: LinkJson } | null;
+  };
+  type Page = { item?: { children?: { pageInfo?: { hasNext?: boolean; endCursor?: string }; results?: Child[] } } };
+  const children: Child[] = [];
+  let after: string | undefined;
+  for (let i = 0; i < 20; i++) {
+    const data = await client.getData<Page>(LOCATIONS, {
+      path: `${rootPath}/Home`,
+      language,
+      templates: [LOCATION_PAGE_TEMPLATE],
+      after,
+    });
+    const c = data?.item?.children;
+    children.push(...(c?.results ?? []));
+    if (!c?.pageInfo?.hasNext || !c.pageInfo.endCursor) break;
+    after = c.pageInfo.endCursor;
+  }
+  const records: Rec[] = children.map((child) => ({
+    city: child.city?.value || undefined,
+    state: child.state?.value || undefined,
+    zip: child.zip?.value || undefined,
+    phone: child.phone?.value || undefined,
+    heroTitle: child.heroTitle?.value || undefined,
+    // Location pages sit directly under Home, so the page URL is /<item name>.
+    page: child.name ? `/${child.name}` : undefined,
+    booking: child.booking?.jsonValue ?? null,
+    promo: child.promo?.jsonValue ?? null,
+  }));
   const rec = match(records, query);
-  const page = link(rec?.page);
+  const page = rec?.page;
   if (!rec || !page) return null;
   return {
     city: rec.city || '',
     state: rec.state || '',
     phone: rec.phone || '',
-    page: page.href,
+    page,
     booking: link(rec.booking),
     heroTitle: rec.heroTitle || undefined,
     promo: link(rec.promo),

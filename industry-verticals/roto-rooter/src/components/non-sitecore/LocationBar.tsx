@@ -6,7 +6,7 @@ import { telHref, useChosenLocation, useDictionary } from 'lib/rr-location';
 /**
  * The bar under the main menu (as on the live site): "Find your local plumber" + Schedule + Call (national number);
  * once the visitor has chosen a location (lib/rr-location) it shows that city, its Schedule link and its phone.
- * Labels, links and the national number come from the site Dictionary; city data from the LocationDetails record.
+ * Labels, links and the national number come from the site Dictionary; city data from the location's Location Page fields.
  */
 
 const Pin = (): JSX.Element => (
