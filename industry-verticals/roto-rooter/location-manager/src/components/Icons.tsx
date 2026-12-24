@@ -10,6 +10,7 @@ const PATHS: Record<string, string> = {
   tag: 'M3 12V4h8l10 10-8 8zM7.5 8.5h.01',
   home: 'M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3',
+  filter: 'M4 6h16M7 12h10M10 18h4',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   x: 'M6 6l12 12M18 6L6 18',
   alert: 'M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',

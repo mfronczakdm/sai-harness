@@ -15,6 +15,7 @@ import {
   loadTemplate,
   publishLocation,
   saveLocation,
+  toSummary,
   type Identity,
   type LocationRecord,
   type LocationSummary,
@@ -143,13 +144,8 @@ export function App() {
       const saved = await saveLocation(gql, record.id, changes);
       setRecord(saved);
       setDraft({ ...saved.values });
-      setLocations((ls) =>
-        ls.map((l) =>
-          sameId(l.id, saved.id)
-            ? { ...l, city: saved.values.City ?? l.city, state: saved.values.State ?? l.state, phone: saved.values.PrimaryPhone ?? l.phone, branchTypeId: saved.values.BranchType ?? l.branchTypeId, franchiseName: saved.values.FranchiseName ?? l.franchiseName }
-            : l,
-        ),
-      );
+      // The list's facets read every field: refresh the whole summary from what Sitecore saved.
+      setLocations((ls) => ls.map((l) => (sameId(l.id, saved.id) ? toSummary({ ...saved, itemId: saved.id }) : l)));
       toast('ok', `Saved ${dirty.length === 1 ? '1 change' : `${dirty.length} changes`}. Publish when you want them on the live website.`);
     } catch (e) {
       toast('error', `Not saved: ${(e as Error).message}`);
@@ -259,7 +255,17 @@ export function App() {
           <Skeleton />
         ) : (
           <>
-            <LocationList locations={locations} selectedId={record?.id} dirtyId={dirty.length ? record?.id : undefined} branchTypes={options.BranchType ?? []} onSelect={select} />
+            <LocationList
+              locations={locations}
+              selectedId={record?.id}
+              dirtyId={dirty.length ? record?.id : undefined}
+              branchTypes={options.BranchType ?? []}
+              offers={options.SpecialOffers ?? []}
+              sections={sections}
+              pages={pages}
+              catalogue={catalogue}
+              onSelect={select}
+            />
             <main className="main">
               {recordLoading && !record ? (
                 <div className="center muted">Loading location…</div>

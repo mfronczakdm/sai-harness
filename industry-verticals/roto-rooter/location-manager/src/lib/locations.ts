@@ -15,6 +15,10 @@ export type LocationSummary = {
   phone: string;
   branchTypeId: string;
   franchiseName: string;
+  /** Every own field of the location (the list filters and facets on these). */
+  values: Record<string, string>;
+  /** __Updated: 20261223T101500Z */
+  updated: string;
 };
 
 export type LocationRecord = {
@@ -118,10 +122,12 @@ async function loadTree(gql: Gql, path: string): Promise<TreeNode | null> {
     for (const c of (n.children?.nodes ?? []) as TreeNode[]) find(c, level + 1);
   };
   find(item, 0);
-  for (const n of deeper) {
-    const sub = await loadTree(gql, n.path);
-    if (sub?.children) n.children = sub.children;
-  }
+  await Promise.all(
+    deeper.map(async (n) => {
+      const sub = await loadTree(gql, n.path);
+      if (sub?.children) n.children = sub.children;
+    }),
+  );
   return item;
 }
 
@@ -141,30 +147,47 @@ export async function loadSitePages(gql: Gql): Promise<{ pages: SitePage[]; loca
 }
 
 const SUMMARY_FIELDS = `access { canRead canWrite } displayName: field(name: "__Display name") { value }
-  city: field(name: "City") { value } state: field(name: "State") { value } phone: field(name: "PrimaryPhone") { value }
-  branchType: field(name: "BranchType") { value } franchiseName: field(name: "FranchiseName") { value }`;
+  updated: field(name: "__Updated") { value }
+  fields(ownFields: true, excludeStandardFields: true, first: 500) { nodes { name value } }`;
+// Items per request: 20 locations with all their fields read in ~0.1 s; bigger single queries risk the server's complexity limit.
+const SUMMARY_BATCH = 20;
+
+type SummaryNode = Node & { access?: { canRead?: boolean } | null; updated?: { value: string } | null };
+
+/** A summary from a location's field values (also used to refresh the list after a save). */
+export const toSummary = (n: { itemId: string; name: string; path: string; displayName: string; values: Record<string, string>; updated: string }): LocationSummary => ({
+  id: n.itemId,
+  name: n.name,
+  path: n.path,
+  displayName: n.displayName || n.name,
+  city: n.values.City || '',
+  state: n.values.State || '',
+  phone: n.values.PrimaryPhone || '',
+  branchTypeId: n.values.BranchType || '',
+  franchiseName: n.values.FranchiseName || '',
+  values: n.values,
+  updated: n.updated,
+});
 
 export async function loadSummaries(gql: Gql, ids: string[]): Promise<LocationSummary[]> {
   if (!ids.length) return [];
-  const q = `query { ${ids
-    .map((id, i) => `l${i}: item(where: { database: "master", itemId: "${guid(id)}", language: "en" }) { itemId name path ${SUMMARY_FIELDS} }`)
-    .join('\n')} }`;
-  const data = await gql<Record<string, (Node & Record<string, { value: string } | null>) | null>>(q);
-  return Object.values(data)
-    .filter((n): n is Node & Record<string, { value: string } | null> => !!n)
+  const batches: string[][] = [];
+  for (let i = 0; i < ids.length; i += SUMMARY_BATCH) batches.push(ids.slice(i, i + SUMMARY_BATCH));
+  const results = await Promise.all(
+    batches.map((batch) =>
+      gql<Record<string, SummaryNode | null>>(
+        `query { ${batch
+          .map((id, i) => `l${i}: item(where: { database: "master", itemId: "${guid(id)}", language: "en" }) { itemId name path ${SUMMARY_FIELDS} }`)
+          .join('\n')} }`,
+      ),
+    ),
+  );
+  return results
+    .flatMap((data) => Object.values(data))
+    .filter((n): n is SummaryNode => !!n)
     // Sitecore normally hides items the caller cannot read; drop any it returns anyway.
-    .filter((n) => (n as unknown as { access?: { canRead?: boolean } }).access?.canRead !== false)
-    .map((n) => ({
-      id: n.itemId,
-      name: n.name,
-      path: n.path,
-      displayName: (n.displayName as { value: string } | null)?.value || n.name,
-      city: n.city?.value || '',
-      state: n.state?.value || '',
-      phone: n.phone?.value || '',
-      branchTypeId: n.branchType?.value || '',
-      franchiseName: n.franchiseName?.value || '',
-    }))
+    .filter((n) => n.access?.canRead !== false)
+    .map((n) => toSummary({ itemId: n.itemId, name: n.name, path: n.path, displayName: n.displayName?.value || '', values: fieldMap(n), updated: n.updated?.value || '' }))
     .sort((a, b) => (a.state + a.city).localeCompare(b.state + b.city));
 }
 
