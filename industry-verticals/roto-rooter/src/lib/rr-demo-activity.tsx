@@ -43,7 +43,7 @@ function customer(): string | null {
   }
 }
 
-export function rrTrack(type: 'page_view' | 'flo_question' | 'offer_click' | 'link_click' | 'search', data: { path?: string; title?: string; text?: string } = {}) {
+export function rrTrack(type: 'page_view' | 'flo_question' | 'offer_click' | 'link_click' | 'search' | 'booking',data: { path?: string; title?: string; text?: string } = {}) {
   const base = endpoint(), who = customer();
   if (!base || !who || typeof window === 'undefined') return;
   const body = JSON.stringify({ customer: who, type, path: data.path ?? window.location.pathname, title: data.title, text: data.text });

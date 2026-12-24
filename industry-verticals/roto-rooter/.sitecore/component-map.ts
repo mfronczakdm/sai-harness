@@ -22,6 +22,7 @@ import * as ThreeColumnCta from 'src/components/pagecontent/ThreeColumnCta';
 import * as Testimonials from 'src/components/pagecontent/Testimonials';
 import * as StatsCounter from 'src/components/pagecontent/StatsCounter';
 import * as ServiceGrid from 'src/components/pagecontent/ServiceGrid';
+import * as ScheduleService from 'src/components/pagecontent/ScheduleService';
 import * as RichText from 'src/components/pagecontent/RichText';
 import * as Quote from 'src/components/pagecontent/Quote';
 import * as Questions from 'src/components/pagecontent/Questions';
@@ -94,6 +95,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['Testimonials', { ...Testimonials, componentType: 'client' }],
   ['StatsCounter', { ...StatsCounter, componentType: 'client' }],
   ['ServiceGrid', { ...ServiceGrid }],
+  ['ScheduleService', { ...ScheduleService, componentType: 'client' }],
   ['RichText', { ...RichText, componentType: 'client' }],
   ['Quote', { ...Quote, componentType: 'client' }],
   ['Questions', { ...Questions, componentType: 'client' }],

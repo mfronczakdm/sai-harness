@@ -4,13 +4,15 @@ import { siteRootPath } from 'lib/rr-locations-server';
 /**
  * Local advisories (site Data/Local Advisories, template Project/RotoRooter/Components/Local Advisory): short,
  * governed messages a branch publishes for its own area (a freeze watch, a water heater offer, hard-water advice).
- * Each one points at a Location Page (Droptree) and lists the Keywords it applies to. FLO shows the ones
+ * Each one points at one or more Location Pages (Location: a Treelist; older items hold a single id) and lists the
+ * Keywords it applies to. FLO shows the ones
  * for the visitor's location that fit their question. Effective From / To, when set, limit when it shows.
  */
 
 export type LocalAdvisory = { headline: string; message: string; link?: { href: string; text?: string } };
 
-type Row = { city: string; state: string; keywords: string[]; from?: number; to?: number } & LocalAdvisory;
+type Place = { city: string; state: string };
+type Row = { places: Place[]; keywords: string[]; from?: number; to?: number } & LocalAdvisory;
 
 const QUERY = /* GraphQL */ `
   query RRLocalAdvisories($path: String!, $language: String!) {
@@ -56,26 +58,30 @@ async function rows(site: string, language: string): Promise<Row[]> {
       const v = by.get(n)?.value;
       return typeof v === 'string' ? v.trim() : '';
     };
-    const loc = by.get('Location') as { fields?: Record<string, { value?: string }> } | null;
+    // Treelist: an array of location items; a value written while the field was a Droptree: one item.
+    type Ref = { fields?: Record<string, { value?: string }> };
+    const raw = by.get('Location') as Ref | Ref[] | null;
+    const places: Place[] = (Array.isArray(raw) ? raw : raw ? [raw] : [])
+      .map((loc) => ({ city: (loc?.fields?.City?.value || '').toLowerCase(), state: (loc?.fields?.State?.value || '').toLowerCase() }))
+      .filter((p) => p.city);
     const linkVal = (by.get('Link')?.value ?? {}) as { href?: string; url?: string; text?: string };
     const href = linkVal.href || linkVal.url || '';
     const row: Row = {
       headline: text('Headline'),
       message: text('Message'),
       link: href ? { href, text: linkVal.text || undefined } : undefined,
-      city: (loc?.fields?.City?.value || '').toLowerCase(),
-      state: (loc?.fields?.State?.value || '').toLowerCase(),
+      places,
       keywords: text('Keywords').toLowerCase().split(/[,;]+/).map((k) => k.trim()).filter(Boolean),
       from: when(by.get('Effective From')?.value),
       to: when(by.get('Effective To')?.value),
     };
-    if (row.headline && row.city) out.push(row);
+    if (row.headline && row.places.length) out.push(row);
   }
   cache.set(key, { at: Date.now(), rows: out });
   return out;
 }
 
-/** The advisories of one location that fit the question, best match first (none when nothing fits). */
+/** The advisories for one location that fit the question, best match first (none when nothing fits). */
 export async function advisoriesFor(
   city: string,
   state: string,
@@ -88,7 +94,7 @@ export async function advisoriesFor(
   const now = Date.now();
   const all = await rows(site, language).catch(() => [] as Row[]);
   return all
-    .filter((r) => r.city === city.toLowerCase() && (!state || !r.state || r.state === state.toLowerCase()))
+    .filter((r) => r.places.some((p) => p.city === city.toLowerCase() && (!state || !p.state || p.state === state.toLowerCase())))
     .filter((r) => (!r.from || r.from <= now) && (!r.to || r.to >= now))
     .map((r) => ({ r, score: r.keywords.filter((k) => q.includes(` ${k}`)).length }))
     .filter((x) => x.score > 0)

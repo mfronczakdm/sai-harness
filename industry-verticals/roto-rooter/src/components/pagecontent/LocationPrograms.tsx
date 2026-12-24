@@ -4,7 +4,7 @@ import { JSX } from 'react';
 import { Field, Link as ContentSdkLink, LinkField, Text, useSitecore } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { useDictionary } from 'lib/rr-location';
-import { PROGRAM_KEYS, RefItem, hrefOf, isChecked, refField, routeFields } from 'lib/rr-location-page';
+import { PROGRAM_KEYS, RefItem, catalogueKeys, hrefOf, isChecked, refField, routeFields } from 'lib/rr-location-page';
 import { LocationIcon } from 'components/non-sitecore/LocationIcons';
 
 /**
@@ -44,7 +44,7 @@ export const Default = (props: LocationProgramsProps): JSX.Element => {
   const isEditing = !!page?.mode?.isEditing;
   const catalogue = props.fields?.data?.datasource?.children?.results ?? [];
   const byKey = new Map(catalogue.map((c) => [c.key?.value || '', c]));
-  const programs = PROGRAM_KEYS.map((key) => ({ key, item: byKey.get(key), offered: isChecked(f[key]) })).filter(
+  const programs = catalogueKeys(PROGRAM_KEYS, catalogue).map((key) => ({ key, item: byKey.get(key), offered: isChecked(f[key]) })).filter(
     (x) => x.item && (x.offered || isEditing)
   );
   const now = Date.now();

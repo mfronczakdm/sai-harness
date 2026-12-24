@@ -4,7 +4,7 @@ import { JSX } from 'react';
 import { Field, ImageField, Link as ContentSdkLink, LinkField, NextImage, Text, useSitecore } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { useDictionary } from 'lib/rr-location';
-import { SERVICE_KEYS, hrefOf, isChecked, routeFields, telHref, textOf } from 'lib/rr-location-page';
+import { SERVICE_KEYS, catalogueKeys, hrefOf, isChecked, routeFields, telHref, textOf } from 'lib/rr-location-page';
 import { LocationIcon, PhoneIcon } from 'components/non-sitecore/LocationIcons';
 
 /**
@@ -35,7 +35,7 @@ export const Default = (props: LocationServicesProps): JSX.Element => {
   const isEditing = !!page?.mode?.isEditing;
   const catalogue = props.fields?.data?.datasource?.children?.results ?? [];
   const byKey = new Map(catalogue.map((c) => [c.key?.value || '', c]));
-  const items = SERVICE_KEYS.map((key) => ({ key, item: byKey.get(key), offered: isChecked(f[key]) })).filter(
+  const items = catalogueKeys(SERVICE_KEYS, catalogue).map((key) => ({ key, item: byKey.get(key), offered: isChecked(f[key]) })).filter(
     (x) => x.item && (x.offered || isEditing)
   );
   const city = textOf(f.City);

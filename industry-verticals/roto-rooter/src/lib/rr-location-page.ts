@@ -57,7 +57,7 @@ export type LocationPageFields = {
   // Licensing
   LicenseInformation?: RichTextField;
   LicensedAndInsured?: Field<boolean | string>;
-  // Services and programs: checkbox fields keyed by name (see SERVICE_KEYS / PROGRAM_KEYS)
+  // Services and programs: checkbox fields named by a catalogue item's Key (see catalogueKeys)
   SpecialOffers?: RefItem[] | null;
   // Home personalization
   HomeHeroTitle?: Field<string>;
@@ -80,6 +80,16 @@ export const SERVICE_KEYS = [
 
 /** The program checkboxes; each matches a Location Programs catalogue item's Key. */
 export const PROGRAM_KEYS = ['FinancingAvailable', 'PipeShieldAvailable', 'SeniorDiscounts', 'MilitaryDiscounts'] as const;
+
+/**
+ * The keys a services or programs section shows, in display order: the original keys first (their fixed order), then
+ * every newer catalogue item in catalogue order. A service created later (catalogue item + a Checkbox field of the same
+ * name on the Location Page template, e.g. from the Rooter Reach app) so shows up with no code change.
+ */
+export const catalogueKeys = (known: readonly string[], catalogue: { key?: { value?: string } | null }[]): string[] => [
+  ...known,
+  ...catalogue.map((c) => c.key?.value || '').filter((k) => k && !known.includes(k)),
+];
 
 /** The location page's own fields (route fields), or an empty record outside a route. */
 export const routeFields = (page?: Page | null): LocationPageFields =>

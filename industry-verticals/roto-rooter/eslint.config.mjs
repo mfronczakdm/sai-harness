@@ -15,6 +15,7 @@ export default defineConfig([
     "node_modules/**",
     "service-app/**",
     "location-manager/**",
+    "rooter-reach/**",
     ".next/**",
     "out/**",
     "build/**",

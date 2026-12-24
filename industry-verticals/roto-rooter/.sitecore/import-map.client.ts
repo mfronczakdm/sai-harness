@@ -26,16 +26,16 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectCoverflow, Pagination, Navigation } from 'swiper/modules';
 import { CountUp } from 'components/non-sitecore/CountUp';
 import { DottedAccent } from 'components/non-sitecore/DottedAccent';
+import { saveLocation, telHref, useChosenLocation, useDictionary, RememberLocation, SearchMessage, useLocationSearch } from 'lib/rr-location';
+import { rrTrack, demoGeo } from 'lib/rr-demo-activity';
 import { FacebookIcon, FacebookShareButton, LinkedinIcon, LinkedinShareButton, TwitterIcon, TwitterShareButton } from 'react-share';
 import Head from 'next/head';
 import { ParallaxBanner } from 'react-scroll-parallax';
 import { ParallaxBackgroundImage } from 'components/non-sitecore/ParallaxBackgroundImage';
-import { useDictionary, RememberLocation, SearchMessage, useLocationSearch, telHref as telHref_c117fdbfb5011b94ecf29bb23e7cde7bb4b5cc14, useChosenLocation } from 'lib/rr-location';
-import { SERVICE_KEYS, hrefOf, isChecked, routeFields, telHref, textOf, PROGRAM_KEYS, refField, isFranchise, mapEmbedSrc, asChosenLocation, numberOf, openNow } from 'lib/rr-location-page';
+import { SERVICE_KEYS, catalogueKeys, hrefOf, isChecked, routeFields, telHref as telHref_b215a11f4b7d5fb611f3a4b2fb8278a341d425eb, textOf, PROGRAM_KEYS, refField, isFranchise, mapEmbedSrc, asChosenLocation, numberOf, openNow } from 'lib/rr-location-page';
 import { LocationIcon, PhoneIcon, ShieldIcon, CheckIcon, ClockIcon, Stars } from 'components/non-sitecore/LocationIcons';
 import { IconAccent } from 'components/non-sitecore/IconAccent';
 import { createPortal } from 'react-dom';
-import { demoGeo, rrTrack } from 'lib/rr-demo-activity';
 import { UserCircle, X, Loader2, RotateCcw, Copy, Check } from 'lucide-react';
 import { personalize } from '@sitecore-content-sdk/personalize';
 import { ProfileIdWidget } from 'components/non-sitecore/ProfileIdWidget';
@@ -183,6 +183,25 @@ const importMap = [
     ]
   },
   {
+    module: 'lib/rr-location',
+    exports: [
+      { name: 'saveLocation', value: saveLocation },
+      { name: 'telHref', value: telHref },
+      { name: 'useChosenLocation', value: useChosenLocation },
+      { name: 'useDictionary', value: useDictionary },
+      { name: 'RememberLocation', value: RememberLocation },
+      { name: 'SearchMessage', value: SearchMessage },
+      { name: 'useLocationSearch', value: useLocationSearch },
+    ]
+  },
+  {
+    module: 'lib/rr-demo-activity',
+    exports: [
+      { name: 'rrTrack', value: rrTrack },
+      { name: 'demoGeo', value: demoGeo },
+    ]
+  },
+  {
     module: 'react-share',
     exports: [
       { name: 'FacebookIcon', value: FacebookIcon },
@@ -212,24 +231,14 @@ const importMap = [
     ]
   },
   {
-    module: 'lib/rr-location',
-    exports: [
-      { name: 'useDictionary', value: useDictionary },
-      { name: 'RememberLocation', value: RememberLocation },
-      { name: 'SearchMessage', value: SearchMessage },
-      { name: 'useLocationSearch', value: useLocationSearch },
-      { name: 'telHref', value: telHref_c117fdbfb5011b94ecf29bb23e7cde7bb4b5cc14 },
-      { name: 'useChosenLocation', value: useChosenLocation },
-    ]
-  },
-  {
     module: 'lib/rr-location-page',
     exports: [
       { name: 'SERVICE_KEYS', value: SERVICE_KEYS },
+      { name: 'catalogueKeys', value: catalogueKeys },
       { name: 'hrefOf', value: hrefOf },
       { name: 'isChecked', value: isChecked },
       { name: 'routeFields', value: routeFields },
-      { name: 'telHref', value: telHref },
+      { name: 'telHref', value: telHref_b215a11f4b7d5fb611f3a4b2fb8278a341d425eb },
       { name: 'textOf', value: textOf },
       { name: 'PROGRAM_KEYS', value: PROGRAM_KEYS },
       { name: 'refField', value: refField },
@@ -261,13 +270,6 @@ const importMap = [
     module: 'react-dom',
     exports: [
       { name: 'createPortal', value: createPortal },
-    ]
-  },
-  {
-    module: 'lib/rr-demo-activity',
-    exports: [
-      { name: 'demoGeo', value: demoGeo },
-      { name: 'rrTrack', value: rrTrack },
     ]
   },
   {

@@ -97,17 +97,36 @@ export async function loadTemplate(gql: Gql): Promise<TemplateSection[]> {
 // ---------------------------------------------------------------------------------------------------------------
 // The site's pages (locations are found by walking Home: the search index can lag behind moved pages)
 
-const PAGE = `itemId name path template { templateId name } displayName: field(name: "__Display name") { value }`;
-const TREE_Q = `query($path: String!) {
-  item(where: { database: "master", path: $path, language: "en" }) { ${PAGE}
-    children(first: 200) { nodes { ${PAGE}
-      children(first: 200) { nodes { ${PAGE}
-        children(first: 200) { nodes { ${PAGE} } } } } } }
+const PAGE = `itemId name path hasChildren template { templateId name } displayName: field(name: "__Display name") { value }`;
+// Three levels per request; a branch deeper than that (Home/locations/us/midwest/chicago) is read with a further request.
+const LEVELS = 3;
+const levels = (n: number): string => (n === 0 ? PAGE : `${PAGE} children(first: 200) { nodes { ${levels(n - 1)} } }`);
+const TREE_Q = `query($path: String!) { item(where: { database: "master", path: $path, language: "en" }) { ${levels(LEVELS)} } }`;
+
+type TreeNode = Node & { hasChildren?: boolean };
+
+async function loadTree(gql: Gql, path: string): Promise<TreeNode | null> {
+  const { item } = await gql<{ item: TreeNode | null }>(TREE_Q, { path });
+  if (!item) return null;
+  // Nodes at the last level read that have children of their own: read their subtrees too.
+  const deeper: TreeNode[] = [];
+  const find = (n: TreeNode, level: number) => {
+    if (level === LEVELS) {
+      if (n.hasChildren) deeper.push(n);
+      return;
+    }
+    for (const c of (n.children?.nodes ?? []) as TreeNode[]) find(c, level + 1);
+  };
+  find(item, 0);
+  for (const n of deeper) {
+    const sub = await loadTree(gql, n.path);
+    if (sub?.children) n.children = sub.children;
   }
-}`;
+  return item;
+}
 
 export async function loadSitePages(gql: Gql): Promise<{ pages: SitePage[]; locationIds: string[] }> {
-  const { item } = await gql<{ item: Node | null }>(TREE_Q, { path: `${CONFIG.siteRoot}/Home` });
+  const item = await loadTree(gql, `${CONFIG.siteRoot}/Home`);
   if (!item) throw new Error(`The site's Home item was not found under ${CONFIG.siteRoot}.`);
   const pages: SitePage[] = [];
   const locationIds: string[] = [];
@@ -155,7 +174,7 @@ export async function loadSummaries(gql: Gql, ids: string[]): Promise<LocationSu
 const RECORD = `itemId name path version access { canRead canWrite }
   displayName: field(name: "__Display name") { value }
   updated: field(name: "__Updated") { value } updatedBy: field(name: "__Updated by") { value }
-  fields(ownFields: true, excludeStandardFields: true) { nodes { name value } }`;
+  fields(ownFields: true, excludeStandardFields: true, first: 500) { nodes { name value } }`;
 
 type RecordNode = Node & {
   version: number;
@@ -227,7 +246,7 @@ export async function publishLocation(gql: Gql, id: string): Promise<string> {
 const OPTIONS_Q = `query($path: String!) {
   item(where: { database: "master", path: $path, language: "en" }) {
     children(first: 200) { nodes { itemId name displayName: field(name: "__Display name") { value }
-      fields(ownFields: true, excludeStandardFields: true) { nodes { name value } } } }
+      fields(ownFields: true, excludeStandardFields: true, first: 500) { nodes { name value } } } }
   }
 }`;
 

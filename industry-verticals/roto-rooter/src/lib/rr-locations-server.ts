@@ -1,10 +1,11 @@
 import client from 'lib/sitecore-client';
 
 /**
- * Server-side lookup of a Roto-Rooter location (the site's Location Page items under Home, template
- * Project/RotoRooter/Pages/Location Page): a 5-digit ZIP listed
- * in ZipCodes, a ZIP starting with a listed 3-digit prefix, the city name, or the state (when only one location is in
- * that state). Used by /api/locations (ZIP search) and /api/flo (the FLO assistant).
+ * Server-side lookup of a Roto-Rooter location (the site's Location Page items anywhere below Home, template
+ * Project/RotoRooter/Pages/Location Page, e.g. Home/locations/us/midwest/chicago): a 5-digit ZIP listed in ZipCodes,
+ * a ZIP starting with a listed 3-digit prefix, a Canadian postal code starting with a listed prefix (M, L8, V1V ...),
+ * the city name, or the state / province (when only one location is in it). Used by /api/locations (ZIP search) and
+ * /api/flo (the FLO assistant).
  */
 
 type LinkJson = { value?: { href?: string; text?: string; url?: string } } | null;
@@ -42,18 +43,24 @@ const SITE_ROOT = /* GraphQL */ `
 /** The Location Page template (Project/RotoRooter/Pages/Location Page). */
 export const LOCATION_PAGE_TEMPLATE = '4FDF4036-ED63-410D-B7C1-19210A52CCD2';
 
-// Only the fields the search needs, in pages of 10: Edge rejects a children query with every own field of
-// 100 items ("Query is too complex to execute").
-const LOCATIONS = /* GraphQL */ `
-  query RRLocations($path: String!, $language: String!, $templates: [String], $after: String) {
+// The tree is walked one level at a time: the children of an item in pages of 10, with only the fields the search
+// needs (Edge rejects a children query with every own field of 100 items, "Query is too complex to execute").
+// Location pages are leaves; any other item with children (region folders such as locations/us/midwest) is walked.
+const CHILDREN = /* GraphQL */ `
+  query RRLocations($path: String!, $language: String!, $after: String) {
     item(path: $path, language: $language) {
-      children(first: 10, after: $after, includeTemplateIDs: $templates) {
+      children(first: 10, after: $after) {
         pageInfo {
           hasNext
           endCursor
         }
         results {
           name
+          path
+          hasChildren
+          template {
+            id
+          }
           city: field(name: "City") { value }
           state: field(name: "State") { value }
           zip: field(name: "ZipCodes") { value }
@@ -76,6 +83,8 @@ const STATES: Record<string, string> = {
   OK: 'oklahoma', OR: 'oregon', PA: 'pennsylvania', RI: 'rhode island', SC: 'south carolina', SD: 'south dakota',
   TN: 'tennessee', TX: 'texas', UT: 'utah', VT: 'vermont', VA: 'virginia', WA: 'washington', WV: 'west virginia',
   WI: 'wisconsin', WY: 'wyoming', DC: 'district of columbia',
+  AB: 'alberta', BC: 'british columbia', MB: 'manitoba', NB: 'new brunswick', NL: 'newfoundland', NS: 'nova scotia',
+  ON: 'ontario', PE: 'prince edward island', QC: 'quebec', SK: 'saskatchewan',
 };
 
 const link = (j?: LinkJson) => {
@@ -87,13 +96,15 @@ const link = (j?: LinkJson) => {
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 function match(records: Rec[], query: string): Rec | undefined {
-  const zip = query.match(/\b\d{5}\b/)?.[0];
+  // A US ZIP, or a Canadian postal code (A1A 1A1, or its first three characters), compared without the space.
+  const postal = query.match(/\b[A-Za-z]\d[A-Za-z](?:\s?\d[A-Za-z]\d)?\b/)?.[0];
+  const zip = query.match(/\b\d{5}\b/)?.[0] ?? postal?.replace(/\s+/g, '').toUpperCase();
   if (zip) {
-    const tokens = (r: Rec) => (r.zip || '').split(/[\s,;]+/).filter(Boolean);
+    const tokens = (r: Rec) => (r.zip || '').toUpperCase().split(/[\s,;]+/).filter(Boolean);
     return (
       records.find((r) => tokens(r).includes(zip)) ??
       records
-        .map((r) => ({ r, best: Math.max(0, ...tokens(r).filter((t) => t.length < 5 && zip.startsWith(t)).map((t) => t.length)) }))
+        .map((r) => ({ r, best: Math.max(0, ...tokens(r).filter((t) => t.length < zip.length && zip.startsWith(t)).map((t) => t.length)) }))
         .filter((x) => x.best > 0)
         .sort((a, b) => b.best - a.best)[0]?.r
     );
@@ -118,48 +129,76 @@ export async function siteRootPath(site: string): Promise<string | undefined> {
   return root?.site?.siteInfo?.rootPath || undefined;
 }
 
-/** The location serving a ZIP / city / state query, or null. Throws when Sitecore cannot be reached. */
+type Val = { value?: string } | null;
+type Child = {
+  name?: string;
+  path?: string;
+  hasChildren?: boolean;
+  template?: { id?: string } | null;
+  city?: Val;
+  state?: Val;
+  zip?: Val;
+  phone?: Val;
+  heroTitle?: Val;
+  booking?: { jsonValue?: LinkJson } | null;
+  promo?: { jsonValue?: LinkJson } | null;
+};
+type ChildPage = { item?: { children?: { pageInfo?: { hasNext?: boolean; endCursor?: string }; results?: Child[] } } };
+
+const sameId = (a?: string, b?: string) =>
+  !!a && !!b && a.replace(/[{}-]/g, '').toLowerCase() === b.replace(/[{}-]/g, '').toLowerCase();
+
+// The records change rarely and one FLO answer may run several lookups: keep them a minute per site and language.
+const TTL = 60 * 1000;
+const MAX_REQUESTS = 200;
+const cache = new Map<string, { at: number; records: Rec[] }>();
+
+/** Every Location Page below Home, with its page URL path (its item path below Home, e.g. /locations/us/midwest/chicago). */
+async function loadRecords(rootPath: string, language: string): Promise<Rec[]> {
+  const key = `${rootPath}|${language}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < TTL) return hit.records;
+  const home = `${rootPath}/Home`;
+  const records: Rec[] = [];
+  const queue: { path: string; depth: number }[] = [{ path: home, depth: 0 }];
+  let requests = 0;
+  while (queue.length && requests < MAX_REQUESTS) {
+    const { path, depth } = queue.shift()!;
+    let after: string | undefined;
+    while (requests < MAX_REQUESTS) {
+      requests++;
+      const data = await client.getData<ChildPage>(CHILDREN, { path, language, after });
+      const c = data?.item?.children;
+      for (const child of c?.results ?? []) {
+        if (sameId(child.template?.id, LOCATION_PAGE_TEMPLATE)) {
+          const below = child.path && child.path.toLowerCase().startsWith(`${home.toLowerCase()}/`) ? child.path.slice(home.length) : '';
+          records.push({
+            city: child.city?.value || undefined,
+            state: child.state?.value || undefined,
+            zip: child.zip?.value || undefined,
+            phone: child.phone?.value || undefined,
+            heroTitle: child.heroTitle?.value || undefined,
+            page: below ? below.toLowerCase().replace(/ /g, '-') : child.name ? `/${child.name}` : undefined,
+            booking: child.booking?.jsonValue ?? null,
+            promo: child.promo?.jsonValue ?? null,
+          });
+        } else if (child.hasChildren && child.path && depth < 6) {
+          queue.push({ path: child.path, depth: depth + 1 });
+        }
+      }
+      if (!c?.pageInfo?.hasNext || !c.pageInfo.endCursor) break;
+      after = c.pageInfo.endCursor;
+    }
+  }
+  cache.set(key, { at: Date.now(), records });
+  return records;
+}
+
+/** The location serving a ZIP / postal code / city / state query, or null. Throws when Sitecore cannot be reached. */
 export async function findLocation(query: string, site: string, language: string): Promise<FoundLocation | null> {
   const rootPath = await siteRootPath(site);
   if (!rootPath) return null;
-  type Val = { value?: string } | null;
-  type Child = {
-    name?: string;
-    city?: Val;
-    state?: Val;
-    zip?: Val;
-    phone?: Val;
-    heroTitle?: Val;
-    booking?: { jsonValue?: LinkJson } | null;
-    promo?: { jsonValue?: LinkJson } | null;
-  };
-  type Page = { item?: { children?: { pageInfo?: { hasNext?: boolean; endCursor?: string }; results?: Child[] } } };
-  const children: Child[] = [];
-  let after: string | undefined;
-  for (let i = 0; i < 20; i++) {
-    const data = await client.getData<Page>(LOCATIONS, {
-      path: `${rootPath}/Home`,
-      language,
-      templates: [LOCATION_PAGE_TEMPLATE],
-      after,
-    });
-    const c = data?.item?.children;
-    children.push(...(c?.results ?? []));
-    if (!c?.pageInfo?.hasNext || !c.pageInfo.endCursor) break;
-    after = c.pageInfo.endCursor;
-  }
-  const records: Rec[] = children.map((child) => ({
-    city: child.city?.value || undefined,
-    state: child.state?.value || undefined,
-    zip: child.zip?.value || undefined,
-    phone: child.phone?.value || undefined,
-    heroTitle: child.heroTitle?.value || undefined,
-    // Location pages sit directly under Home, so the page URL is /<item name>.
-    page: child.name ? `/${child.name}` : undefined,
-    booking: child.booking?.jsonValue ?? null,
-    promo: child.promo?.jsonValue ?? null,
-  }));
-  const rec = match(records, query);
+  const rec = match(await loadRecords(rootPath, language), query);
   const page = rec?.page;
   if (!rec || !page) return null;
   return {
