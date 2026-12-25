@@ -232,23 +232,7 @@ export function App() {
           </span>
         )}
       </header>
-      {identity?.isAdministrator && conn?.mode === 'marketplace' && (
-        <div className="notice">
-          <Icon name="alert" size={16} />
-          {conn.auth === 'app' ? (
-            <span>
-              This app is running with <strong>built-in authorization</strong>: Sitecore runs its requests as the app&apos;s own administrator client
-              (<strong>{identity.name}</strong>), so item security does not apply and every location is listed. Set up custom authorization (see the
-              README) so the app runs as the signed-in user.
-            </span>
-          ) : (
-            <span>
-              Sitecore treats <strong>{identity.name}</strong> as an administrator, so item security is not applied and every location is listed. Sign in
-              with a non-admin account to see a franchise owner&apos;s view.
-            </span>
-          )}
-        </div>
-      )}
+      {/* No administrator banner (it distracted demo audiences): the topbar's Admin badge and its tooltip say the same. */}
 
       <div className={`body${listOpen ? ' list-open' : ''}`}>
         {loading ? (
