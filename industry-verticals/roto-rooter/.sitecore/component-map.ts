@@ -39,6 +39,7 @@ import * as LocationInfo from 'src/components/pagecontent/LocationInfo';
 import * as LocationHero from 'src/components/pagecontent/LocationHero';
 import * as LocationFinder from 'src/components/pagecontent/LocationFinder';
 import * as LocationDetails from 'src/components/pagecontent/LocationDetails';
+import * as LocationAdvisories from 'src/components/pagecontent/LocationAdvisories';
 import * as ImageGallery from 'src/components/pagecontent/ImageGallery';
 import * as HeroBanner from 'src/components/pagecontent/HeroBanner';
 import * as Hero from 'src/components/pagecontent/Hero';
@@ -112,6 +113,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['LocationHero', { ...LocationHero, componentType: 'client' }],
   ['LocationFinder', { ...LocationFinder, componentType: 'client' }],
   ['LocationDetails', { ...LocationDetails }],
+  ['LocationAdvisories', { ...LocationAdvisories }],
   ['ImageGallery', { ...ImageGallery, componentType: 'client' }],
   ['HeroBanner', { ...HeroBanner, componentType: 'client' }],
   ['Hero', { ...Hero, componentType: 'client' }],

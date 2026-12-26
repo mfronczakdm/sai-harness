@@ -11,7 +11,7 @@ import { siteRootPath } from 'lib/rr-locations-server';
 
 export type LocalAdvisory = { headline: string; message: string; link?: { href: string; text?: string } };
 
-type Place = { city: string; state: string };
+type Place = { id: string; city: string; state: string };
 type Row = { places: Place[]; keywords: string[]; from?: number; to?: number } & LocalAdvisory;
 
 const QUERY = /* GraphQL */ `
@@ -30,6 +30,9 @@ const QUERY = /* GraphQL */ `
 `;
 
 const TTL = 60 * 1000;
+
+/** Item ids compared without braces, dashes or case. */
+const normId = (v: unknown): string => (typeof v === 'string' ? v.replace(/[{}-]/g, '').toLowerCase() : '');
 const cache = new Map<string, { at: number; rows: Row[] }>();
 
 /** Sitecore datetime "20261222T000000Z" (or ISO) → epoch ms; empty or the 0001 min date → undefined. */
@@ -59,11 +62,11 @@ async function rows(site: string, language: string): Promise<Row[]> {
       return typeof v === 'string' ? v.trim() : '';
     };
     // Treelist: an array of location items; a value written while the field was a Droptree: one item.
-    type Ref = { fields?: Record<string, { value?: string }> };
+    type Ref = { id?: string; fields?: Record<string, { value?: string }> };
     const raw = by.get('Location') as Ref | Ref[] | null;
     const places: Place[] = (Array.isArray(raw) ? raw : raw ? [raw] : [])
-      .map((loc) => ({ city: (loc?.fields?.City?.value || '').toLowerCase(), state: (loc?.fields?.State?.value || '').toLowerCase() }))
-      .filter((p) => p.city);
+      .map((loc) => ({ id: normId(loc?.id), city: (loc?.fields?.City?.value || '').toLowerCase(), state: (loc?.fields?.State?.value || '').toLowerCase() }))
+      .filter((p) => p.city || p.id);
     const linkVal = (by.get('Link')?.value ?? {}) as { href?: string; url?: string; text?: string };
     const href = linkVal.href || linkVal.url || '';
     const row: Row = {
@@ -101,4 +104,19 @@ export async function advisoriesFor(
     .sort((a, b) => b.score - a.score)
     .slice(0, max)
     .map(({ r }) => ({ headline: r.headline, message: r.message, link: r.link }));
+}
+
+/**
+ * The advisories that point at one Location Page (by its item id), current ones only (Effective From / To), in
+ * Data/Local Advisories order. No keyword match: LocationAdvisories shows every advisory set for the location.
+ */
+export async function advisoriesForPage(pageId: string, site: string, language: string): Promise<LocalAdvisory[]> {
+  const id = normId(pageId);
+  if (!id) return [];
+  const now = Date.now();
+  const all = await rows(site, language).catch(() => [] as Row[]);
+  return all
+    .filter((r) => r.places.some((p) => p.id === id))
+    .filter((r) => (!r.from || r.from <= now) && (!r.to || r.to >= now))
+    .map((r) => ({ headline: r.headline, message: r.message, link: r.link }));
 }

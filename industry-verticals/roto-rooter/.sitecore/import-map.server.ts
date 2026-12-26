@@ -11,6 +11,8 @@ import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
 import { Link, NextImage, RichText, Text, AppPlaceholder } from '@sitecore-content-sdk/nextjs';
 import componentMap from '.sitecore/component-map';
 import { RememberLocation } from 'lib/rr-location';
+import { getMessages } from 'next-intl/server';
+import { advisoriesForPage } from 'lib/rr-local-advisories';
 
 const importMap = [
   {
@@ -41,6 +43,18 @@ const importMap = [
     module: 'lib/rr-location',
     exports: [
       { name: 'RememberLocation', value: RememberLocation },
+    ]
+  },
+  {
+    module: 'next-intl/server',
+    exports: [
+      { name: 'getMessages', value: getMessages },
+    ]
+  },
+  {
+    module: 'lib/rr-local-advisories',
+    exports: [
+      { name: 'advisoriesForPage', value: advisoriesForPage },
     ]
   }
 ] as ImportEntry[];
