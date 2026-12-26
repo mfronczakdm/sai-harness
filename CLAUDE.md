@@ -50,6 +50,7 @@ here in full, never summarised (a summary drifts): when anything else disagrees,
 | `node harness/scripts/media-upload.mjs <customer>` | upload images to the Media Library when `CH_ENABLED=false` (skips files over 50 MB) |
 | `node harness/scripts/component-showcase.mjs [--apply]` | the base site's hidden `/Home/components` pages: each component alone, every defined variant (outside demo runs) |
 | `node harness/scripts/component-catalog.mjs [--base <url>]` | regenerate `industry-verticals/prospera/docs/ai/catalog/components.md` (fields, templates, what each component can show, screenshots and measured shape per variant; base app running) |
+| `node harness/scripts/profile-import.mjs check\|validate\|upload\|wait\|results\|deletes ...` | sample visitors through the SitecoreAI Profile Import API (skill `demo-profile-import`) |
 | `node harness/scripts/name-check.mjs` · `sync-skills.mjs` | R18 (nothing prospect-specific in the harness) · R19 |
 
 ## The customer app (Next.js 16, App Router, Content SDK 2.x)

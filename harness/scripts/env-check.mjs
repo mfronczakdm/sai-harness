@@ -10,6 +10,8 @@ const rows = [
   ["SITECORE_EDITING_SECRET", "recommended", "copied into each demo app's .env.local"],
   ["SITECORE_ENVIRONMENT_ID", "recommended", "authoring (CM) environment id: pins the Sites API and creates the editing host"],
   ["SITECORE_CM_HOST", "required", "CM host (https://xmc-....sitecorecloud.io): the run gate, link-audit, attach-images and media-upload read and write Sitecore through Authoring GraphQL"],
+  ["PROFILE_IMPORT_API_URL", "optional", "Profile Import API endpoint (sample visitors: demo-profile-import)"],
+  ["PROFILE_IMPORT_API_KEY", "optional", "Profile Import API key"],
   ["CH_HOST", "ifCH", "Content Hub host"], ["CH_USER", "ifCH", "Content Hub user"], ["CH_PASSWORD", "ifCH", "Content Hub password"],
 ];
 const chOn = String(ENV.CH_ENABLED).toLowerCase() === "true";
