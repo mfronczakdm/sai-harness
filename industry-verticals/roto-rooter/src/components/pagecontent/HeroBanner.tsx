@@ -1,6 +1,6 @@
 'use client';
 
-import { JSX, ReactNode } from 'react';
+import { JSX, ReactNode, useState } from 'react';
 import {
   Field,
   ImageField,
@@ -91,6 +91,8 @@ type RRFields = Partial<Fields> & {
   QuickOrderLink?: LinkField;
   QuickOrderText?: Field<string>;
   QuickOrderTitle?: Field<string>;
+  /** HeroBannerRotoRooter (derived template): a video (embed URL) that plays over the Image as its poster. */
+  Video?: LinkField;
 };
 type RRProps = ComponentProps & { params: { [key: string]: string }; fields: RRFields };
 
@@ -284,10 +286,19 @@ export const RotoRooterLocal = (props: RRProps): JSX.Element => {
   );
 };
 
+const PlayIcon = (): JSX.Element => (
+  <svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true" focusable="false">
+    <circle cx="40" cy="40" r="36" fill="none" stroke="#fff" strokeWidth="5" />
+    <path d="M32 25l24 15-24 15z" fill="#fff" />
+  </svg>
+);
+
 const ServiceHeroBody = ({ props }: { props: RRProps }): JSX.Element => {
   const { page } = useSitecore();
   const isEditing = page.mode.isEditing;
   const f = props.fields ?? {};
+  const [playing, setPlaying] = useState(false);
+  const videoUrl = f.Video?.value?.href || '';
   return (
     <div className="container rr-hero__row">
       <div className="rr-hero__content">
@@ -312,7 +323,26 @@ const ServiceHeroBody = ({ props }: { props: RRProps }): JSX.Element => {
         </div>
       </div>
       <div className="rr-hero__media rr-hero__media--card">
-        <NextImage field={f.Image} className="rr-hero__img" width={1008} height={448} priority />
+        {playing && videoUrl ? (
+          <div className="rr-hero__video">
+            <iframe
+              src={`${videoUrl}${videoUrl.includes('?') ? '&' : '?'}autoplay=1`}
+              title={f.Title?.value || 'Video'}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        ) : (
+          <>
+            <NextImage field={f.Image} className="rr-hero__img" width={1008} height={448} priority />
+            {videoUrl && !isEditing && (
+              <button type="button" className="rr-hero__play" onClick={() => setPlaying(true)} aria-label={`Play video: ${f.Title?.value || ''}`}>
+                <PlayIcon />
+              </button>
+            )}
+          </>
+        )}
+        {isEditing && <Link field={f.Video ?? { value: {} }} className="rr-hero__video-edit" />}
         {(hasLink(f.Cta2) || isEditing) && (
           <div className="rr-hero__bar">
             <Link field={f.Cta2 ?? { value: {} }}>

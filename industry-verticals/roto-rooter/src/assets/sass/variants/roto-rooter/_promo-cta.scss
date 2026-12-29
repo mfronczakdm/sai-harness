@@ -85,6 +85,36 @@
     .rr-promo__row { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); gap: 3rem 8rem; }
   }
 
+  // ---- navy band, text and checklists left, product photo right (water heater replacement band)
+  &--navysplit {
+    background: var(--v-navy);
+    color: #fff;
+    padding: 3rem 0;
+    > .container { max-width: 1030px; }   // the live band is narrower than the site container
+
+    .rr-promo__row { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem 4rem; }
+    .rr-promo__title { color: #fff; font-size: 2.6rem; line-height: 1.15; }
+    .rr-promo__text {
+      color: #fff;
+
+      h3 { font-family: var(--font-family-heading); font-weight: 700; text-transform: uppercase; font-size: 2.4rem; line-height: 1.15; margin: 1.5rem 0 0.75rem; color: #fff; }
+      ul { list-style: none; padding-left: 0; margin: 0.5rem 0 0; }
+      li { position: relative; padding-left: 2rem; margin: 0 0 0.35rem; }
+      li::before { content: ''; position: absolute; left: 0.2rem; top: 0.3rem; width: 1rem; height: 0.55rem; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); }
+      a { color: #fff; }
+    }
+    .rr-promo__actions { justify-content: center; }
+    .rr-promo__img { max-height: 520px; object-fit: contain; }
+  }
+
+  // ---- white band, no picture
+  &--textonly {
+    background: #fff;
+    padding: 2rem 0;
+
+    .rr-promo__title { font-size: 2.6rem; }
+  }
+
   // long text with a list: clamped until "Read More" (code-drawn toggle)
   &--clamped .rr-promo__text {
     max-height: 18rem;
@@ -145,7 +175,8 @@
   @media (max-width: 991.98px) {
     &__row,
     &--split .rr-promo__row,
-    &--navyvideo .rr-promo__row { grid-template-columns: 1fr; gap: 2rem; }
+    &--navyvideo .rr-promo__row,
+    &--navysplit .rr-promo__row { grid-template-columns: 1fr; gap: 2rem; }
 
     &--split + &--split {
       .rr-promo__media { order: 0; }

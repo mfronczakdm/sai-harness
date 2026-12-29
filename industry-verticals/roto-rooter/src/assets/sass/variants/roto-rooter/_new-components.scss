@@ -80,11 +80,19 @@
 
   &__cta {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 1rem;
     margin-top: 2rem;
 
     .rr-btn svg { margin-left: 0.25rem; }
   }
+
+  // the second list button (Link2): white with navy text
+  &__btn2 { border-color: #e3e5ee; }
+
+  // subtitle under the heading (list Text)
+  &__subtitle { text-align: center; margin: -0.5rem 0 1.5rem; p { margin: 0; } }
 
   // RotoRooter (services): diagonal navy / lilac band, white cards, centre card enlarged
   &--services {

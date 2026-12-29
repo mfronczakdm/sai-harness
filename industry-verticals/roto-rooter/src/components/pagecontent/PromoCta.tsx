@@ -342,5 +342,38 @@ export const RotoRooterNavyVideo = (props: RRPromoProps): JSX.Element => {
   );
 };
 
+/* RotoRooterNavySplit: navy band; white heading, text (subheadings and checklists) and a red button left, product photo right. */
+export const RotoRooterNavySplit = (props: RRPromoProps): JSX.Element => {
+  const id = props.params?.RenderingIdentifier;
+  const { page } = useSitecore();
+  const isEditing = page.mode.isEditing;
+  const f = props.fields ?? {};
+  return (
+    <div className={rrClass(props, 'navysplit')} id={id ? id : undefined}>
+      <div className="container rr-promo__row">
+        <PromoText f={f} isEditing={isEditing} buttonClass="rr-btn" />
+        <div className="rr-promo__media">
+          <NextImage field={f.Image} className="rr-promo__img" width={620} height={520} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* RotoRooterText: white band, no picture; heading, text and an optional button. */
+export const RotoRooterText = (props: RRPromoProps): JSX.Element => {
+  const id = props.params?.RenderingIdentifier;
+  const { page } = useSitecore();
+  const isEditing = page.mode.isEditing;
+  const f = props.fields ?? {};
+  return (
+    <div className={rrClass(props, 'textonly')} id={id ? id : undefined}>
+      <div className="container">
+        <PromoText f={f} isEditing={isEditing} buttonClass="rr-btn" />
+      </div>
+    </div>
+  );
+};
+
 /* RotoRooter: the client's base Promo CTA look (rounded photo beside text). */
 export const RotoRooter = (props: RRPromoProps): JSX.Element => <RotoRooterImageLeft {...props} />;

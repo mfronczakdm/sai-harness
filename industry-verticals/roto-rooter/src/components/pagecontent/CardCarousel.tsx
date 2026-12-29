@@ -43,7 +43,10 @@ interface CardCarouselFields {
     datasource?: {
       id?: string;
       title?: JsonValue<Field<string>>;
+      /** Text (subtitle under the heading) and Link2 (a second button), added for the water heater page. */
+      text?: JsonValue<Field<string>>;
       link?: JsonValue<LinkField>;
+      link2?: JsonValue<LinkField>;
       children?: { results?: CardItem[] };
     };
   };
@@ -179,15 +182,23 @@ const Slider = ({
   );
 };
 
-const ListButton = ({ link, className }: { link?: LinkField; className: string }): JSX.Element | null =>
-  link?.value?.href || link?.value?.text ? (
+const hasHref = (l?: LinkField): boolean => !!(l?.value?.href || l?.value?.text);
+
+const ButtonLink = ({ link, className }: { link?: LinkField; className: string }): JSX.Element => (
+  <ContentSdkLink field={lf(link)} className={className}>
+    {link?.value?.text}
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+      <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="3" />
+    </svg>
+  </ContentSdkLink>
+);
+
+/** The list's button (Link) and an optional second one (Link2, outlined), side by side. */
+const ListButton = ({ link, link2, className }: { link?: LinkField; link2?: LinkField; className: string }): JSX.Element | null =>
+  hasHref(link) || hasHref(link2) ? (
     <div className="card-carousel__cta">
-      <ContentSdkLink field={lf(link)} className={className}>
-        {link?.value?.text}
-        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
-          <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="3" />
-        </svg>
-      </ContentSdkLink>
+      {hasHref(link) && <ButtonLink link={link} className={className} />}
+      {hasHref(link2) && <ButtonLink link={link2} className="rr-btn rr-btn--white card-carousel__btn2" />}
     </div>
   ) : null;
 
@@ -293,6 +304,7 @@ export const RotoRooterVideos = (props: CardCarouselProps): JSX.Element => {
             <Text field={ds.title?.jsonValue} />
           </h2>
         )}
+        {(ds.text?.jsonValue?.value || isEditing) && <RichText field={ds.text?.jsonValue} className="card-carousel__subtitle" />}
         <Slider
           items={items}
           name={uid}
@@ -318,7 +330,8 @@ export const RotoRooterVideos = (props: CardCarouselProps): JSX.Element => {
             );
           }}
         />
-        <ListButton link={ds.link?.jsonValue} className="rr-btn" />
+        <ListButton link={ds.link?.jsonValue} link2={ds.link2?.jsonValue} className="rr-btn" />
+        {isEditing && <ContentSdkLink field={lf(ds.link2?.jsonValue)} className="card-carousel__link" />}
       </div>
       {playing && (
         <div className="card-carousel__modal" role="dialog" aria-modal="true" onClick={() => setPlaying(null)}>

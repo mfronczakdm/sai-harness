@@ -17,6 +17,10 @@ const lf = (l?: LinkField): LinkField => l ?? { value: {} };
  * ServiceGrid: a list component. Parent: Title. Children: Icon, Title, Text, Link.
  * Default / RotoRooter: a static 3-column grid of icon + linked title + text.
  * RotoRooterStacked: the same items one per row, no icons (titled paragraphs).
+ * Parent Text (intro), Note (closing paragraph) and Link (one button), added for the water heater page:
+ * RotoRooterProblemCards: navy band; heading, intro, white cards with a round icon on top, title and a bullet list (item Text).
+ * RotoRooterTipCards: heading, intro, cards with a navy title bar and centred text, one centred button.
+ * RotoRooterChecklist: heading, intro, the item titles as a bulleted list, the closing note.
  */
 
 type JsonValue<T> = { jsonValue?: T };
@@ -33,6 +37,9 @@ interface ServiceGridFields {
   data?: {
     datasource?: {
       title?: JsonValue<Field<string>>;
+      text?: JsonValue<Field<string>>;
+      note?: JsonValue<Field<string>>;
+      link?: JsonValue<LinkField>;
       children?: { results?: GridItem[] };
     };
   };
@@ -163,7 +170,94 @@ const Faq = ({ props, open = false }: { props: ServiceGridProps; open?: boolean 
   );
 };
 
+type DS = NonNullable<NonNullable<ServiceGridFields['data']>['datasource']>;
+const val = (f?: JsonValue<Field<string>>): boolean => !!f?.jsonValue?.value;
+const hasLink = (l?: JsonValue<LinkField>): boolean => !!l?.jsonValue?.value?.href;
+
+const Empty = ({ props }: { props: ServiceGridProps }): JSX.Element => (
+  <section className={`component service-grid ${props.params?.styles || ''}`}>
+    <div className="container py-5 text-center">ServiceGrid: no datasource selected</div>
+  </section>
+);
+
+/** The band heading and intro shared by the card and checklist looks. */
+const Head = ({ ds, isEditing }: { ds: DS; isEditing: boolean }): JSX.Element => (
+  <>
+    {(val(ds.title) || isEditing) && (
+      <h2 className="rr-sg__title">
+        <Text field={ds.title?.jsonValue} />
+      </h2>
+    )}
+    {(val(ds.text) || isEditing) && <RichText field={ds.text?.jsonValue} className="rr-sg__intro" />}
+  </>
+);
+
+const Button = ({ ds, isEditing }: { ds: DS; isEditing: boolean }): JSX.Element | null =>
+  hasLink(ds.link) || isEditing ? (
+    <div className="rr-sg__actions">
+      <ContentSdkLink field={lf(ds.link?.jsonValue)} className="rr-btn" />
+    </div>
+  ) : null;
+
+const Cards = ({ props, look }: { props: ServiceGridProps; look: 'problems' | 'tips' }): JSX.Element => {
+  const ds = props.fields?.data?.datasource;
+  const id = props.params?.RenderingIdentifier;
+  const isEditing = !!props.page?.mode?.isEditing;
+  if (!ds) return <Empty props={props} />;
+  const items = ds.children?.results ?? [];
+  return (
+    <section className={`component service-grid rr-sg rr-sg--${look} ${props.params?.styles || ''}`.trim()} id={id ? id : undefined}>
+      <div className="container">
+        <Head ds={ds} isEditing={isEditing} />
+        <ul className="rr-sg__cards">
+          {items.map((item) => (
+            <li key={item.id} className="rr-sg__card">
+              {look === 'problems' && (item.icon?.jsonValue?.value?.src || isEditing) && (
+                <span className="rr-sg__icon">
+                  <ContentSdkImage field={item.icon?.jsonValue} width={60} height={60} />
+                </span>
+              )}
+              <h3 className="rr-sg__card-title">
+                <Text field={item.title?.jsonValue} />
+              </h3>
+              <RichText field={item.text?.jsonValue} className="rr-sg__card-text" />
+            </li>
+          ))}
+        </ul>
+        <Button ds={ds} isEditing={isEditing} />
+      </div>
+    </section>
+  );
+};
+
+const Checklist = ({ props }: { props: ServiceGridProps }): JSX.Element => {
+  const ds = props.fields?.data?.datasource;
+  const id = props.params?.RenderingIdentifier;
+  const isEditing = !!props.page?.mode?.isEditing;
+  if (!ds) return <Empty props={props} />;
+  const items = ds.children?.results ?? [];
+  return (
+    <section className={`component service-grid rr-sg rr-sg--checklist ${props.params?.styles || ''}`.trim()} id={id ? id : undefined}>
+      <div className="container">
+        <Head ds={ds} isEditing={isEditing} />
+        <ul className="rr-sg__list">
+          {items.map((item) => (
+            <li key={item.id}>
+              <Text field={item.title?.jsonValue} />
+            </li>
+          ))}
+        </ul>
+        {(val(ds.note) || isEditing) && <RichText field={ds.note?.jsonValue} className="rr-sg__note" />}
+        <Button ds={ds} isEditing={isEditing} />
+      </div>
+    </section>
+  );
+};
+
 export const Default = (props: ServiceGridProps): JSX.Element => <Grid props={props} look="grid" />;
+export const RotoRooterProblemCards = (props: ServiceGridProps): JSX.Element => <Cards props={props} look="problems" />;
+export const RotoRooterTipCards = (props: ServiceGridProps): JSX.Element => <Cards props={props} look="tips" />;
+export const RotoRooterChecklist = (props: ServiceGridProps): JSX.Element => <Checklist props={props} />;
 export const RotoRooterFaq = (props: ServiceGridProps): JSX.Element => <Faq props={props} />;
 export const RotoRooterFaqOpen = (props: ServiceGridProps): JSX.Element => <Faq props={props} open />;
 export const RotoRooter = (props: ServiceGridProps): JSX.Element => <Grid props={props} look="grid" />;

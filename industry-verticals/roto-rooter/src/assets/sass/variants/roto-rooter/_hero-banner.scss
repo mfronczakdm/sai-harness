@@ -171,6 +171,30 @@
     .rr-hero__img { aspect-ratio: 9 / 5; object-fit: cover; }
   }
 
+  // the service hero's video (HeroBannerRotoRooter Video): the Image is the poster, a drawn play button starts it
+  &__play {
+    position: absolute;
+    inset: 0 0 46px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+
+    svg { transition: transform 0.15s ease; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)); }
+    &:hover svg { transform: scale(1.06); }
+  }
+
+  &__video {
+    position: relative;
+    aspect-ratio: 9 / 5;
+    background: #000;
+
+    iframe { position: absolute; inset: 0 0 46px; width: 100%; height: calc(100% - 46px); border: 0; }
+  }
+
+  &__video-edit { display: block; font-size: 0.8rem; padding: 0.25rem 0.5rem; }
+
   &__bar {
     position: absolute;
     left: 0;
