@@ -105,27 +105,37 @@ function slotsFor(day: string, now: Date) {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
 
+/** The Events API only takes phone numbers in E.164 (+15135550100); PHONE has already checked it is a US/Canadian number. */
+const e164 = (phone: string) => `+1${phone.replace(/\D/g, '').slice(-10)}`;
+
 /**
  * Makes the visitor a known profile (identity rule: provider "email"), then records the booking on it. The identity goes
  * first and is awaited so the event lands on the known profile; if it fails the event is still sent. Both calls reject when
  * the Events SDK is not initialized (local development, see Bootstrap.tsx), which must never disturb the booking.
+ *
+ * Sitecore refuses the WHOLE identity when one contact field is invalid, and the SDK reports that only as a null result:
+ * then the identity is sent again with the email alone. The street is left out on purpose: the SDK types it as a list and
+ * the Events API answers a list with a 500.
  */
 async function trackScheduledService(form: Form) {
   const base = { channel: 'WEB', currency: 'USD' };
   const email = form.email.trim().toLowerCase();
+  const who = { ...base, identifiers: [{ provider: 'email', id: email }], email };
   const [firstName, ...rest] = form.fullName.trim().split(/\s+/);
-  await identity({
-    ...base,
-    identifiers: [{ provider: 'email', id: email }],
-    email,
-    firstName,
-    lastName: rest.join(' ') || undefined,
-    phone: form.phone.trim(),
-    street: [form.address1, form.address2].map((s) => s.trim()).filter(Boolean),
-    city: form.city.trim(),
-    state: form.state.trim(),
-    postalCode: form.zip.trim(),
-  }).catch((e) => console.debug(e));
+  try {
+    const accepted = await identity({
+      ...who,
+      firstName,
+      lastName: rest.join(' ') || undefined,
+      phone: e164(form.phone),
+      city: form.city.trim(),
+      state: form.state.trim(),
+      postalCode: form.zip.trim(),
+    });
+    if (!accepted && !(await identity(who))) console.warn('scheduled_service: Sitecore did not accept the identity event');
+  } catch (e) {
+    console.debug(e);
+  }
   await event({ ...base, type: 'scheduled_service' }).catch((e) => console.debug(e));
 }
 
