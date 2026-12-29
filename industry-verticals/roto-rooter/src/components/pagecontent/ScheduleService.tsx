@@ -9,12 +9,14 @@
  * steps in production; the date and time picker needs a custom step or a scheduling integration.
  *
  * The ZIP finds the branch through /api/locations (the Location Pages in Sitecore): its phone shows in the emergency banner,
- * its city and state prefill the address. On submit the request is posted as a "booking" to the field service app when the
- * demo identity is on (lib/rr-demo-activity); nothing is sent anywhere else.
+ * its city and state prefill the address. On submit the visitor is identified in SitecoreAI by email and the custom event
+ * "scheduled_service" is sent (trackScheduledService); the request is also posted as a "booking" to the field service app
+ * when the demo identity is on (lib/rr-demo-activity).
  */
 
 import { JSX, useEffect, useMemo, useRef, useState } from 'react';
 import { Field, RichText, Text, useSitecore } from '@sitecore-content-sdk/nextjs';
+import { event, identity } from '@sitecore-content-sdk/events';
 import { ComponentProps } from 'lib/component-props';
 import { RRLocation, saveLocation, telHref, useChosenLocation, useDictionary } from 'lib/rr-location';
 import { rrTrack } from 'lib/rr-demo-activity';
@@ -102,6 +104,30 @@ function slotsFor(day: string, now: Date) {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
+
+/**
+ * Makes the visitor a known profile (identity rule: provider "email"), then records the booking on it. The identity goes
+ * first and is awaited so the event lands on the known profile; if it fails the event is still sent. Both calls reject when
+ * the Events SDK is not initialized (local development, see Bootstrap.tsx), which must never disturb the booking.
+ */
+async function trackScheduledService(form: Form) {
+  const base = { channel: 'WEB', currency: 'USD' };
+  const email = form.email.trim().toLowerCase();
+  const [firstName, ...rest] = form.fullName.trim().split(/\s+/);
+  await identity({
+    ...base,
+    identifiers: [{ provider: 'email', id: email }],
+    email,
+    firstName,
+    lastName: rest.join(' ') || undefined,
+    phone: form.phone.trim(),
+    street: [form.address1, form.address2].map((s) => s.trim()).filter(Boolean),
+    city: form.city.trim(),
+    state: form.state.trim(),
+    postalCode: form.zip.trim(),
+  }).catch((e) => console.debug(e));
+  await event({ ...base, type: 'scheduled_service' }).catch((e) => console.debug(e));
+}
 
 const Icon = {
   phone: (
@@ -216,6 +242,7 @@ export const Default = ({ fields, params }: ScheduleServiceProps): JSX.Element =
         title: `Scheduled online: ${form.issue.trim().slice(0, 70)}`,
         text: `${when} · ${form.address1}, ${form.city} ${form.state} ${form.zip}${form.flood ? ' · flooding / water cleanup' : ''}`,
       });
+      if (page?.mode?.isNormal) void trackScheduledService(form);
       go(5);
     }
   };

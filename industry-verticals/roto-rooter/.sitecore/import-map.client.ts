@@ -26,6 +26,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectCoverflow, Pagination, Navigation } from 'swiper/modules';
 import { CountUp } from 'components/non-sitecore/CountUp';
 import { DottedAccent } from 'components/non-sitecore/DottedAccent';
+import { event, identity, pageView } from '@sitecore-content-sdk/events';
 import { saveLocation, telHref, useChosenLocation, useDictionary, RememberLocation, SearchMessage, useLocationSearch } from 'lib/rr-location';
 import { rrTrack, demoGeo } from 'lib/rr-demo-activity';
 import { FacebookIcon, FacebookShareButton, LinkedinIcon, LinkedinShareButton, TwitterIcon, TwitterShareButton } from 'react-share';
@@ -47,7 +48,6 @@ import { LocationBar } from 'components/non-sitecore/LocationBar';
 import PreviewSearch from 'src/components/search/PreviewSearch';
 import { eyebrowConfig } from 'src/components/navigation/eyebrow-config';
 import client from 'src/lib/sitecore-client';
-import { pageView } from '@sitecore-content-sdk/events';
 
 const importMap = [
   {
@@ -180,6 +180,14 @@ const importMap = [
     module: 'components/non-sitecore/DottedAccent',
     exports: [
       { name: 'DottedAccent', value: DottedAccent },
+    ]
+  },
+  {
+    module: '@sitecore-content-sdk/events',
+    exports: [
+      { name: 'event', value: event },
+      { name: 'identity', value: identity },
+      { name: 'pageView', value: pageView },
     ]
   },
   {
@@ -344,12 +352,6 @@ const importMap = [
     module: 'src/lib/sitecore-client',
     exports: [
       { name: 'default', value: client },
-    ]
-  },
-  {
-    module: '@sitecore-content-sdk/events',
-    exports: [
-      { name: 'pageView', value: pageView },
     ]
   }
 ] as ImportEntry[];
