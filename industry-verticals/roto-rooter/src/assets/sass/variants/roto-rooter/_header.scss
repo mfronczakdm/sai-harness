@@ -84,7 +84,11 @@ header:has(.component.header.variant-roto-rooter) > div {
       list-style: none;
       background: #fff;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      // the header column's .position-right utility right-aligns every descendant with !important: the live dropdown is left-aligned
+      &, * { text-align: left !important; }
 
+      > li { display: block; width: 100%; }
+      .navigation-title { display: block; }
       .navigation-title a {
         display: block;
         padding: 8px 16px;
