@@ -1,6 +1,7 @@
 import { draftMode } from 'next/headers';
 import Bootstrap from 'src/Bootstrap';
 import { ProfileWidget } from 'components/non-sitecore/ProfileWidget';
+import { AgentViewWidget } from 'components/non-sitecore/AgentViewWidget';
 
 export default async function SiteLayout({
   children,
@@ -16,6 +17,7 @@ export default async function SiteLayout({
     <>
       <Bootstrap siteName={site} isPreviewMode={isEnabled} />
       {children}
+      {!isEnabled && <AgentViewWidget />}
       <ProfileWidget />
     </>
   );

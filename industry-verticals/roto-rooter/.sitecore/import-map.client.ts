@@ -9,7 +9,7 @@ import {
 // end of built-in imports
 
 import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
-import { useEffect, useState, Suspense, useCallback, useMemo, useRef } from 'react';
+import { useEffect, useState, Suspense, useCallback, useMemo, useRef, useSyncExternalStore } from 'react';
 import React from 'react';
 import { getSiteThemeClass } from 'lib/site-theme';
 import { Text, useSitecore, NextImage, Link, RichText, Placeholder, withDatasourceCheck, Image as Image_8a80e63291fea86e0744df19113dc44bec187216, AppPlaceholder, CdpHelper } from '@sitecore-content-sdk/nextjs';
@@ -44,6 +44,7 @@ import { getCookieValueClientSide } from '@sitecore-content-sdk/analytics-core/u
 import { fetchProfileIdFromEdgeProxy } from '@sitecore-content-sdk/personalize/internal';
 import config from 'sitecore.config';
 import { clearSessionEvents, installSessionEventTracking, readSessionEvents, SESSION_EVENTS_CHANGED } from 'lib/session-event-log';
+import { approxTokens, toMarkup } from 'lib/rr-agent-view';
 import { LocationBar } from 'components/non-sitecore/LocationBar';
 import PreviewSearch from 'src/components/search/PreviewSearch';
 import { eyebrowConfig } from 'src/components/navigation/eyebrow-config';
@@ -67,6 +68,7 @@ const importMap = [
       { name: 'useCallback', value: useCallback },
       { name: 'useMemo', value: useMemo },
       { name: 'useRef', value: useRef },
+      { name: 'useSyncExternalStore', value: useSyncExternalStore },
       { name: 'default', value: React },
     ]
   },
@@ -328,6 +330,13 @@ const importMap = [
       { name: 'installSessionEventTracking', value: installSessionEventTracking },
       { name: 'readSessionEvents', value: readSessionEvents },
       { name: 'SESSION_EVENTS_CHANGED', value: SESSION_EVENTS_CHANGED },
+    ]
+  },
+  {
+    module: 'lib/rr-agent-view',
+    exports: [
+      { name: 'approxTokens', value: approxTokens },
+      { name: 'toMarkup', value: toMarkup },
     ]
   },
   {

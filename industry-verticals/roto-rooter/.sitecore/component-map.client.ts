@@ -63,6 +63,7 @@ import * as LocationBar from 'src/components/non-sitecore/LocationBar';
 import * as IconAccent from 'src/components/non-sitecore/IconAccent';
 import * as DottedAccent from 'src/components/non-sitecore/DottedAccent';
 import * as CountUp from 'src/components/non-sitecore/CountUp';
+import * as AgentViewWidget from 'src/components/non-sitecore/AgentViewWidget';
 import * as Navigation from 'src/components/navigation/Navigation';
 import * as Header from 'src/components/navigation/Header';
 import * as Footer from 'src/components/navigation/Footer';
@@ -130,6 +131,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['IconAccent', { ...IconAccent }],
   ['DottedAccent', { ...DottedAccent }],
   ['CountUp', { ...CountUp }],
+  ['AgentViewWidget', { ...AgentViewWidget }],
   ['Navigation', { ...Navigation }],
   ['Header', { ...Header }],
   ['Footer', { ...Footer }],
