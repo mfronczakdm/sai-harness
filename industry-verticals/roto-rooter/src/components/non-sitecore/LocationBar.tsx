@@ -1,11 +1,16 @@
 'use client';
 
 import { JSX } from 'react';
+import { useSitecore } from '@sitecore-content-sdk/nextjs';
+import { SyncedText } from 'components/non-sitecore/SyncedText';
 import { telHref, useChosenLocation, useDictionary } from 'lib/rr-location';
+import { asChosenLocation, routeFields } from 'lib/rr-location-page';
 
 /**
  * The bar under the main menu (as on the live site): "Find your local plumber" + Schedule + Call (national number);
  * once the visitor has chosen a location (lib/rr-location) it shows that city, its Schedule link and its phone.
+ * On a location page it shows that page's own fields instead of the remembered copy, so it is never out of date there; in
+ * Pages edit mode its number is the page's Primary Phone field, in sync with the other places that show it.
  * Labels, links and the national number come from the site Dictionary; city data from the location's Location Page fields.
  */
 
@@ -32,7 +37,13 @@ const Phone = (): JSX.Element => (
 );
 
 export const LocationBar = (): JSX.Element => {
-  const loc = useChosenLocation();
+  const { page } = useSitecore();
+  const chosen = useChosenLocation();
+  const f = routeFields(page);
+  const itemPath = page?.layout?.sitecore?.context?.itemPath;
+  const here = f.PrimaryPhone ? asChosenLocation(f, typeof itemPath === 'string' && itemPath ? itemPath : '#') : null;
+  const loc = here ?? chosen;
+  const editPhone = !!here && !!page?.mode?.isEditing;
   const t = useDictionary();
   const phone = loc?.phone || t('LocationBarNationalPhone');
   const scheduleHref = loc?.booking?.href || t('LocationBarScheduleUrl', '/schedule-service');
@@ -58,7 +69,15 @@ export const LocationBar = (): JSX.Element => {
             <Calendar />
             <span>{t('LocationBarSchedule')}</span>
           </a>
-          {phone && (
+          {editPhone && (
+            <span className="rr-locbar__btn rr-locbar__btn--call">
+              <Phone />
+              <span>
+                {t('LocationBarCall')} <SyncedText field={f.PrimaryPhone} syncKey="PrimaryPhone" />
+              </span>
+            </span>
+          )}
+          {phone && !editPhone && (
             <a className="rr-locbar__btn rr-locbar__btn--call" href={telHref(phone)}>
               <Phone />
               <span>
