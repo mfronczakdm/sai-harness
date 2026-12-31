@@ -11,7 +11,8 @@ import { LocationIcon, PhoneIcon } from 'components/non-sitecore/LocationIcons';
  * LocationServices (Location Page): the services this branch offers. The datasource is the shared Location Services
  * catalogue (site Data/Location Services: one item per service with Key, Title, Text, Link, Icon); the page's service
  * checkboxes decide which of them show. Editing a catalogue item changes every location page at once; ticking a box
- * on one location page adds that service there. Emergency Plumbing adds the 24/7 call band. In Pages edit mode the
+ * on one location page adds that service there. Emergency Plumbing adds the 24/7 call band with the
+ * page's Primary Phone (the same editable field as in LocationHero and LocationInfo). In Pages edit mode the
  * services the branch does not offer show dimmed, so the author sees what the checkboxes do.
  */
 
@@ -89,7 +90,7 @@ export const Default = (props: LocationServicesProps): JSX.Element => {
             </li>
           ))}
         </ul>
-        {emergency && phone && (
+        {emergency && (phone || isEditing) && (
           <div className="location-services__emergency">
             <div>
               <strong>{t('LocationEmergencyTitle', '24/7 emergency plumbing')}</strong>
@@ -97,7 +98,7 @@ export const Default = (props: LocationServicesProps): JSX.Element => {
             </div>
             {isEditing ? (
               <span className="rr-btn">
-                <PhoneIcon /> {phone}
+                <PhoneIcon /> <Text field={f.PrimaryPhone} />
               </span>
             ) : (
               <a className="rr-btn" href={telHref(phone)}>
