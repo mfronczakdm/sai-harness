@@ -363,6 +363,19 @@ $lp-green: #1f8a4c;
     dt { font-family: var(--font-family-heading); font-weight: 700; text-transform: uppercase; color: $lp-navy; }
     dd { margin: 0; }
     a { color: inherit; }
+
+    .location-info__phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-family-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: $lp-red;
+      text-decoration: none;
+    }
+    a.location-info__phone:hover { text-decoration: underline; }
   }
 
   &__address,

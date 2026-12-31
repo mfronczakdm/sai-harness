@@ -35,6 +35,7 @@ import { ParallaxBanner } from 'react-scroll-parallax';
 import { ParallaxBackgroundImage } from 'components/non-sitecore/ParallaxBackgroundImage';
 import { SERVICE_KEYS, catalogueKeys, hrefOf, isChecked, routeFields, telHref as telHref_b215a11f4b7d5fb611f3a4b2fb8278a341d425eb, textOf, PROGRAM_KEYS, refField, isFranchise, mapEmbedSrc, asChosenLocation, numberOf, openNow } from 'lib/rr-location-page';
 import { LocationIcon, PhoneIcon, ShieldIcon, CheckIcon, ClockIcon, Stars } from 'components/non-sitecore/LocationIcons';
+import { SyncedText } from 'components/non-sitecore/SyncedText';
 import { IconAccent } from 'components/non-sitecore/IconAccent';
 import { createPortal } from 'react-dom';
 import { UserCircle, X, Loader2, RotateCcw, Copy, Check } from 'lucide-react';
@@ -268,6 +269,12 @@ const importMap = [
       { name: 'CheckIcon', value: CheckIcon },
       { name: 'ClockIcon', value: ClockIcon },
       { name: 'Stars', value: Stars },
+    ]
+  },
+  {
+    module: 'components/non-sitecore/SyncedText',
+    exports: [
+      { name: 'SyncedText', value: SyncedText },
     ]
   },
   {

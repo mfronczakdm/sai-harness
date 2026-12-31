@@ -61,6 +61,7 @@ import * as ArticleDetails from 'src/components/pagecontent/ArticleDetails';
 import * as AppPromo from 'src/components/pagecontent/AppPromo';
 import * as Accordion from 'src/components/pagecontent/Accordion';
 import * as TopicArt from 'src/components/non-sitecore/TopicArt';
+import * as SyncedText from 'src/components/non-sitecore/SyncedText';
 import * as ProfileWidget from 'src/components/non-sitecore/ProfileWidget';
 import * as ProfileIdWidget from 'src/components/non-sitecore/ProfileIdWidget';
 import * as ParallaxBackgroundImage from 'src/components/non-sitecore/ParallaxBackgroundImage';
@@ -136,6 +137,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['AppPromo', { ...AppPromo, componentType: 'client' }],
   ['Accordion', { ...Accordion, componentType: 'client' }],
   ['TopicArt', { ...TopicArt }],
+  ['SyncedText', { ...SyncedText, componentType: 'client' }],
   ['ProfileWidget', { ...ProfileWidget, componentType: 'client' }],
   ['ProfileIdWidget', { ...ProfileIdWidget, componentType: 'client' }],
   ['ParallaxBackgroundImage', { ...ParallaxBackgroundImage, componentType: 'client' }],

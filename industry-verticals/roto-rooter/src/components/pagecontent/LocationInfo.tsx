@@ -14,7 +14,8 @@ import {
   telHref,
   textOf,
 } from 'lib/rr-location-page';
-import { ShieldIcon } from 'components/non-sitecore/LocationIcons';
+import { PhoneIcon, ShieldIcon } from 'components/non-sitecore/LocationIcons';
+import { SyncedText } from 'components/non-sitecore/SyncedText';
 
 /**
  * LocationInfo (Location Page, no datasource): the branch record. Left: Service Areas Title, Counties and the
@@ -98,7 +99,19 @@ export const Default = (props: ComponentProps): JSX.Element => {
               {show(f.PrimaryPhone) && (
                 <div>
                   <dt>{t('LocationFactPhone', 'Phone number')}</dt>
-                  <dd>{phone && !isEditing ? <a href={telHref(phone)}>{phone}</a> : <Text field={f.PrimaryPhone} />}</dd>
+                  <dd>
+                    {phone && !isEditing ? (
+                      <a className="location-info__phone" href={telHref(phone)}>
+                        <PhoneIcon />
+                        {phone}
+                      </a>
+                    ) : (
+                      <span className="location-info__phone">
+                        <PhoneIcon />
+                        <SyncedText field={f.PrimaryPhone} syncKey="PrimaryPhone" />
+                      </span>
+                    )}
+                  </dd>
                 </div>
               )}
               {showLink(f.FranchiseEmail) && (

@@ -18,6 +18,7 @@ import {
   textOf,
 } from 'lib/rr-location-page';
 import { CheckIcon, ClockIcon, PhoneIcon, Stars } from 'components/non-sitecore/LocationIcons';
+import { SyncedText } from 'components/non-sitecore/SyncedText';
 
 /**
  * LocationHero (Location Page, no datasource): the branch's hero from the page's own fields. Title (H1), Franchise
@@ -105,7 +106,7 @@ export const Default = (props: ComponentProps): JSX.Element => {
                 ) : (
                   <span className="location-hero__phone">
                     <PhoneIcon />
-                    <Text field={f.PrimaryPhone} />
+                    <SyncedText field={f.PrimaryPhone} syncKey="PrimaryPhone" />
                   </span>
                 )}
                 {(hrefOf(f.BookingDestination) || isEditing) && (

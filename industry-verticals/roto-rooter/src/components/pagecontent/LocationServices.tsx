@@ -6,6 +6,7 @@ import { ComponentProps } from 'lib/component-props';
 import { useDictionary } from 'lib/rr-location';
 import { SERVICE_KEYS, catalogueKeys, hrefOf, isChecked, routeFields, telHref, textOf } from 'lib/rr-location-page';
 import { LocationIcon, PhoneIcon } from 'components/non-sitecore/LocationIcons';
+import { SyncedText } from 'components/non-sitecore/SyncedText';
 
 /**
  * LocationServices (Location Page): the services this branch offers. The datasource is the shared Location Services
@@ -98,7 +99,7 @@ export const Default = (props: LocationServicesProps): JSX.Element => {
             </div>
             {isEditing ? (
               <span className="rr-btn">
-                <PhoneIcon /> <Text field={f.PrimaryPhone} />
+                <PhoneIcon /> <SyncedText field={f.PrimaryPhone} syncKey="PrimaryPhone" />
               </span>
             ) : (
               <a className="rr-btn" href={telHref(phone)}>
